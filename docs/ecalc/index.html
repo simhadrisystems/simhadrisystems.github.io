@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>eCalc — Sale Counter Calculator</title>
-<meta name="description" content="eCalc is a free Android calculator built for the shop sale counter — pack-size keys for instant case-sale math, a running total, independent memory, and a full transaction tape, with Indian digit grouping and true left-to-right math." />
+<meta name="description" content="eCalc is a free Android calculator built for the shop sale counter — pack-size keys for instant case-sale math, a running total, independent memory, a full transaction tape you can share, and a built-in unit converter with local land and gold units, with Indian digit grouping and true left-to-right math." />
 <style>
   :root {
     /* Brand tokens pulled straight from the app's own theme (ui/theme/Color.kt), not invented for
@@ -139,6 +139,18 @@
     box-shadow: 0 3px 0 var(--teal-deep);
   }
   .pill.gear { background: linear-gradient(180deg, #404246 0%, #222427 100%); box-shadow: 0 3px 0 #08090c; }
+  .pill.unit { background: linear-gradient(180deg, #404246 0%, #222427 100%); box-shadow: 0 3px 0 #08090c; }
+  .pill.unit.on { color: var(--teal); }
+  .unit-table {
+    margin: 30px auto 0; max-width: 640px; border-collapse: collapse; width: 100%;
+    background: var(--paper); border: 1px solid var(--panel-line); border-radius: 10px; overflow: hidden;
+    font-size: 14.5px;
+  }
+  .unit-table th, .unit-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--panel-line); }
+  .unit-table th { background: var(--canvas); color: #fff; font-size: 13px; letter-spacing: 0.04em; }
+  .unit-table tr:last-child td { border-bottom: none; }
+  .unit-table td:first-child { font-weight: 700; white-space: nowrap; }
+  .unit-table td:last-child { color: var(--muted); }
 
   /* Real on-device screenshots, current build — shown in a simple rounded frame */
   .shot-row {
@@ -149,6 +161,7 @@
     box-shadow: 0 12px 28px rgba(0,0,0,0.18);
   }
   .shot-frame img { width: 100%; border-radius: 13px; }
+  .shot-frame.wide { width: 460px; max-width: calc(100vw - 48px); }
   .shot-caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; font-weight: 600; }
 
   .privacy-note {
@@ -195,6 +208,7 @@
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#packkeys">Pack Keys</a>
+    <a href="#converter">Unit Converter</a>
   </div>
 </div>
 
@@ -206,7 +220,8 @@
     <p class="lede">
       A fast, no-fuss calculator for Android, built for the exact rhythm of a shop sale counter —
       not a general-purpose calculator repurposed for the till, a tool designed around how a real
-      counter actually works.
+      counter actually works. Pack-size keys, a running total, a shareable tape, and a unit
+      converter that speaks ankanam, cent, guntha and tola.
     </p>
     <div class="cta-row">
       <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.simhadri.calc"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
@@ -233,17 +248,32 @@
     <div class="card">
       <div class="icon" style="background:var(--teal);">📦</div>
       <h3>Pack-size keys</h3>
-      <p>14 customizable pack-size keys — type a unit count and tap a size to get the case total instantly, no manual multiplication per sale.</p>
+      <p>15 customizable pack-size keys — type a unit count and tap a size to get the case total instantly. Swipe through the pages in either direction; they wrap around.</p>
     </div>
     <div class="card">
       <div class="icon" style="background:var(--green);">M</div>
-      <h3>Running total &amp; independent memory</h3>
-      <p>A running total accumulates automatically as you go. A separate, user-controlled memory (M+/M−) is always visible and one tap away.</p>
+      <h3>Running total &amp; memory</h3>
+      <p>A running total accumulates automatically as you go. A separate memory (M+/M−) stays visible — tap MRC once to recall it, twice to clear it.</p>
     </div>
     <div class="card">
       <div class="icon" style="background:#5a5a68;">☰</div>
       <h3>Full transaction tape</h3>
-      <p>Every calculation for the session is logged in order, right on screen — a real audit trail, not just a single throwaway answer.</p>
+      <p>Every calculation for the session is logged in order, right on screen — pack conversions included, e.g. <em>9 + 36(3*12) = 45</em>.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#1E88E5;">⇄</div>
+      <h3>Unit converter</h3>
+      <p>Tap UNIT to convert length, area, volume, weight, speed and temperature — including local land and gold units. Press = to carry the result back into your sum.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#2E7D32;">↗</div>
+      <h3>Share the tally</h3>
+      <p>One tap on SHARE sends the running total and the full tape to WhatsApp, SMS, or any app — hand over the day's numbers without retyping.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#D32F2F;">↶</div>
+      <h3>Undo a clear</h3>
+      <p>Hit AC by mistake? An undo appears right beside it — one tap brings the tape and total straight back.</p>
     </div>
     <div class="card">
       <div class="icon" style="background:var(--amber);">₹</div>
@@ -251,14 +281,14 @@
       <p>Totals display grouped the way Indian currency actually reads — 12,34,567 — not the international 1,234,567 style.</p>
     </div>
     <div class="card">
-      <div class="icon" style="background:#8E24AA;">⚡</div>
-      <h3>Built for speed</h3>
-      <p>Large touch targets and a layout designed for one-handed, rapid entry during a busy counter rush.</p>
+      <div class="icon" style="background:#8E24AA;">⟲</div>
+      <h3>Portrait &amp; landscape</h3>
+      <p>Large touch targets for one-handed entry in portrait, and a side-by-side display and keypad when you turn the phone sideways.</p>
     </div>
     <div class="card">
       <div class="icon" style="background:#37474F;">☁</div>
       <h3>Offline &amp; private</h3>
-      <p>No account, no internet required. Pack sizes, memory, and totals are saved on-device and persist between sessions.</p>
+      <p>No account, no internet required. Pack sizes, memory, totals, tape and converter units are saved on-device and persist between sessions.</p>
     </div>
   </div>
 </section>
@@ -266,7 +296,7 @@
 <section id="packkeys" style="background:var(--panel);">
   <div class="wrap">
     <h2>Pack sizes, right on the keypad</h2>
-    <p class="section-sub">14 keys plus a settings gear, paged 5 at a time — set your own sizes once, then it's one tap per case.</p>
+    <p class="section-sub">15 keys, five to a page — set your own sizes once, then it's one tap per case. The last page holds the settings gear and SHARE.</p>
     <div class="pill-row">
       <span class="pill">120/px</span>
       <span class="pill">140/px</span>
@@ -274,22 +304,56 @@
       <span class="pill">180/px</span>
       <span class="pill">200/px</span>
       <span class="pill gear">⚙</span>
+      <span class="pill gear">SHARE</span>
     </div>
-
     <div class="shot-row">
       <div>
-        <div class="shot-frame"><img src="img/ecalc-idle.png" alt="eCalc idle screen, showing the full keypad with pack-size keys"></div>
-        <div class="shot-caption">Idle</div>
+        <div class="shot-frame"><img src="img/ecalc-pack-keys-tape.png" alt="eCalc with pack-size keys, running total, memory and a transaction tape showing pack conversions"></div>
+        <div class="shot-caption">Pack keys, total &amp; tape</div>
       </div>
       <div>
-        <div class="shot-frame"><img src="img/ecalc-pack-calc.png" alt="eCalc mid pack-size calculation: 24 times a 120-pack size key showing 2,880"></div>
-        <div class="shot-caption">Pack-size key in use</div>
-      </div>
-      <div>
-        <div class="shot-frame"><img src="img/ecalc-memory-tape.png" alt="eCalc showing memory, running total, and transaction tape with a pack-size annotation"></div>
-        <div class="shot-caption">Memory, total &amp; tape</div>
+        <div class="shot-frame wide"><img src="img/ecalc-landscape.png" alt="eCalc in landscape, display on the left and keypad with a vertical pack-key column on the right"></div>
+        <div class="shot-caption">Landscape</div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="converter">
+  <div class="wrap">
+  <h2>A unit converter that knows local units</h2>
+  <p class="section-sub">Tap UNIT and the pack keys become categories; tap CALC (or =) to go back. Type in one field and the other updates instantly.</p>
+  <div class="pill-row">
+    <span class="pill unit">LENGTH</span>
+    <span class="pill unit on">AREA</span>
+    <span class="pill unit">VOLUME</span>
+    <span class="pill unit">WEIGHT</span>
+    <span class="pill unit">SPEED</span>
+    <span class="pill unit">TEMP</span>
+  </div>
+  <table class="unit-table">
+    <tr><th>UNIT</th><th>EQUALS</th></tr>
+    <tr><td>1 ankanam</td><td>72 sq ft</td></tr>
+    <tr><td>1 cent</td><td>1/100 acre (435.6 sq ft)</td></tr>
+    <tr><td>1 guntha</td><td>121 sq yd</td></tr>
+    <tr><td>1 sq yd (gajam)</td><td>9 sq ft</td></tr>
+    <tr><td>1 tola</td><td>11.6638 g</td></tr>
+    <tr><td>1 quintal</td><td>100 kg</td></tr>
+  </table>
+  <div class="shot-row">
+    <div>
+      <div class="shot-frame"><img src="img/ecalc-unit-converter.png" alt="eCalc unit converter converting acres to cents"></div>
+      <div class="shot-caption">Acre to cent</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="img/ecalc-land-units.png" alt="eCalc unit keys showing local land units such as ankanam, cent, guntha and gajam"></div>
+      <div class="shot-caption">Local land units</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="img/ecalc-tola-grams.png" alt="eCalc converting tola to grams"></div>
+      <div class="shot-caption">Tola to grams</div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -300,8 +364,8 @@
   <div class="privacy-note">
     Your calculation data — pack sizes, memory, running total, and transaction tape — stays on
     your device and is never used for analytics or profiling; it exists solely to power the app's
-    own features. Where advertising is shown, that data is handled by Google AdMob under Google's
-    own policies, as described in our
+    own features. Advertising is served through Google AdMob and its mediation partners under
+    their own policies, as described in our
     <a href="https://sites.google.com/view/counter-calc/privacy-policy" target="_blank">Privacy Policy</a>.
   </div>
 </section>

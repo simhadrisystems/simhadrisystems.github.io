@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Simhadri Systems builds practical business software and brain-training puzzle apps — WinEntry (retail inventory), eCalc (a shop sale counter calculator), and eSudoku, a logic-only Sudoku puzzle game for Android.">
+<meta name="description" content="Simhadri Systems builds practical business software and brain-training puzzle apps — WinEntry (retail inventory), eCalc (a shop sale counter calculator), Expense Tracker (daily business expenses and cash reconciliation), and eSudoku, a logic-only Sudoku puzzle game for Android.">
 <title>Simhadri Systems — Practical software. Playful puzzles.</title>
 <!-- TODO: favicon. Add e.g. <link rel="icon" href="assets/favicon.png"> once you supply one; app icons are not an automatic substitute. -->
 <style>
@@ -29,6 +29,8 @@
     /* eCalc / counter-calculator identity — amber, pulled from the app's own equals/operator keys */
     --calc: #B96E00;
     --calc-deep: #7A4A00;
+    /* Expense Tracker identity — navy, from the app's own top bar */
+    --exp: #1E3A5F;
 
     /* Unifying accent — sits between both gradients' warm endpoints (WinEntry's #FFB74D, eSudoku's #FFD54F) */
     --gold: #E8A33D;
@@ -51,6 +53,7 @@
       --border: #2c3340;
       --biz: #6ba4e8;
       --play: #8f8fc7;
+      --exp: #8fb3e0;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -133,7 +136,7 @@
   .btn-outline:hover { background: rgba(255,255,255,0.12); }
 
   /* ---------- Product showcase ---------- */
-  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 10px; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 22px; margin-top: 10px; }
   .product-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
     padding: 28px; display: flex; flex-direction: column;
@@ -142,6 +145,7 @@
   .product-card.play-side { border-top-color: var(--play); }
   .product-card.biz-side { border-top-color: var(--biz); }
   .product-card.calc-side { border-top-color: var(--calc); }
+  .product-card.exp-side { border-top-color: var(--exp); }
   .card-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; color: inherit; text-decoration: none; }
   .card-head:hover h3 { text-decoration: underline; }
   .app-icon { width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
@@ -152,6 +156,7 @@
   .play-side .card-tag { color: var(--play); background: color-mix(in srgb, var(--play) 12%, transparent); }
   .biz-side .card-tag { color: var(--biz); background: color-mix(in srgb, var(--biz) 12%, transparent); }
   .calc-side .card-tag { color: var(--calc); background: color-mix(in srgb, var(--calc) 14%, transparent); }
+  .exp-side .card-tag { color: var(--exp); background: color-mix(in srgb, var(--exp) 14%, transparent); }
   .product-card h3 { font-size: 1.25rem; }
   .product-card p.desc { color: var(--muted); margin: 12px 0 18px; font-size: 0.96rem; flex-grow: 1; }
   .screenshot-slot {
@@ -165,6 +170,11 @@
   .play-side .card-links a.text-link { color: var(--play); }
   .biz-side .card-links a.text-link { color: var(--biz); }
   .calc-side .card-links a.text-link { color: var(--calc); }
+  .exp-side .card-links a.text-link { color: var(--exp); }
+  .soon-tag {
+    display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+    border: 1.5px dashed var(--exp); color: var(--exp);
+  }
   .card-links a.text-link:hover { text-decoration: underline; }
   .guide-links { width: 100%; margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
   .guide-links a { color: var(--muted); text-decoration: underline; margin-right: 10px; }
@@ -290,8 +300,8 @@
 <main>
   <section id="products" class="wrap">
     <span class="eyebrow">Our Products</span>
-    <h2>Three apps, two very different jobs</h2>
-    <p class="section-sub">Two keep a shop's stock and sales honest. The third keeps your mind sharp. All three are built the same way — offline-first, no clutter, no nonsense.</p>
+    <h2>Four apps, two very different jobs</h2>
+    <p class="section-sub">Three keep a business's stock, sales and cash honest. The fourth keeps your mind sharp. All four are built the same way — offline-first, no clutter, no nonsense.</p>
 
     <div class="product-grid">
       <article class="product-card calc-side">
@@ -306,8 +316,8 @@
           A fast, no-fuss calculator built for the shop sale counter, not general arithmetic.
           Pack-size keys turn a unit count into a case total in one tap, a running total and
           independent memory stay visible at all times, and a full transaction tape logs every
-          calculation of the session as a real audit trail — with true left-to-right math, no
-          textbook order of operations.
+          calculation of the session — shareable to WhatsApp in one tap. A built-in unit
+          converter handles local land and gold units like ankanam, cent, guntha and tola.
         </p>
         <div class="screenshot-slot"><!-- TODO: eCalc screenshot(s) --></div>
         <div class="card-links">
@@ -327,7 +337,8 @@
         </a>
         <p class="desc">
           A free, offline Sudoku puzzle app with six genuine difficulty levels — Easy through
-          Grandmaster — plus a 500-level Journey mode, Daily Challenges, and achievements.
+          Grandmaster — plus a 500-level Journey across six regions, Daily Challenges, Weekly
+          Goals, and achievements.
           Every puzzle is generated using real human solving techniques and verified solvable
           by logic alone, with no guessing required.
         </p>
@@ -364,9 +375,10 @@
         <p class="desc">
           A specialized retail inventory and accountability tool, originally engineered for
           licensed wine and liquor retailers in Andhra Pradesh and Telangana. WinEntry
-          automates daily opening-vs-closing stock reconciliation with unit-level tracking, a
-          bilingual English/Telugu interface, and a privacy-first, offline-by-default design —
-          adaptable to any business that manages stock by count and size.
+          automates daily opening-vs-closing stock reconciliation with unit-level tracking,
+          invoice import, profit and stock-value reports, and a Daily Sale Summary you can share
+          to WhatsApp — in a bilingual English/Telugu, offline-by-default design adaptable to
+          any business that manages stock by count and size.
         </p>
         <div class="screenshot-slot"><!-- TODO: WinEntry screenshot(s) --></div>
         <div class="card-links">
@@ -375,6 +387,28 @@
           <div class="guide-links">
             User guide: <a href="guides/en/">English</a><a href="guides/te/">Telugu</a>
           </div>
+        </div>
+      </article>
+
+      <article class="product-card exp-side">
+        <a class="card-head" href="expensetracker/">
+          <img class="app-icon" src="assets/expensetracker-icon.png" alt="Expense Tracker app icon">
+          <div>
+            <span class="card-tag">Android · Business Software</span>
+            <h3>Expense Tracker</h3>
+          </div>
+        </a>
+        <p class="desc">
+          A daily cash book for a business with one branch or many. Record each day's expenses,
+          sale, UPI and bank deposits in a few taps and see the cash balance at once, with
+          expense and reconciliation reports to share as PDF or Excel, and encrypted backups.
+          Fully offline — no account, no ads, no tracking.
+        </p>
+        <div class="card-links">
+          <span class="soon-tag">In closed testing on Google Play</span>
+          <a class="text-link" href="expensetracker/">Learn More →</a>
+          <a class="text-link" href="expensetracker/guide/">User Guide</a>
+          <a class="text-link" href="https://sites.google.com/view/simhadri-expense-tracker/privacy-policy" style="font-weight:500;">Privacy Policy</a>
         </div>
       </article>
     </div>
@@ -396,7 +430,8 @@
             accurate stock reconciliation, in a bilingual interface built for the people who
             actually use it. eCalc extends that same shop-floor focus to the sale counter itself
             — a calculator built around pack sizes and running totals instead of general
-            arithmetic.
+            arithmetic — and Expense Tracker covers the cash side: each day's expenses, sales
+            and deposits, for one branch or many.
           </p>
         </div>
         <div class="sides-arrow" aria-hidden="true">→</div>
@@ -428,13 +463,13 @@
           owners who need tools that just work, and puzzle players who want a genuine
           challenge. WinEntry came first, built to solve a real day-to-day problem for retail
           stock management, and eCalc followed to solve the counter-side half of that same
-          problem. eSudoku is the newer side of that same philosophy, applied to something
+          problem. Expense Tracker followed for the day's cash and expenses. eSudoku is the newer side of that same philosophy, applied to something
           people do for fun rather than for work.
         </p>
       </div>
       <div class="contact-box">
         <h3>Get in touch</h3>
-        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Questions, feedback, or support for either app:</p>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">Questions, feedback, or support for any of our apps:</p>
         <a class="email" href="mailto:simhadrisystems@gmail.com">simhadrisystems@gmail.com</a>
         <div class="social-slot">
           <!-- TODO: social/professional links (LinkedIn, X/Twitter, GitHub, etc.) — none supplied yet -->
@@ -452,8 +487,10 @@
     <a href="winentry/">WinEntry</a>·
     <a href="ecalc/">eCalc</a>·
     <a href="esudoku/">eSudoku</a>·
+    <a href="expensetracker/">Expense Tracker</a>·
     <a href="https://sites.google.com/view/counter-calc/privacy-policy">eCalc Privacy Policy</a>·
-    <a href="https://sites.google.com/view/win-sudoku/privacy-policy">eSudoku Privacy Policy</a>
+    <a href="https://sites.google.com/view/win-sudoku/privacy-policy">eSudoku Privacy Policy</a>·
+    <a href="https://sites.google.com/view/simhadri-expense-tracker/privacy-policy">Expense Tracker Privacy Policy</a>
   </p>
 </footer>
 

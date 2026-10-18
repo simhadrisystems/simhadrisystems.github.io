@@ -92,6 +92,13 @@
     margin: 6px 8px 0;
   }
   .cta a.plain { color: var(--accent); text-decoration: none; font-weight: 500; margin: 6px 8px 0; display: inline-block; }
+  .shots { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .shots figure { width: 160px; }
+  .shots img {
+    width: 100%; display: block; border-radius: 14px; border: 1px solid var(--border);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .shots figcaption { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; font-weight: 600; }
   footer {
     border-top: 1px solid var(--border);
     padding: 28px 20px 40px;
@@ -165,6 +172,52 @@
           with an optional, secure cloud backup for users who require multi-device
           syncing.</span></li>
     </ul>
+  </section>
+
+  <section>
+    <h2>Key Features</h2>
+    <ul class="usecases">
+      <li><strong>Daily Stock Entry</strong>
+          <span>Enter closing balances by size (QQ, PP, NN, DD) with a built-in number pad;
+          the day's sale and value are worked out for you, then close the day with a
+          reconciliation of UPI, expenses and cash deposits.</span></li>
+      <li><strong>Purchases &amp; Invoice Import</strong>
+          <span>Record supplier invoices in boxes and loose units, or import them from
+          Excel. A separate Date Received keeps stock right when goods arrive later.</span></li>
+      <li><strong>Daily Sale Summary</strong>
+          <span>The morning report for the previous day: Opening, Receipts, Closing and
+          Sale for IML, Beer, RTD and an optional fourth group, plus a size-wise table.
+          Share it straight to WhatsApp.</span></li>
+      <li><strong>Profit &amp; Stock Value Reports</strong>
+          <span>Daily Stock Sheet, Closing Balances with stock value at purchase and sale
+          price, Sales &amp; Profit Margin, brand-wise accounts and monthly summaries &mdash;
+          save as PDF, print or export to Excel.</span></li>
+      <li><strong>Quick Sale Check</strong>
+          <span>A scratchpad to sanity-check a day's sale numbers at any time, without
+          touching your saved stock or purchases.</span></li>
+      <li><strong>Opening Stock, Re-baselined</strong>
+          <span>Start a fresh opening count for a new financial year or after a gap,
+          without losing your history. Corrections change only the products you edit.</span></li>
+      <li><strong>Safe Cloud Backup</strong>
+          <span>Optional sync to your own Google Sheet. Edits made during an upload are never
+          lost, restores keep unsynced changes, and Settings can check data integrity or
+          re-upload everything.</span></li>
+      <li><strong>Team Access</strong>
+          <span>Invite staff as editors, or as viewers who can see the data but not change it.</span></li>
+      <li><strong>Guided Setup</strong>
+          <span>A Getting Started card walks new users through business info, product list,
+          sample data and opening stock, in English and Telugu.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>A Look Inside</h2>
+    <div class="shots">
+      <figure><img src="img/winentry-home.png" alt="WinEntry home screen with module cards"><figcaption>Home</figcaption></figure>
+      <figure><img src="img/winentry-daily-stock.png" alt="WinEntry daily stock entry by size, with bilingual product names"><figcaption>Daily Stock Entry</figcaption></figure>
+      <figure><img src="img/winentry-reports.png" alt="WinEntry reports screen including Quick Sale Check and Daily Sale Summary"><figcaption>Reports</figcaption></figure>
+      <figure><img src="img/winentry-daily-sale-summary.png" alt="WinEntry Daily Sale Summary report for IML, Beer and RTD with a size-wise table"><figcaption>Daily Sale Summary</figcaption></figure>
+    </div>
   </section>
 
   <section>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Expense Tracker — Daily Sales</title>
+<meta name="description" content="Expense Tracker is an offline Android app for recording a business's daily expenses and sales summary, with cash reconciliation, reports and encrypted backups for one branch or many. Now in closed testing on Google Play." />
+<style>
+  :root {
+    /* From the app's own theme (ui/theme/Theme.kt): navy top bar, blue primary,
+       emerald for positive amounts, amber for warnings. */
+    --brand: #2563EB;
+    --brand-deep: #1E3A5F;
+    --navy: #1E3A5F;
+    --navy-2: #0F2744;
+    --green: #047857;
+    --amber: #D97706;
+    --ink: #1E293B;
+    --muted: #475569;
+    --paper: #ffffff;
+    --panel: #F1F5F9;
+    --panel-line: #E2E8F0;
+  }
+  * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  a { color: var(--brand-deep); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img, svg { display: block; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Top nav ---------- */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; align-items: center; }
+  .nav-links a { color: var(--muted); }
+
+  /* ---------- Simhadri Systems home link (identical across every page) ---------- */
+  .brand { display: flex; align-items: center; text-decoration: none; }
+  .wordmark { display: inline-flex; align-items: flex-end; }
+  .wordmark svg { display: inline-block; flex-shrink: 0; width: 15px; height: 22px; }
+  .wordmark-text {
+    font-family: 'Times New Roman', Times, serif; font-style: italic;
+    margin-left: -1px; white-space: nowrap; font-size: 24px; line-height: 24px; color: #0E1733;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy) 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+    /* Shared Simhadri Systems ribbon gradient — ties this page back to the company brand,
+       same convention as the eSudoku product page's hero underline. */
+    background: linear-gradient(90deg, #1E88E5 0%, #FF4081 35%, #F4511E 65%, #FFD54F 100%);
+  }
+  .hero-inner { padding: 60px 0 54px; text-align: center; }
+  .hero-logo {
+    margin: 0 auto 20px; width: 96px; height: 96px; border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .hero h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.01em; }
+  .hero .tagline { font-size: 17px; opacity: 0.88; margin-top: 8px; font-weight: 600; color: #BFDBFE; }
+  .hero p.lede {
+    max-width: 600px; margin: 20px auto 0; font-size: 16.5px; opacity: 0.92;
+  }
+  .cta-row { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-ghost {
+    background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.55);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .play-badge { height: 54px; display: inline-block; }
+  .play-badge img { height: 100%; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 56px 0; }
+  h2 {
+    font-size: 26px; font-weight: 800; color: var(--navy);
+    text-align: center; margin-bottom: 10px;
+  }
+  .section-sub {
+    text-align: center; color: var(--muted); font-size: 15.5px;
+    max-width: 580px; margin: 0 auto 34px;
+  }
+
+  /* Feature-difference banner */
+  .diff-banner {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    border-left: 5px solid var(--brand);
+    border-radius: 10px; padding: 26px 28px; margin-bottom: 8px;
+  }
+  .diff-banner h3 { color: var(--navy); font-size: 18px; margin-bottom: 8px; }
+  .diff-banner p { color: var(--muted); font-size: 15px; }
+  .diff-banner code {
+    background: var(--navy); color: #fff; padding: 2px 7px; border-radius: 5px;
+    font-size: 14px; font-family: "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  /* Card grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--panel-line);
+    border-radius: 12px; padding: 22px 20px;
+  }
+  .card .icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 12px; color: #fff;
+  }
+  .card h3 { font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .card p { font-size: 14px; color: var(--muted); }
+
+  /* Real on-device screenshots, current build — shown in a simple rounded frame */
+  .shot-row {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 34px;
+  }
+  .shot-frame {
+    width: 150px; border-radius: 18px; padding: 6px; background: var(--navy-2);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+  }
+  .shot-frame img { width: 100%; border-radius: 13px; }
+  .shot-caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; font-weight: 600; }
+
+  .soon-pill {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    border: 1.5px dashed rgba(255,255,255,0.7); color: #fff; font-weight: 700; font-size: 15px;
+  }
+  .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+  .tier { border-radius: 12px; padding: 22px 24px; border: 1px solid var(--panel-line); background: var(--panel); }
+  .tier.paid { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tier h3 { font-size: 17px; margin-bottom: 10px; }
+  .tier ul { list-style: none; font-size: 14.5px; }
+  .tier li { padding: 4px 0 4px 22px; position: relative; }
+  .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .tier.paid li::before { color: #6EE7B7; }
+  .privacy-note {
+    margin-top: 30px; background: var(--panel); border: 1px solid var(--panel-line);
+    border-radius: 10px; padding: 20px 22px; font-size: 14.5px; color: var(--muted);
+    text-align: center;
+  }
+
+  footer {
+    background: var(--navy-2); color: rgba(255,255,255,0.85);
+    padding: 34px 0; margin-top: 20px; font-size: 13.5px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  footer a { color: #fff; opacity: 0.85; }
+  footer a:hover { opacity: 1; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .tier-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    footer .wrap { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap nav">
+  <a class="brand" href="../" aria-label="Simhadri Systems — Home">
+    <span class="wordmark" role="img" aria-label="Simhadri Systems">
+      <svg viewBox="80 0 342 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g transform="translate(-20,-10) scale(0.92)">
+          <path d="M430 60 C480 40, 180 50, 180 180 C180 300, 400 240, 400 370 C400 480, 220 500, 150 510"
+            fill="none" stroke="url(#navRibbon)" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <defs>
+          <linearGradient id="navRibbon" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E88E5"/><stop offset="35%" stop-color="#FF4081"/>
+            <stop offset="65%" stop-color="#F4511E"/><stop offset="100%" stop-color="#FFD54F"/>
+          </linearGradient>
+        </defs>
+      </svg><span class="wordmark-text" aria-hidden="true">IMHADRI SYSTEMS</span>
+    </span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#screens">Screens</a>
+    <a href="guide/">User Guide</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <img class="hero-logo" src="../assets/expensetracker-icon.png" alt="Expense Tracker app icon">
+    <h1>Expense Tracker</h1>
+    <div class="tagline">Daily Sales &amp; Expenses</div>
+    <p class="lede">
+      Record each day's expenses and sales summary in a few taps, and see where the cash went —
+      for one branch or many. Built for business owners, fully offline, with no account and no ads.
+    </p>
+    <div class="cta-row">
+      <span class="soon-pill">Now in closed testing on Google Play</span>
+      <a class="btn btn-ghost" href="guide/">Read the User Guide</a>
+    </div>
+  </div>
+</div>
+
+<section id="features" class="wrap" style="padding:56px 24px;">
+  <h2>Why Expense Tracker is different</h2>
+  <p class="section-sub">Not a personal budgeting app — a daily cash book for a business with one or more branches.</p>
+
+  <div class="diff-banner">
+    <h3>Know where the cash went, every day</h3>
+    <p>
+      Enter the day's <code>Sale</code>, <code>UPI</code> and <code>Bank</code> amounts with the
+      expenses, and the cash balance is worked out at once. Closed days and holidays are marked,
+      so a missing day stands out instead of quietly throwing the month's numbers off.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon" style="background:var(--brand);">✎</div>
+      <h3>Quick daily entry</h3>
+      <p>Add expenses by category and subcategory in a few taps — the subcategories you use most come first.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:var(--green);">₹</div>
+      <h3>Cash reconciliation</h3>
+      <p>Record the day's sale, UPI and bank deposit and see the net cash straight away, day by day and for the month.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:var(--navy);">⌂</div>
+      <h3>One branch or many</h3>
+      <p>All branches at a glance, or one branch in detail — with last month's average daily sale and days still missing entries.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#7C3AED;">▤</div>
+      <h3>Reports to share</h3>
+      <p>Expense and reconciliation reports for one branch or all together — share as PDF or Excel, or print.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:var(--amber);">⇪</div>
+      <h3>Encrypted backups</h3>
+      <p>Free encrypted backup files you can restore on this phone or a new one, Export to Excel, and automatic safety snapshots before deletions and restores.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#334155;">🔒</div>
+      <h3>Private by design</h3>
+      <p>The app has no internet access: no account, no sign-in, no ads, no tracking. Optional PIN, fingerprint unlock and app lock.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="background:var(--panel);">
+  <div class="wrap">
+    <h2>A look inside</h2>
+    <p class="section-sub">Screens from the app with sample data, in light and dark themes.</p>
+    <div class="shot-row">
+    <div>
+      <div class="shot-frame"><img src="guide/img/01_home_all.jpg" alt="Expense Tracker home screen showing all branches for today and the month"></div>
+      <div class="shot-caption">All branches</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="guide/img/05_add_expense.jpg" alt="Adding an expense by category and subcategory"></div>
+      <div class="shot-caption">Add expense</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="guide/img/06_report_expenses.jpg" alt="Expense report grouped by category and subcategory"></div>
+      <div class="shot-caption">Expense report</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="guide/img/07_report_recon.jpg" alt="Reconciliation report with sale, UPI and expenses by day"></div>
+      <div class="shot-caption">Reconciliation</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="guide/img/13_home_dark.jpg" alt="Expense Tracker home screen in dark theme"></div>
+      <div class="shot-caption">Dark theme</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding:56px 24px;">
+  <h2>Try everything free for 60 days</h2>
+  <p class="section-sub">No payment details needed for the trial.</p>
+  <div class="tier-grid">
+    <div class="tier">
+      <h3>Free</h3>
+      <ul>
+        <li>Every feature open for the first 60 days</li>
+        <li>After the trial, one branch of your choice stays free for daily entry</li>
+        <li>All your data stays readable</li>
+        <li>Encrypted backup and restore, always free</li>
+      </ul>
+    </div>
+    <div class="tier paid">
+      <h3>Branch plan — yearly, paid in advance</h3>
+      <ul>
+        <li>A low yearly price per branch, shown in your local currency</li>
+        <li>Daily entry in that branch, report sharing and Export to Excel</li>
+        <li>All settings unlocked</li>
+        <li>Paid through Google Play — no auto-debit; extend when you choose</li>
+      </ul>
+    </div>
+  </div>
+  <div class="privacy-note">
+    Your records stay on your phone and in the files you choose to save. The app has no internet
+    access and collects no data, as described in our
+    <a href="https://sites.google.com/view/simhadri-expense-tracker/privacy-policy" target="_blank">Privacy Policy</a>.
+    Expense Tracker is a record-keeping tool; it does not make payments or connect to any bank.
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; 2026 Simhadri Systems. All rights reserved.</div>
+    <div class="foot-links">
+      <a href="../">Simhadri Systems</a>
+      <a href="guide/">User Guide</a>
+      <a href="https://sites.google.com/view/simhadri-expense-tracker/privacy-policy" target="_blank">Privacy Policy</a>
+      <a href="https://sites.google.com/view/simhadri-expense-tracker/tos" target="_blank">Terms of Service</a>
+      <a href="mailto:simhadrisystems@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

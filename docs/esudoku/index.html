@@ -171,6 +171,13 @@
   .tier.free li::before { color: var(--grad1); }
   .tier.premium li::before { color: var(--grad4); }
 
+  .shot-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .shot-frame {
+    width: 150px; border-radius: 18px; padding: 6px; background: #1A1B2E;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+  }
+  .shot-frame img { width: 100%; border-radius: 13px; }
+  .shot-caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; font-weight: 600; }
   .privacy-note {
     margin-top: 30px; background: var(--panel); border: 1px solid var(--panel-line);
     border-radius: 10px; padding: 20px 22px; font-size: 14.5px; color: var(--muted);
@@ -217,6 +224,7 @@
     <a href="#features">Features</a>
     <a href="#difficulty">Difficulty</a>
     <a href="#journey">Journey</a>
+    <a href="#screens">Screens</a>
   </div>
 </div>
 
@@ -280,7 +288,7 @@
     <div class="card">
       <div class="icon" style="background:#FF4081;">✕</div>
       <h3>A forgiving mistake tracker</h3>
-      <p>One slip doesn't end your game. Mistake limits scale with difficulty, so the challenge stays fair, not punishing.</p>
+      <p>One slip doesn't end your game. Mistake limits scale with difficulty, and on your last life you can watch a short ad for one more.</p>
     </div>
     <div class="card">
       <div class="icon" style="background:#F4511E;">☁</div>
@@ -289,8 +297,8 @@
     </div>
     <div class="card">
       <div class="icon" style="background:#8E24AA;">🗓</div>
-      <h3>Daily Challenge</h3>
-      <p>A fresh puzzle every day, with streak tracking to keep you coming back.</p>
+      <h3>Daily Challenge &amp; reminders</h3>
+      <p>A fresh puzzle every day, with streak tracking — and an optional daily reminder at the time you choose.</p>
     </div>
     <div class="card">
       <div class="icon" style="background:#2E7D32;">🎯</div>
@@ -301,6 +309,21 @@
       <div class="icon" style="background:#FFB300;">🏆</div>
       <h3>Achievements &amp; leaderboard</h3>
       <p>Unlock achievements and board themes as you level up. Sign in with Google Play Games to sync progress and compete.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#0E7C86;">📈</div>
+      <h3>Progress at a glance</h3>
+      <p>A clean four-tab layout — Home, Journey, Progress and Profile — with your goals, statistics, personal bests and global rank one tap away.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#D84315;">🙂</div>
+      <h3>Your own profile</h3>
+      <p>Pick from 30 avatars or use a photo from your device (kept on your phone, never uploaded), and track your level and streak.</p>
+    </div>
+    <div class="card">
+      <div class="icon" style="background:#37474F;">⟲</div>
+      <h3>Phones &amp; tablets</h3>
+      <p>Plays in portrait or landscape, on phones and tablets, with the board, number pad and controls laid out for each.</p>
     </div>
   </div>
 </section>
@@ -325,10 +348,12 @@
   <p class="section-sub">When you're ready for something longer.</p>
   <div class="journey-band">
     <div class="journey-inner">
-      <div class="big">500 <span>levels across several regions</span></div>
+      <div class="big">500 <span>levels on an animated map</span></div>
       <p style="margin-top:10px; color:var(--muted); font-size:15px;">
-        The challenge rises gradually the whole way — from a gentle start through to an
-        endless run of Expert, Master, and Grandmaster boards for players who never want it to end.
+        Travel through six regions — Sunny Fields, Misty Peaks, Whispering Woods, Crimson Canyon,
+        Obsidian Spires and The Summit — with the challenge rising smoothly from one difficulty
+        into the next, then on Beyond the Summit for an endless run of Expert, Master, and
+        Grandmaster boards.
       </p>
     </div>
   </div>
@@ -348,6 +373,33 @@
   </div>
 </section>
 
+<section id="screens" class="wrap" style="padding:56px 24px;">
+  <h2>A look inside</h2>
+  <p class="section-sub">Screens from the current version of eSudoku.</p>
+  <div class="shot-row">
+    <div>
+      <div class="shot-frame"><img src="img/esudoku-game-easy.png" alt="eSudoku game screen on an Easy puzzle"></div>
+      <div class="shot-caption">Easy puzzle</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="img/esudoku-game-grandmaster.png" alt="eSudoku game screen on a Grandmaster puzzle"></div>
+      <div class="shot-caption">Grandmaster puzzle</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="img/esudoku-journey.png" alt="eSudoku Journey map, Chapter 1 Sunny Fields"></div>
+      <div class="shot-caption">Journey map</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="img/esudoku-progress.png" alt="eSudoku Progress tab with Daily Challenge, Weekly Goals and achievements"></div>
+      <div class="shot-caption">Progress</div>
+    </div>
+    <div>
+      <div class="shot-frame"><img src="img/esudoku-profile.png" alt="eSudoku Profile tab with level, streak and personal bests"></div>
+      <div class="shot-caption">Profile</div>
+    </div>
+  </div>
+</section>
+
 <section class="wrap">
   <h2>Free to play</h2>
   <p class="section-sub">Optional ads support the free tier. Upgrade any time.</p>
@@ -358,6 +410,7 @@
         <li>All difficulty levels &amp; Journey mode</li>
         <li>Daily Challenge &amp; Weekly Goals</li>
         <li>Achievements &amp; leaderboard</li>
+        <li>Watch a short ad for a bonus hint or an extra life</li>
         <li>Supported by ads</li>
       </ul>
     </div>
@@ -374,8 +427,8 @@
 
   <div class="privacy-note">
     Your game data — puzzle progress, statistics, and settings — is never used for analytics
-    or profiling; it exists solely to power the app's own features. Where advertising is shown,
-    that data is handled by Google AdMob under Google's own policies, as described in our
+    or profiling; it exists solely to power the app's own features. Advertising is served through
+    Google AdMob and its mediation partners under their own policies, as described in our
     <a href="https://sites.google.com/view/win-sudoku/privacy-policy" target="_blank">Privacy Policy</a>.
   </div>
 </section>

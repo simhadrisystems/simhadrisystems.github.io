@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Expense Tracker — Daily Sales</title>
-<meta name="description" content="Expense Tracker is an offline Android app for recording a business's daily expenses and sales summary, with cash reconciliation, reports and encrypted backups for one branch or many. Now in closed testing on Google Play." />
+<meta name="description" content="Expense Tracker is an offline Android app for recording a business's daily expenses and sales summary, with cash reconciliation, reports and encrypted backups for one branch or many. Available on Google Play." />
 <style>
   :root {
     /* From the app's own theme (ui/theme/Theme.kt): navy top bar, blue primary,
@@ -136,10 +136,6 @@
   .shot-frame img { width: 100%; border-radius: 13px; }
   .shot-caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; font-weight: 600; }
 
-  .soon-pill {
-    display: inline-block; padding: 12px 22px; border-radius: 999px;
-    border: 1.5px dashed rgba(255,255,255,0.7); color: #fff; font-weight: 700; font-size: 15px;
-  }
   .tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
   .tier { border-radius: 12px; padding: 22px 24px; border: 1px solid var(--panel-line); background: var(--panel); }
   .tier.paid { background: var(--navy); color: #fff; border-color: var(--navy); }
@@ -207,7 +203,7 @@
       for one branch or many. Built for business owners, fully offline, with no account and no ads.
     </p>
     <div class="cta-row">
-      <span class="soon-pill">Now in closed testing on Google Play</span>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.simhadri.expensetracker"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
       <a class="btn btn-ghost" href="guide/">Read the User Guide</a>
     </div>
   </div>

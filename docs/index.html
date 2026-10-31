@@ -171,10 +171,6 @@
   .biz-side .card-links a.text-link { color: var(--biz); }
   .calc-side .card-links a.text-link { color: var(--calc); }
   .exp-side .card-links a.text-link { color: var(--exp); }
-  .soon-tag {
-    display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
-    border: 1.5px dashed var(--exp); color: var(--exp);
-  }
   .card-links a.text-link:hover { text-decoration: underline; }
   .guide-links { width: 100%; margin-top: 4px; font-size: 0.85rem; color: var(--muted); }
   .guide-links a { color: var(--muted); text-decoration: underline; margin-right: 10px; }
@@ -405,7 +401,7 @@
           Fully offline — no account, no ads, no tracking.
         </p>
         <div class="card-links">
-          <span class="soon-tag">In closed testing on Google Play</span>
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.simhadri.expensetracker"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play"></a>
           <a class="text-link" href="expensetracker/">Learn More →</a>
           <a class="text-link" href="expensetracker/guide/">User Guide</a>
           <a class="text-link" href="https://sites.google.com/view/simhadri-expense-tracker/privacy-policy" style="font-weight:500;">Privacy Policy</a>

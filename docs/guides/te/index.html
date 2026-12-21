@@ -1104,6 +1104,32 @@
     <li>షీట్‌ను Downloads కు సేవ్ చేయడానికి <strong>Export to Excel</strong> (కుడివైపు పైన) తాకండి</li>
   </ul>
 
+  <h3>Quick Sale Check</h3>
+  <p>Daily Stock లో ఎంటర్ చేసే ముందు ఆ రోజు అమ్మకాల లెక్కను సరిచూసుకోవడానికి ఇది ఒక తాత్కాలిక షీట్. మీ ప్రస్తుత అమ్మకపు ధరలనే వాడుతుంది, కానీ సేవ్ చేసిన స్టాక్‌ను, పర్చేసెస్‌ను చదవదు, మార్చదు.</p>
+  <ol class="steps">
+    <li><strong>Quick Sale Check → Open</strong> తాకండి</li>
+    <li>ప్రతి ప్రొడక్ట్‌కు Opening (OB), Purchase (PQ), Closing (CB) టైప్ చేయండి. సేల్ క్వాంటిటీ, మొత్తం వెంటనే కనిపిస్తాయి. Closing అనేది Opening + Purchase కంటే ఎక్కువ ఉండకూడదు.</li>
+    <li>అమ్మిన క్వాంటిటీ మాత్రమే తెలిస్తే, టోటల్ పక్కన ఉన్న <strong>Direct Qty</strong> బటన్ నొక్కి సేల్ క్వాంటిటీ టైప్ చేయండి. తిరిగి మార్చడానికి <strong>OB/PQ/CB</strong> నొక్కండి.</li>
+    <li>చివరికి స్క్రోల్ చేసి UPI, ఖర్చులు, బ్యాంక్ డిపాజిట్ ఎంటర్ చేస్తే బ్యాంకులో వేయాల్సిన నగదు కనిపిస్తుంది</li>
+  </ol>
+  <div class="callout warn">ఈ స్క్రీన్‌లో ఏదీ సేవ్ కాదు. యాప్ తెరిచి ఉన్నంత వరకు మీ అంకెలు ఉంటాయి, యాప్ మూసేస్తే పోతాయి. కాపీ కావాలంటే <strong>⋮ → Export</strong> వాడండి.</div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Quick Sale Check menu (⋮)</th><th>ఏమి చేస్తుంది</th></tr>
+      <tr><td>Hide / Show Purchase Row</td><td>పర్చేసెస్ లేనప్పుడు PQ వరుసను దాచండి</td></tr>
+      <tr><td>Refresh Prices</td><td>Items / Products లో మార్చిన ధరలను తీసుకోండి</td></tr>
+      <tr><td>Export</td><td>ఈ షీట్‌ను ఎక్సెల్ ఫైల్‌గా సేవ్ చేయండి</td></tr>
+      <tr><td>Export Closing for Daily Stock Import</td><td>క్లోజింగ్ అంకెలను <span class="path">Daily Stock → ⋮ → Import Closing Balances</span> చదవగలిగే ఫైల్‌గా సేవ్ చేయండి. మళ్లీ టైప్ చేయనవసరం లేదు.</td></tr>
+      <tr><td>Export Closing as Next-Day Opening</td><td>నేటి క్లోజింగ్‌ను ఓపెనింగ్ అంకెలుగా సేవ్ చేయండి. మరుసటి రోజు ఇక్కడే ఇంపోర్ట్ చేయండి.</td></tr>
+      <tr><td>Import</td><td>ఈ స్క్రీన్ ఎక్సెల్ ఫైల్‌ను, లేదా Daily Stock Sheet / Closing Balances ఎక్స్‌పోర్ట్‌ను తీసుకోండి</td></tr>
+      <tr><td>Print</td><td>సేల్ షీట్‌ను ప్రింట్ చేయండి</td></tr>
+      <tr><td>Print Closing Stock</td><td>క్లోజింగ్ స్టాక్‌ను విలువతో సహా ప్రింట్ చేయండి</td></tr>
+      <tr><td>Clear All</td><td>ఈ తాత్కాలిక షీట్‌ను సున్నా చేయండి. సేవ్ చేసిన డేటాకు ఏమీ కాదు.</td></tr>
+    </table>
+  </div>
+  <p>రెండు క్లోజింగ్ ఎక్స్‌పోర్ట్‌లు, <strong>Print Closing Stock</strong> OB/PQ/CB మోడ్‌లో మాత్రమే పనిచేస్తాయి, ఎందుకంటే Direct Qty మోడ్‌లో క్లోజింగ్ అంకెలు ఉండవు.</p>
+
   <h3>Closing Balances</h3>
   <p>కేవలం ఆ రోజు మిగిలిన స్టాక్ క్వాంటిటీల వివరాలు. ఫిజికల్ వెరిఫికేషన్ కోసం వాడుకోవచ్చు.</p>
 
@@ -1122,6 +1148,37 @@
       <div class="phone-caption">Brand Wise Account</div>
     </div>
   </div>
+
+  <h3>Daily Sale Summary</h3>
+  <p>ప్రతి ఉదయం షేర్ చేయడానికి చిన్న రిపోర్ట్: IML, Beer, RTD గ్రూపుల ఓపెనింగ్ స్టాక్, వచ్చిన సరుకు, క్లోజింగ్ స్టాక్, అమ్మకం. కావాలంటే ఇంకో గ్రూప్ కూడా చేర్చవచ్చు. Reports తెరిచినప్పుడు తేదీ నిన్నటిదిగా ఉంటుంది.</p>
+  <ol class="steps">
+    <li><strong>Daily Sale Summary</strong> కార్డ్‌లో తేదీ సరిచూసుకోండి</li>
+    <li><strong>View Report</strong> తాకండి</li>
+    <li><strong>Share</strong> తాకి <strong>As message (WhatsApp / SMS)</strong> లేదా <strong>As file</strong> ఎంచుకోండి. కాగితంపై కావాలంటే <strong>Print</strong> తాకండి.</li>
+  </ol>
+  <p>ఉదాహరణ (నమూనా అంకెలు):</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th></th><th>OB</th><th>Rcpt</th><th>CB</th><th>Sale</th></tr>
+      <tr><td>IML — QQ</td><td>500</td><td>120</td><td>560</td><td>60</td></tr>
+      <tr><td>IML — PP</td><td>800</td><td>0</td><td>710</td><td>90</td></tr>
+      <tr><td><strong>IML Total</strong></td><td>1300</td><td>120</td><td>1270</td><td>150</td></tr>
+      <tr><td><strong>BEER</strong></td><td>400</td><td>240</td><td>520</td><td>120</td></tr>
+      <tr><td><strong>RTD</strong></td><td>60</td><td>0</td><td>48</td><td>12</td></tr>
+    </table>
+  </div>
+  <p>దీని కింద సైజుల వారీ పట్టికలో ప్రతి సైజుకు (DD, NN, PP, QQ, LL, బీర్ బాటిల్ సైజులు 650ML, 500ML, 330ML) ఓపెనింగ్, వచ్చిన సరుకు, మొత్తం స్టాక్, అమ్మకం, క్లోజింగ్ కనిపిస్తాయి.</p>
+
+  <h4>గ్రూపులు ఎంచుకోవడం</h4>
+  <p>ఏ ప్రొడక్ట్ టైప్ ఏ గ్రూప్‌లో లెక్కించాలో సెట్ చేయడానికి కార్డ్‌లోని <strong>Groups</strong> తాకండి:</p>
+  <ul>
+    <li>ప్రతి టైప్‌ను IML, RTD, మీ సొంత 4వ గ్రూప్‌లో ఉంచవచ్చు, లేదా రిపోర్ట్ నుండి తీసేయవచ్చు. Beer కు ఎప్పుడూ విడి గ్రూప్ ఉంటుంది.</li>
+    <li>4వ గ్రూప్ కావాలంటే దాని పేరు టైప్ చేసి, కనీసం ఒక ప్రొడక్ట్ టైప్‌ను దానికి కేటాయించండి</li>
+    <li>సైజుల వివరాలు చూపాల్సిన గ్రూపులకు టిక్ పెట్టండి. IML కు మొదటి నుంచే ఉంటుంది.</li>
+    <li>మొదట్లో Mixers RTD లో, Beer తప్ప మిగతా టైప్స్ అన్నీ IML లో లెక్కించబడతాయి. మొదటి రిపోర్ట్ షేర్ చేసే ముందు ఒకసారి సరిచూసుకోండి.</li>
+  </ul>
+  <p>ఈ సెట్టింగ్స్ ఆ ఫోన్‌లో మాత్రమే సేవ్ అవుతాయి.</p>
+  <div class="callout warn">రిపోర్ట్‌లో <strong>closing stock not yet entered for this date</strong> అని వస్తే, షేర్ చేసే ముందు Daily Stock లో ఆ రోజు క్లోజింగ్ బ్యాలెన్స్ ఎంటర్ చేసి సేవ్ చేయండి.</div>
 
   <h3>Purchase Report (Period)</h3>
   <p>ఒక నిర్దిష్ట కాలంలో (ఉదాహరణకు ఒక వారంలో లేదా నెలలో) వచ్చిన అన్ని ఇన్వాయిస్‌ల వివరాలు.</p>
@@ -1156,6 +1213,27 @@
       <tr><td>Delete Reconciliation Range</td><td>ఒక తేదీ పరిధిలో డే-ఎండ్ రికార్డులు రిమూవ్ చేయండి</td></tr>
     </table>
   </div>
+
+  <h3>Sales &amp; Profit Margin</h3>
+  <p>ఎంచుకున్న కాలంలో ప్రతి ప్రొడక్ట్ ఎంత అమ్ముడైంది, ఎంత లాభం వచ్చింది అనేది చూపిస్తుంది. చివర అన్ని ప్రొడక్ట్స్ మొత్తం ఉంటుంది.</p>
+  <ol class="steps">
+    <li><strong>Sales &amp; Profit Margin</strong> కార్డ్‌లో From మరియు To తేదీలు ఎంచుకోండి</li>
+    <li><strong>View Report</strong> తాకండి</li>
+    <li>పైన ఉన్న <strong>Print</strong> లేదా <strong>Share</strong> వాడండి</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <tr><th>కాలమ్</th><th>అర్థం</th></tr>
+      <tr><td>Sale Qty</td><td>ఆ కాలంలో అమ్మిన యూనిట్లు, సైజుల వారీగా</td></tr>
+      <tr><td>Buy Price / Sell Price</td><td>Items / Products లోని ప్రస్తుత ధరలు</td></tr>
+      <tr><td>Sale Amt</td><td>Daily Stock లో సేవ్ అయిన అమ్మకాల విలువ</td></tr>
+      <tr><td>Cost</td><td>Sale Qty × Buy Price</td></tr>
+      <tr><td>Margin</td><td>Sale Amt − Cost (లాభం)</td></tr>
+      <tr><td>Margin/Unit</td><td>Margin ÷ Sale Qty</td></tr>
+      <tr><td>Margin%</td><td>Margin ÷ Sale Amt × 100</td></tr>
+    </table>
+  </div>
+  <div class="callout warn">Cost లెక్కకు మొత్తం కాలానికి నేటి కొనుగోలు ధరనే వాడుతుంది. ఏదైనా ప్రొడక్ట్ కొనుగోలు ధర లేకపోయినా, పాతదైనా దాని లాభం తప్పుగా వస్తుంది, కాబట్టి ముందు <span class="path">Items / Products</span> లో ధరలు సరిచూసుకోండి. రోజువారీ ఖర్చులు ఇందులో తీసివేయబడవు.</div>
 
   <h3>Monthly Stock Purchases</h3>
   <p>ఎంచుకున్న నెలలో ప్రతి ప్రొడక్ట్‌కు మొత్తం కొనుగోళ్ల క్వాంటిటీలు, ఒక ప్రొడక్ట్‌కు ఒక row.</p>

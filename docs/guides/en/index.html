@@ -1007,6 +1007,32 @@
     <li>Tap <strong>Export to Excel</strong> (top-right) to save the sheet to Downloads</li>
   </ul>
 
+  <h3>Quick Sale Check</h3>
+  <p>A scratchpad for checking a day's sale figures before you enter them in Daily Stock. It uses your current sale prices, but it never reads or changes your saved stock or purchases.</p>
+  <ol class="steps">
+    <li>Tap <strong>Quick Sale Check → Open</strong></li>
+    <li>Type Opening (OB), Purchase (PQ) and Closing (CB) for each product. The sale quantity and amount appear as you type. Closing can't be more than Opening + Purchase.</li>
+    <li>If you only know the quantity sold, tap the <strong>Direct Qty</strong> button beside the total and type the sale quantity. Tap <strong>OB/PQ/CB</strong> to switch back.</li>
+    <li>Scroll to the end to enter UPI, expenses and bank deposits, and see the cash for deposit</li>
+  </ol>
+  <div class="callout warn">Nothing on this screen is saved. Your figures stay while the app is open and are cleared when it closes. Use <strong>⋮ → Export</strong> to keep a copy.</div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Quick Sale Check menu (⋮)</th><th>What it does</th></tr>
+      <tr><td>Hide / Show Purchase Row</td><td>Hides the PQ row when you have no purchases to enter</td></tr>
+      <tr><td>Refresh Prices</td><td>Picks up price changes made in Items / Products</td></tr>
+      <tr><td>Export</td><td>Saves this sheet as an Excel file</td></tr>
+      <tr><td>Export Closing for Daily Stock Import</td><td>Saves the closing figures in a file that <span class="path">Daily Stock → ⋮ → Import Closing Balances</span> can read, so you don't type them twice</td></tr>
+      <tr><td>Export Closing as Next-Day Opening</td><td>Saves today's closing as opening figures. Import the file here the next day.</td></tr>
+      <tr><td>Import</td><td>Reads an Excel file made by this screen, or a Daily Stock Sheet or Closing Balances export</td></tr>
+      <tr><td>Print</td><td>Prints the sale sheet</td></tr>
+      <tr><td>Print Closing Stock</td><td>Prints the closing stock with its value</td></tr>
+      <tr><td>Clear All</td><td>Resets this scratchpad to zero. Your saved data is not affected.</td></tr>
+    </table>
+  </div>
+  <p>The two closing exports and <strong>Print Closing Stock</strong> need the OB/PQ/CB mode, because Direct Qty mode has no closing figures.</p>
+
   <h3>Closing Balances</h3>
   <p>End-of-day stock quantities per product across all sizes on a selected date. Useful for a quick physical stock verification.</p>
 
@@ -1025,6 +1051,37 @@
       <div class="phone-caption">Brand Wise Account</div>
     </div>
   </div>
+
+  <h3>Daily Sale Summary</h3>
+  <p>A short report to share each morning: opening stock, receipts, closing stock and sale for IML, Beer and RTD, plus one more group if you need it. The date is set to yesterday when you open Reports.</p>
+  <ol class="steps">
+    <li>On the <strong>Daily Sale Summary</strong> card, check the date</li>
+    <li>Tap <strong>View Report</strong></li>
+    <li>Tap <strong>Share</strong> and choose <strong>As message (WhatsApp / SMS)</strong> or <strong>As file</strong>. Tap <strong>Print</strong> for a paper copy.</li>
+  </ol>
+  <p>Example (sample figures):</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th></th><th>OB</th><th>Rcpt</th><th>CB</th><th>Sale</th></tr>
+      <tr><td>IML — QQ</td><td>500</td><td>120</td><td>560</td><td>60</td></tr>
+      <tr><td>IML — PP</td><td>800</td><td>0</td><td>710</td><td>90</td></tr>
+      <tr><td><strong>IML Total</strong></td><td>1300</td><td>120</td><td>1270</td><td>150</td></tr>
+      <tr><td><strong>BEER</strong></td><td>400</td><td>240</td><td>520</td><td>120</td></tr>
+      <tr><td><strong>RTD</strong></td><td>60</td><td>0</td><td>48</td><td>12</td></tr>
+    </table>
+  </div>
+  <p>Below this, a size-wise table shows opening, receipts, total stock, sales and closing for each size: DD, NN, PP, QQ, LL and the beer bottle sizes 650ML, 500ML and 330ML.</p>
+
+  <h4>Choosing the groups</h4>
+  <p>Tap <strong>Groups</strong> on the card to set which product types are counted where:</p>
+  <ul>
+    <li>Each type can go to IML, RTD, your own 4th group, or be left out of the report. Beer always has its own group.</li>
+    <li>To use a 4th group, type its name and assign at least one product type to it</li>
+    <li>Tick the groups that should show a size break-up. IML shows it from the start.</li>
+    <li>At first, Mixers are counted in RTD and every other type except Beer in IML. Check this once before you share your first report.</li>
+  </ul>
+  <p>These settings are kept on that phone only.</p>
+  <div class="callout warn">If the report says <strong>closing stock not yet entered for this date</strong>, enter and save that day's closing balances in Daily Stock before sharing it.</div>
 
   <h3>Purchase Report (Period)</h3>
   <p>All purchase records within a date range, grouped by invoice — useful for supplier-wise or invoice-wise reconciliation.</p>
@@ -1059,6 +1116,27 @@
       <tr><td>Delete Reconciliation Range</td><td>Remove day-end records for a date range</td></tr>
     </table>
   </div>
+
+  <h3>Sales &amp; Profit Margin</h3>
+  <p>Shows what each product sold and earned over a period, with a total for all products at the end.</p>
+  <ol class="steps">
+    <li>On the <strong>Sales &amp; Profit Margin</strong> card, select the From and To dates</li>
+    <li>Tap <strong>View Report</strong></li>
+    <li>Use <strong>Print</strong> or <strong>Share</strong> at the top</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Column</th><th>Meaning</th></tr>
+      <tr><td>Sale Qty</td><td>Units sold in the period, by size</td></tr>
+      <tr><td>Buy Price / Sell Price</td><td>The current prices in Items / Products</td></tr>
+      <tr><td>Sale Amt</td><td>The sale amount saved in Daily Stock</td></tr>
+      <tr><td>Cost</td><td>Sale Qty × Buy Price</td></tr>
+      <tr><td>Margin</td><td>Sale Amt − Cost</td></tr>
+      <tr><td>Margin/Unit</td><td>Margin ÷ Sale Qty</td></tr>
+      <tr><td>Margin%</td><td>Margin ÷ Sale Amt × 100</td></tr>
+    </table>
+  </div>
+  <div class="callout warn">Cost uses today's buy price for the whole period. If a product's buy price is missing or out of date, its margin will be wrong, so check the prices in <span class="path">Items / Products</span> first. Day expenses are not deducted.</div>
 
   <h3>Monthly Stock Purchases</h3>
   <p>Total purchase quantities per product for a selected month, one row per product.</p>

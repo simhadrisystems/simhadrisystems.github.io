@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinEntry — User Guide v1.1</title>
+  <title>WinEntry — User Guide v1.5.3</title>
   <style>
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -368,9 +368,9 @@
     </div>
     <p class="tagline">Specialized Retail Inventory &amp; Accountability &nbsp;·&nbsp; Daily Stock &nbsp;·&nbsp; Sales &nbsp;·&nbsp; Purchases</p>
     <div class="header-meta">
-      <span>Version 1.1 (Build 4)</span>
+      <span>Version 1.5.3 (Build 23)</span>
       <span>Android App</span>
-      <span>Updated May 2026</span>
+      <span>Updated December 2026</span>
     </div>
   </div>
 </header>
@@ -806,18 +806,24 @@
   <h3>Day-End Reconciliation</h3>
   <p>After entering closing balances, scroll to the bottom of the list to complete the day-end summary:</p>
   <ul>
-    <li><strong>Total Day Sales</strong> — calculated automatically from all products and their prices</li>
-    <li><strong>UPI Receipts</strong> — total UPI and digital payment collections for the day (₹)</li>
-    <li><strong>Day Expenses</strong> — any petty cash expenses paid that day</li>
-    <li><strong>Cash for Deposit</strong> — calculated as Sales − UPI − Expenses (shown in red if negative)</li>
-    <li><strong>Cash Deposit</strong> — amount physically deposited in the bank</li>
-    <li><strong>Notes</strong> — any remarks for the day</li>
+    <li><strong>A — Total day sales</strong> — calculated automatically from all products and their prices</li>
+    <li><strong>B — Misc Receipts 01</strong> — any other money received that day, apart from product sales (₹)</li>
+    <li><strong>C — Misc Receipts 02</strong> — a second field for other receipts (₹)</li>
+    <li><strong>D — Total receipts</strong> — calculated as A + B + C</li>
+    <li><strong>E — UPI / Online receipts</strong> — total UPI and digital payment collections for the day (₹)</li>
+    <li><strong>F — Day expenses</strong> — any petty cash expenses paid that day</li>
+    <li><strong>G — Cash for deposit</strong> — calculated as D − E − F (shown in red if negative)</li>
+    <li><strong>H — Bank deposits</strong> — amount physically deposited in the bank</li>
+    <li><strong>I — Notes</strong> — any remarks for the day</li>
   </ul>
-  <p>Tap <strong>Save</strong> at the bottom of the reconciliation section to lock the day-end summary.</p>
+  <p>The dark bar at the top of this section shows the date and your closing stock (value and units). Tap <strong>SAVE</strong> in that bar to save the day-end summary. Leave the Misc Receipts at 0 if you don't need them.</p>
+
+  <h4>Renaming the Misc Receipts</h4>
+  <p>Tap the <strong>Misc Receipts 01</strong> or <strong>Misc Receipts 02</strong> label, type the names your shop uses (up to 24 characters each) and tap <strong>Save</strong>. Your names also appear in the Monthly Sale Data report and on printouts. Names are kept on that phone only, so set them again on each phone you use.</p>
 
   <div class="screenshots-row">
     <div class="phone-wrap">
-      <img src="img/WinEntry_DayEndReconciliation.png" alt=“Day end reconciliation” style="width:250px; border-radius:20px;" />
+      <img src="img/WinEntry_DayEndReconciliation_v153.png" alt=“Day end reconciliation” style="width:250px; border-radius:20px;" />
       <div class="phone-caption">Day-end reconciliation</div>
     </div>
   </div>
@@ -1029,11 +1035,19 @@
   </ol>
 
   <h3>Monthly Sale Data</h3>
-  <p>Shows the day-end commit totals (sale amount, UPI receipts, expenses, cash deposit) for each day in a selected month — for monthly reconciliation and accounts.</p>
+  <p>Shows the day-end commit totals (sale amount, UPI receipts, expenses, cash deposit) for each day in a selected month — for monthly reconciliation and accounts. The <strong>Sales</strong> column shows Total receipts: day sales plus Misc Receipts.</p>
   <ol class="steps">
     <li>Tap <strong>Monthly Sale Data</strong></li>
     <li>Navigate months using the ◀ and ▶ arrows, or tap the month name to jump to any month/year</li>
+    <li>Tap the <strong>Sales</strong> heading to show the two Misc Receipts columns; tap it again to hide them. Share and Print include these columns only while they are showing.</li>
   </ol>
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="img/WinEntry_MonthlyMiscReceipts.png" alt="Monthly Sale Data with Misc Receipts showing" style="width:320px; border-radius:20px;" />
+      <div class="phone-caption">Monthly Sale Data with Misc Receipts showing</div>
+    </div>
+  </div>
+
   <p>Days with no saved day-end reconciliation are highlighted in amber with a * marker. Days where closing balances were updated after reconciliation are marked with a refresh icon (stale — consider re-committing those days for accuracy). Column totals appear at the bottom; cash amounts shown in red if negative.</p>
 
   <div class="table-wrap">
@@ -1041,7 +1055,7 @@
       <tr><th>Monthly Summary Menu (⋮)</th><th>What it does</th></tr>
       <tr><td>Share</td><td>Share the report as a colour-coded HTML file</td></tr>
       <tr><td>Print / Save as PDF</td><td>Print or save using your phone's print service</td></tr>
-      <tr><td>Import Reconciliation from Cloud</td><td>Pull day-end data from your cloud workspace</td></tr>
+      <tr><td>Import Reconciliation from Cloud</td><td>Pull day-end data for all dates from your cloud workspace. Days with unsynced changes on this phone are kept as they are.</td></tr>
       <tr><td>Delete Reconciliation Range</td><td>Remove day-end records for a date range</td></tr>
     </table>
   </div>
@@ -1362,6 +1376,7 @@
       <tr><td>"Drive Backup Pending" for more than a day</td><td>Tap the card → Send Reminder</td></tr>
       <tr><td>Sync icon is red on Home screen</td><td>Check internet connection, then tap the sync icon to retry</td></tr>
       <tr><td>Opening balance looks wrong</td><td>Check if the previous day was committed — open that date in Daily Stock and verify the closing balance was saved</td></tr>
+      <tr><td>Bank deposits show as 0 and the amount appears in Notes</td><td>This can follow a cloud import made with a version before 1.5.3. Update the app, tap the sync icon, then <span class="path">Reports → Monthly Sale Data → ⋮ → Import Reconciliation from Cloud</span></td></tr>
       <tr><td>Product missing from the daily stock list</td><td><span class="path">Items/Products → Download Standard Product List</span> to get the latest list from admin</td></tr>
       <tr><td>"Account Not Activated" when downloading products</td><td>Admin needs to add your account — contact admin by email or WhatsApp</td></tr>
       <tr><td>App shows "Sign in again to complete" after account deletion</td><td>Sign out, sign back in with the same account, then go to <span class="path">Business Info → ⋮ → Complete Account Deletion</span></td></tr>
@@ -1384,7 +1399,7 @@
 <footer>
   <p>WinEntry &nbsp;·&nbsp; Specialized Retail Inventory &amp; Accountability Tool</p>
   <p>Simhadri Systems &nbsp;·&nbsp; simhadrisystems@gmail.com</p>
-  <p>Guide updated May 2026 &nbsp;·&nbsp; Version 1.1 (Build 4)</p>
+  <p>Guide updated December 2026 &nbsp;·&nbsp; Version 1.5.3 (Build 23)</p>
 </footer>
 
 </body>

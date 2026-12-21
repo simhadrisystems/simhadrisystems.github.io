@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinEntry — వినియోగదారు మార్గదర్శి v1.1</title>
+  <title>WinEntry — వినియోగదారు మార్గదర్శి v1.5.3</title>
   <style>
     /* ── Telugu Fonts ── */
     @font-face {
@@ -508,9 +508,9 @@
     </div>
     <p class="tagline">ప్రత్యేక రిటైల్ ఇన్వెంటరీ &amp; అకౌంటబిలిటీ &nbsp;·&nbsp; రోజువారీ స్టాక్ &nbsp;·&nbsp; అమ్మకాలు &nbsp;·&nbsp; కొనుగోళ్లు</p>
     <div class="header-meta">
-      <span>వెర్షన్ 1.1 (బిల్డ్ 4)</span>
+      <span>వెర్షన్ 1.5.3 (బిల్డ్ 23)</span>
       <span>ఆండ్రాయిడ్ యాప్</span>
-      <span>మే 2026</span>
+      <span>డిసెంబర్ 2026</span>
     </div>
   </div>
 </header>
@@ -932,18 +932,24 @@
   <h3>డే-ఎండ్ రికన్సిలియేషన్ (Day-End Reconciliation)</h3>
   <p>క్లోజింగ్ బ్యాలెన్స్ ఎంటర్ చేసాక, స్క్రీన్ కింది భాగానికి స్క్రోల్ చేస్తే రోజువారీ క్యాష్ లెక్కల సమ్మరీ కనిపిస్తుంది:</p>
   <ul>
-    <li><strong>Total Day Sales</strong> — మొత్తం అమ్మకాల విలువ (ధరల ప్రకారం ఆటోమేటిక్‌గా లెక్కించబడుతుంది).</li>
-    <li><strong>UPI Receipts</strong> — ఆ రోజు ఆన్‌లైన్/UPI ద్వారా వచ్చిన మొత్తం (₹).</li>
-    <li><strong>Day Expenses</strong> — ఆ రోజు జరిగిన చిల్లర ఖర్చులు (Petty Cash).</li>
-    <li><strong>Cash for Deposit</strong> — బ్యాంకులో వేయాల్సిన నగదు (Sales − UPI − Expenses రూపంలో ఆటోమేటిక్‌గా లెక్కించబడుతుంది).</li>
-    <li><strong>Cash Deposit</strong> — మీరు బ్యాంకులో లేదా గల్లా పెట్టెలో జమ చేసిన అసలు నగదు.</li>
-    <li><strong>Notes</strong> — ఏవైనా రిమార్కులు ఉంటే రాయవచ్చు.</li>
+    <li><strong>A — Total day sales</strong> — మొత్తం అమ్మకాల విలువ (ధరల ప్రకారం ఆటోమేటిక్‌గా లెక్కించబడుతుంది).</li>
+    <li><strong>B — Misc Receipts 01</strong> — సరుకుల అమ్మకాలు కాకుండా ఆ రోజు వచ్చిన ఇతర మొత్తం (₹).</li>
+    <li><strong>C — Misc Receipts 02</strong> — ఇతర వసూళ్ల కోసం రెండో ఫీల్డ్ (₹).</li>
+    <li><strong>D — Total receipts</strong> — మొత్తం వసూళ్లు (A + B + C, ఆటోమేటిక్‌గా లెక్కించబడుతుంది).</li>
+    <li><strong>E — UPI / Online receipts</strong> — ఆ రోజు ఆన్‌లైన్/UPI ద్వారా వచ్చిన మొత్తం (₹).</li>
+    <li><strong>F — Day expenses</strong> — ఆ రోజు జరిగిన చిల్లర ఖర్చులు (Petty Cash).</li>
+    <li><strong>G — Cash for deposit</strong> — బ్యాంకులో వేయాల్సిన నగదు (D − E − F, ఆటోమేటిక్‌గా లెక్కించబడుతుంది).</li>
+    <li><strong>H — Bank deposits</strong> — మీరు బ్యాంకులో జమ చేసిన అసలు నగదు.</li>
+    <li><strong>I — Notes</strong> — ఏవైనా రిమార్కులు ఉంటే రాయవచ్చు.</li>
   </ul>
-  <p>వివరాలన్నీ నింపాక కింద ఉన్న <strong>Save</strong> బటన్ నొక్కి రోజువారీ లెక్కను లాక్ చేయండి. తప్పులు ఉంటే మళ్లీ ఎడిట్ చేసి సేవ్ చేయవచ్చు, పాత డేటా స్థానంలో కొత్తది సేవ్ అవుతుంది.</p>
+  <p>ఈ భాగం పైన ఉన్న డార్క్ బార్‌లో తేదీ, క్లోజింగ్ స్టాక్ (విలువ మరియు యూనిట్లు) కనిపిస్తాయి. వివరాలన్నీ నింపాక అదే బార్‌లో ఉన్న <strong>SAVE</strong> బటన్ నొక్కండి. Misc Receipts అవసరం లేకపోతే 0 గానే వదిలేయండి.</p>
+
+  <h4>Misc Receipts పేర్లు మార్చడం</h4>
+  <p><strong>Misc Receipts 01</strong> లేదా <strong>Misc Receipts 02</strong> పేరుపై తాకి, మీ షాపులో వాడే పేర్లు టైప్ చేసి (ఒక్కోటి 24 అక్షరాల వరకు) <strong>Save</strong> నొక్కండి. ఆ పేర్లు Monthly Sale Data రిపోర్ట్‌లో, ప్రింట్‌లలో కూడా కనిపిస్తాయి. పేర్లు ఆ ఫోన్‌లో మాత్రమే సేవ్ అవుతాయి, కాబట్టి మీరు వాడే ప్రతి ఫోన్‌లో విడిగా సెట్ చేయండి.</p>
 
   <div class="screenshots-row">
     <div class="phone-wrap">
-      <img src="../en/img/WinEntry_DayEndReconciliation.png" alt="Day-end reconciliation" style="width:250px; border-radius:20px;" />
+      <img src="../en/img/WinEntry_DayEndReconciliation_v153.png" alt="Day-end reconciliation" style="width:250px; border-radius:20px;" />
       <div class="phone-caption">Day-end reconciliation</div>
     </div>
   </div>
@@ -1126,11 +1132,19 @@
   </ol>
 
   <h3>Monthly Sale Data</h3>
-  <p>ఒక నెలలోని ప్రతి రోజు యొక్క సేల్స్ అమౌంట్, UPI కలెక్షన్, ఖర్చులు మరియు క్యాష్ డిపాజిట్ వివరాల మంత్లీ సమ్మరీ. లోపాలున్న రోజులు ఇందులో కలర్ కోడింగ్ ద్వారా (అంబర్ రంగులో) హైలైట్ అవుతాయి.</p>
+  <p>ఒక నెలలోని ప్రతి రోజు యొక్క సేల్స్ అమౌంట్, UPI కలెక్షన్, ఖర్చులు మరియు క్యాష్ డిపాజిట్ వివరాల మంత్లీ సమ్మరీ. <strong>Sales</strong> కాలమ్‌లో Total receipts (అమ్మకాలు + Misc Receipts) కనిపిస్తుంది. లోపాలున్న రోజులు ఇందులో కలర్ కోడింగ్ ద్వారా (అంబర్ రంగులో) హైలైట్ అవుతాయి.</p>
   <ol class="steps">
     <li><strong>Monthly Sale Data</strong> తాకండి</li>
     <li>◀ మరియు ▶ బాణాలతో నెలలు నావిగేట్ చేయండి, లేదా నెల పేరు తాకి ఏ నెల/సంవత్సరానికైనా జంప్ చేయండి</li>
+    <li><strong>Sales</strong> హెడింగ్‌పై తాకితే రెండు Misc Receipts కాలమ్స్ కనిపిస్తాయి; మళ్లీ తాకితే దాగిపోతాయి. అవి కనిపిస్తున్నప్పుడు మాత్రమే Share మరియు Print లో వస్తాయి.</li>
   </ol>
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_MonthlyMiscReceipts.png" alt="Monthly Sale Data — Misc Receipts తో" style="width:320px; border-radius:20px;" />
+      <div class="phone-caption">Monthly Sale Data — Misc Receipts తో</div>
+    </div>
+  </div>
+
   <p>డే-ఎండ్ రికన్సిలియేషన్ సేవ్ కాని రోజులు అంబర్ రంగులో * మార్కర్‌తో హైలైట్ అవుతాయి. క్లోజింగ్ బ్యాలెన్స్ రికన్సిలియేషన్ తర్వాత అప్‌డేట్ అయిన రోజులు రిఫ్రెష్ ఐకాన్‌తో మార్క్ అవుతాయి. కాలమ్ టోటల్స్ కిందన కనిపిస్తాయి; నెగెటివ్ అయితే రెడ్‌లో చూపిస్తాయి.</p>
 
   <div class="table-wrap">
@@ -1138,7 +1152,7 @@
       <tr><th>Monthly Summary Menu (⋮)</th><th>ఏమి చేస్తుంది</th></tr>
       <tr><td>Share</td><td>రిపోర్ట్‌ను కలర్-కోడెడ్ HTML ఫైల్‌గా షేర్ చేయండి</td></tr>
       <tr><td>Print / Save as PDF</td><td>ఫోన్ ప్రింట్ సర్వీస్ ద్వారా ప్రింట్ చేయండి లేదా PDF గా సేవ్ చేయండి</td></tr>
-      <tr><td>Import Reconciliation from Cloud</td><td>క్లౌడ్ నుండి డే-ఎండ్ డేటా తీసుకోండి</td></tr>
+      <tr><td>Import Reconciliation from Cloud</td><td>అన్ని తేదీల డే-ఎండ్ డేటాను క్లౌడ్ నుండి తీసుకోండి. ఈ ఫోన్‌లో ఇంకా Sync కాని మార్పులు ఉన్న రోజులు అలాగే ఉంటాయి.</td></tr>
       <tr><td>Delete Reconciliation Range</td><td>ఒక తేదీ పరిధిలో డే-ఎండ్ రికార్డులు రిమూవ్ చేయండి</td></tr>
     </table>
   </div>
@@ -1464,6 +1478,7 @@
       <tr><td>"Drive Backup Pending" ఒక రోజు కంటే ఎక్కువ కాలం ఉంది</td><td>Card తాకి → Send Reminder</td></tr>
       <tr><td>హోమ్ స్క్రీన్‌లో సింక్ ఐకాన్ రెడ్ కలర్‌లో ఉంది</td><td>మీ ఇంటర్నెట్ కనెక్షన్ చెక్ చేసి, ఆ ఐకాన్ పై మరోసారి క్లిక్ చేయండి</td></tr>
       <tr><td>ఓపెనింగ్ బ్యాలెన్స్ తప్పుగా చూపిస్తోంది</td><td>నిన్నటి రోజు డే-ఎండ్ రికన్సిలియేషన్ కరెక్ట్‌గా సేవ్ అయిందో లేదో Daily Stock లో ఒకసారి చెక్ చేసుకోండి</td></tr>
+      <tr><td>Bank deposits 0 గా ఉండి, ఆ మొత్తం Notes లో కనిపిస్తోంది</td><td>1.5.3 కంటే పాత వెర్షన్‌తో క్లౌడ్ నుండి ఇంపోర్ట్ చేస్తే ఇలా జరగవచ్చు. యాప్ అప్‌డేట్ చేసి, సింక్ ఐకాన్ నొక్కి, తర్వాత <span class="path">Reports → Monthly Sale Data → ⋮ → Import Reconciliation from Cloud</span> తాకండి</td></tr>
       <tr><td>Daily stock list లో product లేదు</td><td><span class="path">Items/Products → Download Standard Product List</span> run చేయండి</td></tr>
       <tr><td>"Account Not Activated" error వస్తోంది</td><td>Email లేదా WhatsApp ద్వారా అడ్మిన్‌ను contact చేయండి</td></tr>
       <tr><td>Account deletion తర్వాత "Sign in again to complete" చూపిస్తోంది</td><td>Sign out చేసి same account తో sign in చేసి <span class="path">Business Info → ⋮ → Complete Account Deletion</span> కి వెళ్ళండి</td></tr>
@@ -1486,7 +1501,7 @@
 <footer>
   <p>WinEntry &nbsp;·&nbsp; రిటైల్ ఇన్వెంటరీ మేనేజ్‌మెంట్ యాప్</p>
   <p>Simhadri Systems &nbsp;·&nbsp; simhadrisystems@gmail.com</p>
-  <p>మే 2026 నవీకరణ &nbsp;·&nbsp; Version 1.1 (Build 4)</p>
+  <p>డిసెంబర్ 2026 నవీకరణ &nbsp;·&nbsp; Version 1.5.3 (Build 23)</p>
 </footer>
 
 </body>

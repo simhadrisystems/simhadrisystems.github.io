@@ -412,7 +412,7 @@
     <li><strong>Calculated Sales</strong> — Opening Balance + Purchases − Closing Balance = Daily Sale, computed automatically for every product and size</li>
     <li><strong>Multilingual Interface</strong> — Currently supports English and Telugu; can be localised to any other Indian language with minimal technical changes</li>
     <li><strong>Privacy-First Design</strong> — Operates fully offline by default to keep your business data local, with optional secure cloud backup for multi-device syncing</li>
-    <li><strong>Excel Export</strong> — Every report and record can be exported to Excel for audits, accounting, regulatory submission or data backup</li>
+    <li><strong>Excel Export</strong> — Stock, closing balance and purchase records can be exported to Excel for audits, accounting or data backup; reports can be printed, saved as PDF or shared</li>
   </ul>
 
   <h3>Why It's Valuable</h3>
@@ -595,7 +595,7 @@
     <strong>If "Request Access" appears instead of "Download":</strong> Your account has not been activated by the admin yet. Tap "Request Access" to send an activation request by email or WhatsApp. Once the admin adds your account to the invited list, come back and tap Download.
   </div>
   <p>After downloading, go to <span class="path">Items/Products → Product Display Order</span> to arrange products in the order you count your stock. This makes daily closing entry faster.</p>
-  <p>The order you set here is reflected consistently throughout the app — Daily Stock Entry, Opening Stock, and all reports show products in exactly this sequence. To reorder: tap <span class="path">Product Display Order</span>, switch on <strong>Edit</strong>, then drag rows using the handle on the left, or tap the ↑ ↓ nudge arrows beside each product. Tap <strong>Renumber &amp; Save</strong> when done. Double-tap any product row (with Edit switched off) to deactivate it — deactivated products move to an Inactive section at the bottom and are hidden from daily stock entry.</p>
+  <p>The order you set here is reflected consistently throughout the app — Daily Stock Entry, Opening Stock, and all reports show products in exactly this sequence. To reorder: tap <span class="path">Product Display Order</span>, switch on <strong>Edit Order</strong>, then drag rows using the handle on the left, or tap the ↑ ↓ nudge arrows beside each product. Tap <strong>Renumber &amp; Save</strong> when done. Double-tap any product row (with Edit Order switched off) to deactivate it — deactivated products move to an Inactive section at the bottom and are hidden from daily stock entry.</p>
 
   <hr />
 
@@ -622,7 +622,7 @@
   </div>
 
   <p>Once loaded, a green tick appears and the card shows "Trial setup complete — you're all set!"</p>
-  <div class="callout tip">Sample data can be cleared later. Go to <span class="path">Settings → Help &amp; Support → Import Test Data</span> to reload fresh sample data. To wipe all local data: <span class="path">Settings → Business Info → (⋮ menu) → Clear Local Data</span>.</div>
+  <div class="callout tip">Sample data can be cleared later. To remove all daily stock, use <span class="path">Daily Stock → ⋮ → Clear All History (All Dates)</span>. After that you can load sample data again from <span class="path">Settings → Help &amp; Support → Import Test Data</span>.</div>
 
   <hr />
 
@@ -659,13 +659,14 @@
     <ol class="steps">
       <li>Tap <strong>Enter</strong> next to "Setup Opening Stock (manual)" to open the Opening Stock Setup screen</li>
       <li>Tap <strong>⋮</strong> (top-right menu) → <strong>Download Template</strong></li>
-      <li>The app saves a pre-filled Excel file to your phone's Downloads folder. The template has one row per product with columns for each size (L, QQ, PP, NN, DD). Product codes are already filled in — do not change them.</li>
+      <li>The app saves a pre-filled Excel file to your phone's Downloads folder. The template has one row per product with columns for each size (QQ, PP, NN, DD). Product codes are already filled in — do not change them.</li>
       <li>Open the template on a computer or on your phone in Google Sheets / Microsoft Excel</li>
       <li>Enter your opening stock counts in the quantity columns for each product and size. Leave a cell blank or enter 0 if you have none of that size.</li>
       <li>Save the file and transfer it back to your phone (via WhatsApp, Google Drive, email or USB)</li>
       <li>Back in the Opening Stock Setup screen, tap <strong>⋮ → Import from Excel</strong></li>
       <li>Select the saved file from your phone's storage</li>
-      <li>The app imports the figures and shows an import result summary (see <a href="#s12">Section 12</a> for details)</li>
+      <li>Check the summary and tap <strong>Fill Grid</strong>. The figures are placed on the screen, but nothing is saved yet.</li>
+      <li>Review the figures, then tap <strong>SAVE</strong> (or <strong>UPDATE</strong>)</li>
     </ol>
     <div class="screenshots-row">
       <div class="phone-wrap">
@@ -677,7 +678,7 @@
         <div class="phone-caption"> Excel Template</div>
       </div>
     </div>
-    <div class="callout tip">After import, review the figures on screen before tapping SAVE. The bottom bar shows sync status and buttons to <strong>Upload to Cloud</strong> or <strong>Restore from Cloud</strong> once you have saved.</div>
+    <div class="callout tip">The bottom bar shows the sync status. <strong>Upload to Cloud</strong> and <strong>Restore from Cloud</strong> are in the ⋮ menu.</div>
   </div>
 
   <p>Once saved (by either method), a green tick appears on Step 4 and the Getting Started card disappears automatically when all required steps are complete.</p>
@@ -713,7 +714,7 @@
       <tr><th>Card</th><th>What it does</th></tr>
       <tr><td>Daily Closing Stock Entry</td><td>Enter today's closing unit count and commit day-end totals</td></tr>
       <tr><td>Purchases</td><td>Record supplier delivery invoices with reference number, quantities and prices</td></tr>
-      <tr><td>Reports</td><td>View and export daily, period and monthly reports to Excel</td></tr>
+      <tr><td>Reports</td><td>View, print and share daily, period and monthly reports</td></tr>
       <tr><td>Items / Products</td><td>Manage product list, display order and opening stock</td></tr>
       <tr><td>Settings</td><td>Business info, language, cloud backup, sync settings and support</td></tr>
     </table>
@@ -758,7 +759,7 @@
     <li>Each row shows the Opening Balance (OB) and Purchases (PQ) already filled in</li>
     <li>Tap a Closing Balance field and type the unit count you physically counted</li>
     <li>Sale quantity (SQ) is shown instantly: SQ = OB + PQ − CB</li>
-    <li>Tap the <strong>Save</strong> button (green checkmark in toolbar) when all products are entered</li>
+    <li>Tap <strong>SAVE</strong> in the top bar when all products are entered</li>
   </ol>
 
   <div class="screenshots-row">
@@ -780,12 +781,12 @@
 
   <ol class="steps">
     <li>In the Daily Stock screen, tap <strong>⋮</strong> (top-right) → <strong>Download Closing Template</strong></li>
-    <li>The app saves a pre-filled Excel file to your Downloads folder. The template has one row per product with columns for each size (L, QQ, PP, NN, DD) and one column for the date. Product codes and names are already filled — do not change them.</li>
+    <li>The app saves a pre-filled Excel file to your Downloads folder. The template has one row per product with columns for each size (QQ, PP, NN, DD) and one column for the date. Product codes and names are already filled — do not change them.</li>
     <li>Open the template on a computer or in Google Sheets / Microsoft Excel</li>
     <li>Enter the closing balance counts for each product and size. Leave a cell blank or enter 0 if you have none of that size.</li>
     <li>Set the date column to the trading date you are entering for.</li>
     <li>Save the file and transfer it back to your phone (via WhatsApp, Google Drive, email or USB)</li>
-    <li>Back in the Daily Stock screen, tap <strong>⋮ → Import Closing</strong></li>
+    <li>Back in the Daily Stock screen, tap <strong>⋮ → Import Closing Balances</strong></li>
     <li>Select the file from your phone's storage</li>
     <li>The app imports the closing balances and shows an import result summary (see <a href="#s12">Section 12</a>)</li>
   </ol>
@@ -834,14 +835,16 @@
   <div class="table-wrap">
     <table>
       <tr><th>Menu item</th><th>What it does</th></tr>
-      <tr><td>Export Daily Stock</td><td>Export the full stock sheet as Excel</td></tr>
-      <tr><td>Export Current Date</td><td>Export only today's data as Excel</td></tr>
-      <tr><td>Export Date Range</td><td>Export a range of dates as Excel</td></tr>
+      <tr><td>Restore Daily Stock from Cloud</td><td>Pull daily stock data down from your cloud workspace</td></tr>
+      <tr><td>Export Daily Sheet</td><td>Export the full stock sheet for the selected date as Excel</td></tr>
+      <tr><td>Export CBs Current Date</td><td>Export the closing balances for the selected date as Excel</td></tr>
+      <tr><td>Export CBs Date Range</td><td>Export closing balances for a range of dates as Excel</td></tr>
       <tr><td>Download Closing Template</td><td>Download a pre-filled Excel template for bulk CB entry</td></tr>
-      <tr><td>Import Closing</td><td>Import closing balances from an Excel file</td></tr>
-      <tr><td>Restore from Cloud</td><td>Pull daily stock data down from your cloud workspace</td></tr>
-      <tr><td>Clear Current Date</td><td>Delete all entries for the selected date only</td></tr>
-      <tr><td>Clear ALL Daily Stock</td><td>Delete all daily stock data (requires typing "DELETE ALL" to confirm)</td></tr>
+      <tr><td>Import Closing Balances</td><td>Import closing balances from an Excel file</td></tr>
+      <tr><td>Clear Product Entry (Current Date)</td><td>Clear the saved entry of one product on the selected date</td></tr>
+      <tr><td>Clear All Products (Current Date)</td><td>Clear the saved entries of all products on the selected date</td></tr>
+      <tr><td>Recalculate Next Day's OB</td><td>Carry the selected date's closing balances into the next day's opening balances</td></tr>
+      <tr><td>Clear All History (All Dates)</td><td>Delete the entire stock history on all dates (requires typing "DELETE ALL" to confirm)</td></tr>
     </table>
   </div>
 
@@ -857,7 +860,7 @@
 <div class="section-card" id="s7">
   <h2><span class="sec-num">7</span> Purchases</h2>
 
-  <p>Record every supplier delivery invoice here. Purchases are automatically included in the daily stock calculation for the purchase date.</p>
+  <p>Record every supplier delivery invoice here. Purchases are automatically included in the daily stock calculation for the date received.</p>
 
   <h3>Purchases List</h3>
   <p>Tap <strong>Purchases</strong> from the Home screen to see all recorded invoices.</p>
@@ -874,10 +877,10 @@
   </div>
 
   <ul>
-    <li>Each row shows: date, invoice reference number, supplier name and total cost</li>
-    <li>Tap a row to view the full invoice details</li>
+    <li>Purchases are grouped by invoice, with total boxes, loose units and units for each invoice</li>
+    <li>The date received is shown at the end of each invoice. Double-tap it to change the date for the whole invoice.</li>
     <li>Tap <strong>+</strong> (top-right toolbar) to add a new purchase</li>
-    <li>Use the search bar at the top to filter by product name, product code, date or invoice number</li>
+    <li>Tap the search icon at the top to filter by product name, product code, date or invoice number</li>
   </ul>
 
   <h3>Recording a Purchase</h3>
@@ -896,53 +899,49 @@
 
   <h4>Invoice details (top)</h4>
   <ul>
-    <li><strong>Invoice No</strong> — the supplier's invoice number from the delivery document</li>
-    <li><strong>Reference No</strong> — a unique reference for this delivery (e.g. a permit or transport number) used to prevent duplicate imports</li>
-    <li><strong>Supplier</strong> — select from the dropdown or type manually</li>
-    <li><strong>Date</strong> — date goods were received (defaults to today)</li>
-    <li><strong>Notes</strong> — optional remarks</li>
+    <li><strong>Invoice Number</strong> — the number on the supplier's delivery document (a permit or transport number also works)</li>
+    <li><strong>Purchase Date</strong> — the invoice date</li>
+    <li><strong>Date Received</strong> — the day the goods reached your shop. Stock is added on this date. It is the same as the purchase date unless you change it.</li>
   </ul>
 
   <h4>Product details (bottom)</h4>
   <ol class="steps">
-    <li>Tap <strong>Select Product</strong> to choose the product from the list</li>
+    <li>Tap <strong>Select Product</strong> and type to find the product</li>
     <li>For each size received, enter:
       <ul>
-        <li><strong>Cases</strong> — number of full sealed cases</li>
-        <li><strong>Loose</strong> — individual loose units (partial case)</li>
-        <li><strong>Price</strong> — price per unit (auto-filled from product master if set)</li>
+        <li><strong>Boxes</strong> — number of full sealed boxes</li>
+        <li><strong>Loose</strong> — individual loose units (part box)</li>
+        <li><strong>₹ Price</strong> — price per unit (auto-filled from the product master if set). Tap <strong>Edit</strong> to change it.</li>
       </ul>
     </li>
-    <li>Total units = (Cases × units per case) + Loose, and Cost = Total × Price — calculated automatically</li>
-    <li>Tap <strong>Add Another Product</strong> to add more products to the same invoice</li>
-    <li>Tap <strong>Save</strong> when done</li>
+    <li>Total units = (Boxes × units per box) + Loose, and Cost = Units × Price — calculated automatically</li>
+    <li><strong>Supplier Name</strong> and <strong>Notes</strong> are optional</li>
+    <li>Tap <strong>Save Purchase</strong>. Then choose <strong>Add Another</strong> to enter the next product on the same invoice, or <strong>Go Back</strong> to finish.</li>
   </ol>
-  <div class="callout tip">If a size was not part of this delivery, leave its Cases and Loose fields at zero.</div>
+  <div class="callout tip">If a size was not part of this delivery, leave its Boxes and Loose fields at zero.</div>
+  <div class="callout warn">If the product is already entered for the same invoice and date, the app doesn't add it twice. Tap <strong>Edit Existing</strong> to correct the earlier entry.</div>
 
   <h3>Editing or Deleting a Purchase</h3>
   <p>Double-tap any purchase in the list to open an action dialog with <strong>Edit</strong>, <strong>Delete</strong>, or <strong>Insert Here</strong> options. Deletions are permanent and immediately update the daily stock totals for that date.</p>
 
   <h3>Adding Multiple Items from the Same Invoice</h3>
-  <p>In the purchases list, double-tap an existing purchase and select <strong>Insert Here</strong>. This opens a new purchase form pre-filled with the same invoice number, date and supplier — just change the product.</p>
+  <p>In the purchases list, double-tap an existing purchase and select <strong>Insert Here</strong>. This opens a new purchase form with the same invoice number and date — just choose the product.</p>
 
   <h3>Importing Purchases from Excel</h3>
   <p>When you receive a delivery with many products, or when entering historical invoices in bulk, importing from Excel is far faster than tapping through each product one by one.</p>
 
   <ol class="steps">
     <li>In the Purchases screen, tap <strong>⋮</strong> (top-right) → <strong>Download Template</strong></li>
-    <li>The app saves a pre-filled Excel template to your Downloads folder. The template has one row per product line with columns for: Date, Invoice No, Reference No, Supplier, Product Code, and quantity/price columns per size (Cases, Loose, Price for each of L, QQ, PP, NN, DD).</li>
-    <li>Open the template on a computer or in Google Sheets / Microsoft Excel</li>
-    <li>Fill in one row per product line of each invoice:
+    <li>The app saves an Excel template to your Downloads folder. It contains two sample invoices that show the layout.</li>
+    <li>Open the template on a computer or in Google Sheets / Microsoft Excel, and replace the sample invoices with your own</li>
+    <li>For each invoice:
       <ul>
-        <li>Enter the delivery <strong>Date</strong> (format: DD-MM-YYYY or YYYY-MM-DD)</li>
-        <li>Enter the <strong>Invoice No</strong> and <strong>Reference No</strong> from the delivery document</li>
-        <li>Enter the <strong>Supplier</strong> name</li>
-        <li>The <strong>Product Code</strong> column already lists your products — find the right row</li>
-        <li>Enter <strong>Cases</strong> (full sealed cases) and <strong>Loose</strong> (individual loose units) for each size received</li>
-        <li>Enter the <strong>Price</strong> per unit for each size</li>
+        <li>Enter the number beside <strong>INVOICE NUMBER</strong></li>
+        <li>Enter the invoice date beside <strong>DATE</strong> and the arrival date beside <strong>RECEIVED DATE</strong> (day first, for example 5/2/26 for 5 February)</li>
+        <li>Below the column headings, fill one row for each product and size: <strong>Brand Code</strong>, <strong>Product Type</strong>, <strong>Size Code</strong> (QQ, PP, NN or DD), <strong>Qty Boxes</strong>, <strong>Qty Loose</strong> and <strong>Purchase Price</strong></li>
       </ul>
     </li>
-    <li>Repeat rows for each product. Multiple invoices can be entered in the same file — just use a different Invoice No per delivery.</li>
+    <li>For more invoices in the same file, repeat the whole block, starting again with INVOICE NUMBER</li>
     <li>Save the file and transfer it to your phone (via WhatsApp, Google Drive, email or USB)</li>
     <li>Back in the Purchases screen, tap <strong>⋮ → Import from Excel</strong></li>
     <li>Select the file from your phone's storage</li>
@@ -956,19 +955,20 @@
     </div>
   </div>
 
-  <div class="callout warn"><strong>Duplicate detection:</strong> If any row has the same product + invoice number + date as an existing record, the app flags it and asks whether to update the existing record or skip it. This prevents double-counting a delivery.</div>
+  <div class="callout warn"><strong>Duplicate detection:</strong> If a product with the same invoice number and date is already in the app, it is skipped and listed in the import result. This prevents double-counting a delivery. To change it, edit the existing purchase.</div>
 
   <h3>Purchases Menu (⋮ top-right)</h3>
   <div class="table-wrap">
     <table>
       <tr><th>Menu item</th><th>What it does</th></tr>
       <tr><td>Import from Excel</td><td>Bulk-import purchases from an Excel file (download template first)</td></tr>
-      <tr><td>Export All</td><td>Export all purchase records as Excel</td></tr>
-      <tr><td>Export Filtered</td><td>Export purchases within a date range</td></tr>
-      <tr><td>Download Template</td><td>Get an Excel template pre-filled with your product list</td></tr>
-      <tr><td>Delete by Date Range</td><td>Delete all purchases within a chosen date range</td></tr>
-      <tr><td>Multi-Select</td><td>Select multiple purchases to delete in one go</td></tr>
-      <tr><td>Download from Cloud</td><td>Pull purchase data from your cloud workspace</td></tr>
+      <tr><td>Import purchases from cloud</td><td>Bring in new purchases entered in the PurchaseImport tab of your cloud sheet</td></tr>
+      <tr><td>Restore purchases from cloud</td><td>Bring back purchases saved in the cloud that are missing on this phone</td></tr>
+      <tr><td>Export All to Excel</td><td>Export all purchase records as Excel</td></tr>
+      <tr><td>Export Filtered...</td><td>Export purchases for a date range, one product or a product type</td></tr>
+      <tr><td>Download Template</td><td>Get an Excel template with sample invoices</td></tr>
+      <tr><td>Select Multiple</td><td>Select several purchases to delete in one go</td></tr>
+      <tr><td>Delete by Date Range...</td><td>Delete all purchases within a chosen date range</td></tr>
     </table>
   </div>
 </div>
@@ -1004,7 +1004,7 @@
 
   <ul>
     <li>Business name, owner name and date appear as the report header (from Business Info)</li>
-    <li>Tap <strong>Export to Excel</strong> (top-right) to save the sheet to Downloads</li>
+    <li>Tap <strong>Print</strong> to print or save as PDF, or <strong>Share</strong> to send the report. For an Excel copy, use <span class="path">Daily Stock → ⋮ → Export Daily Sheet</span>.</li>
   </ul>
 
   <h3>Quick Sale Check</h3>
@@ -1042,7 +1042,7 @@
     <li>Tap <strong>Daily Brand Wise A/c</strong></li>
     <li>Select the date</li>
     <li>Tap <strong>View Report</strong></li>
-    <li>Export to Excel as needed</li>
+    <li>Tap <strong>Print</strong> or <strong>Share</strong> as needed</li>
   </ol>
 
   <div class="screenshots-row">
@@ -1084,7 +1084,7 @@
   <div class="callout warn">If the report says <strong>closing stock not yet entered for this date</strong>, enter and save that day's closing balances in Daily Stock before sharing it.</div>
 
   <h3>Purchase Report (Period)</h3>
-  <p>All purchase records within a date range, grouped by invoice — useful for supplier-wise or invoice-wise reconciliation.</p>
+  <p>Purchases within a date range, listed by product, with the date, invoice number, quantities and cost of each delivery.</p>
   <ol class="steps">
     <li>Tap <strong>Purchase Report</strong></li>
     <li>Select From and To dates</li>
@@ -1111,9 +1111,9 @@
     <table>
       <tr><th>Monthly Summary Menu (⋮)</th><th>What it does</th></tr>
       <tr><td>Share</td><td>Share the report as a colour-coded HTML file</td></tr>
-      <tr><td>Print / Save as PDF</td><td>Print or save using your phone's print service</td></tr>
+      <tr><td>Print / PDF</td><td>Print or save using your phone's print service</td></tr>
       <tr><td>Import Reconciliation from Cloud</td><td>Pull day-end data for all dates from your cloud workspace. Days with unsynced changes on this phone are kept as they are.</td></tr>
-      <tr><td>Delete Reconciliation Range</td><td>Remove day-end records for a date range</td></tr>
+      <tr><td>Delete Reconciliation by Date Range</td><td>Remove day-end records for a date range</td></tr>
     </table>
   </div>
 
@@ -1138,11 +1138,8 @@
   </div>
   <div class="callout warn">Cost uses today's buy price for the whole period. If a product's buy price is missing or out of date, its margin will be wrong, so check the prices in <span class="path">Items / Products</span> first. Day expenses are not deducted.</div>
 
-  <h3>Monthly Stock Purchases</h3>
-  <p>Total purchase quantities per product for a selected month, one row per product.</p>
-
   <h3>Include Zero-Activity Products</h3>
-  <p>In the report filter, toggle <strong>"Include products with zero activity"</strong> to show products with no sales or purchases on the selected date. Off by default to keep reports compact.</p>
+  <p>On the <strong>Daily Brand Wise A/c</strong> card, tick <strong>"Include products with zero activity"</strong> to show products with no sales or purchases on the selected date. Off by default to keep reports compact.</p>
 
   <div class="callout tip">Business name and owner details from <span class="path">Settings → Business Info</span> appear as the header on all reports. Set these up in Step 1 before generating reports.</div>
 </div>
@@ -1165,9 +1162,9 @@
   <p>Controls the order products appear in the Daily Stock Entry screen and in reports.</p>
   <ol class="steps">
     <li>Tap <strong>Product Display Order</strong></li>
-    <li>Toggle the <strong>Edit switch</strong> to enter edit mode</li>
+    <li>Switch on <strong>Edit Order</strong></li>
     <li><strong>Long-press and drag</strong> any product to move it up or down</li>
-    <li>Double-tap a product row (Edit switch off) for options to <strong>Deactivate</strong> (hides it from daily stock — moves it to an Inactive section at the bottom). Double-tap an inactive product to <strong>Re-activate</strong> it.</li>
+    <li>Double-tap a product row (Edit Order off) for options to <strong>Deactivate</strong> (hides it from daily stock — moves it to an Inactive section at the bottom). Double-tap an inactive product to <strong>Re-activate</strong> it.</li>
     <li>Tap <strong>Renumber &amp; Save</strong> when done, or <strong>Discard</strong> to cancel</li>
   </ol>
 
@@ -1187,9 +1184,10 @@
     <div class="option-tag tag-a">Manual Entry</div>
     <ol class="steps">
       <li>Tap <strong>Opening Stock Setup</strong></li>
-      <li>Select the date and tap <strong>Begin Entry</strong> (new) or <strong>Edit</strong> (to correct existing)</li>
+      <li>The first time, choose the date and tap <strong>Begin Entry</strong>. Later, choose the opening date from the list, tap <strong>Use Selected</strong> and then <strong>Edit</strong>.</li>
       <li>Enter unit counts per size for each product using the keyboard</li>
-      <li>Tap <strong>SAVE</strong> at the bottom</li>
+      <li>Tap <strong>SAVE</strong> (or <strong>UPDATE</strong>) at the bottom</li>
+      <li>To start a fresh opening balance on a later date, use <strong>⋮ → Start New Opening Balance</strong></li>
     </ol>
   </div>
   <div class="option-box">
@@ -1199,9 +1197,10 @@
       <li>Fill in your stock quantities in the template on a computer</li>
       <li>Transfer the file back to your phone</li>
       <li>Tap <strong>⋮ → Import from Excel</strong> and select the file</li>
+      <li>Tap <strong>Fill Grid</strong>, review the figures, then tap <strong>SAVE</strong> or <strong>UPDATE</strong></li>
     </ol>
   </div>
-  <p>See <a href="#s4">Section 4 — Step 4</a> for the complete step-by-step import walkthrough. The bottom bar shows sync status and buttons to <strong>Upload to Cloud</strong> or <strong>Restore from Cloud</strong>.</p>
+  <p>See <a href="#s4">Section 4 — Step 4</a> for the complete step-by-step import walkthrough. The bottom bar shows the sync status; <strong>Upload to Cloud</strong> and <strong>Restore from Cloud</strong> are in the ⋮ menu.</p>
 
   <h3>Product Master Data</h3>
   <p>Displays your full product list — product codes, names and size variants — for reference.</p>
@@ -1264,14 +1263,19 @@
 
   <h3>Help &amp; Support</h3>
   <ul>
-    <li><strong>Report an Issue / Ask for Help</strong> — sends a support email with device and app version pre-filled</li>
-    <li><strong>Request Feature</strong> — sends a feature request to Simhadri Systems</li>
-    <li><strong>Import Test Data</strong> — reloads sample data (requires registration)</li>
+    <li><strong>Contact Support</strong> — opens an email with your device and app version pre-filled</li>
+    <li><strong>Import Test Data</strong> — loads sample data. Available only when the phone has no daily stock data, and requires registration.</li>
     <li><strong>User Guide</strong> — opens this guide in the browser</li>
   </ul>
 
+  <h3>Check Data Integrity</h3>
+  <p>Checks the stock and purchase records on this phone for mismatches and shows a summary. If something can be corrected, tap <strong>Repair</strong>; a copy of the data is kept on the phone first.</p>
+
+  <h3>Re-upload All Data to Cloud</h3>
+  <p>Sends everything on this phone to your cloud sheet again. Use it only if the sheet is missing data that this phone has, and run <strong>Check Data Integrity</strong> first.</p>
+
   <h3>Error Log</h3>
-  <p>When the app encounters technical errors, a log is saved on the device. If errors exist, a <strong>Share Error Log</strong> button appears at the bottom of Settings. Share the log when contacting support, or tap <strong>Clear</strong> to remove it.</p>
+  <p>When the app encounters technical errors, a log is saved on the device. If errors exist, a <strong>Share Error Log with Admin</strong> button appears at the bottom of Settings. Share the log when contacting support, or tap <strong>Clear Error Log</strong> to remove it.</p>
 
   <h3>App Version</h3>
   <p>Shown at the bottom of Settings. Tap <strong>Check for Update</strong> to check for a newer version on the Play Store.</p>
@@ -1369,11 +1373,11 @@
   <div class="table-wrap">
     <table>
       <tr><th>What to export</th><th>Where to find it</th><th>Notes</th></tr>
-      <tr><td>Daily stock full sheet</td><td><span class="path">Daily Stock → ⋮ → Export Daily Stock</span></td><td>All products, all sizes, for a selected date</td></tr>
-      <tr><td>Closing balances (single date)</td><td><span class="path">Daily Stock → ⋮ → Export Current Date</span></td><td>Useful for a snapshot of end-of-day stock</td></tr>
-      <tr><td>Daily stock (date range)</td><td><span class="path">Daily Stock → ⋮ → Export Date Range</span></td><td>Select From and To dates</td></tr>
-      <tr><td>All purchases</td><td><span class="path">Purchases → ⋮ → Export All</span></td><td>Every invoice ever recorded</td></tr>
-      <tr><td>Purchases (date range)</td><td><span class="path">Purchases → ⋮ → Export Filtered</span></td><td>Select From and To dates</td></tr>
+      <tr><td>Daily stock full sheet</td><td><span class="path">Daily Stock → ⋮ → Export Daily Sheet</span></td><td>All products, all sizes, for a selected date</td></tr>
+      <tr><td>Closing balances (single date)</td><td><span class="path">Daily Stock → ⋮ → Export CBs Current Date</span></td><td>Useful for a snapshot of end-of-day stock</td></tr>
+      <tr><td>Closing balances (date range)</td><td><span class="path">Daily Stock → ⋮ → Export CBs Date Range</span></td><td>Select From and To dates</td></tr>
+      <tr><td>All purchases</td><td><span class="path">Purchases → ⋮ → Export All to Excel</span></td><td>Every invoice ever recorded</td></tr>
+      <tr><td>Selected purchases</td><td><span class="path">Purchases → ⋮ → Export Filtered...</span></td><td>By date range, product or product type</td></tr>
       <tr><td>Monthly summary</td><td><span class="path">Reports → Monthly Sale Data → ⋮ → Share</span></td><td>Colour-coded HTML or PDF via Print</td></tr>
     </table>
   </div>
@@ -1406,7 +1410,7 @@
       <tr>
         <td>Closing balances</td>
         <td><span class="path">Daily Stock → ⋮ → Download Closing Template</span></td>
-        <td><span class="path">Daily Stock → ⋮ → Import Closing</span></td>
+        <td><span class="path">Daily Stock → ⋮ → Import Closing Balances</span></td>
       </tr>
       <tr>
         <td>Purchases</td>
@@ -1427,11 +1431,11 @@
     <table>
       <tr><th>Result</th><th>Meaning</th></tr>
       <tr><td><strong>New</strong></td><td>Records imported successfully</td></tr>
-      <tr><td><strong>Skipped</strong></td><td>Already exist — same product + date, or same invoice + date. No change made.</td></tr>
+      <tr><td><strong>Skipped</strong></td><td>Purchases already in the app with the same product, invoice number and date. No change made.</td></tr>
       <tr><td><strong>Failed</strong></td><td>Product code not found in your product list, or data format error</td></tr>
     </table>
   </div>
-  <p>Tap <strong>Copy List</strong> to copy the full list of skipped or failed rows to clipboard. Paste into a notes app or email to review and correct the figures before retrying.</p>
+  <p>If a closing balance import finds unknown products or unusual figures, tap <strong>Copy List</strong> to copy them. Paste into a notes app or email to review and correct the figures before retrying.</p>
   <div class="callout warn">If many rows fail with "product code not found", check that your product list is up to date: <span class="path">Items/Products → Download Standard Product List</span>. Then retry the import.</div>
 </div>
 
@@ -1444,7 +1448,7 @@
   <p><strong>Support email:</strong> simhadrisystems@gmail.com</p>
 
   <h3>Contact Support</h3>
-  <p>Tap <strong>Ask for Help</strong> or <strong>Report Issue</strong>. The app pre-fills a message template with your app version, Android version and device model — you choose what additional details to add. No data is sent automatically.</p>
+  <p>Tap <strong>Contact Support</strong> and choose <strong>Email</strong>. The app pre-fills a message template with your app version, Android version and device model — you choose what additional details to add. No data is sent automatically.</p>
 
   <h3>Common Issues</h3>
   <div class="table-wrap">
@@ -1462,7 +1466,7 @@
   </div>
 
   <h3>Import Test Data</h3>
-  <p>Go to <span class="path">Settings → Help &amp; Support → Import Test Data</span>. Loads a sample set of opening balances and dummy stock data for practice. Requires app registration (Step 1 in onboarding).</p>
+  <p>Go to <span class="path">Settings → Help &amp; Support → Import Test Data</span>. Loads a sample set of opening balances and dummy stock data for practice. Available only when the phone has no daily stock data. Requires app registration (Step 1 in onboarding).</p>
   <p>Select the date you want as the sample opening balance day, then confirm the import. Replace sample data with your real figures when you are ready to begin live trading.</p>
 
   <hr />

@@ -730,7 +730,7 @@
     <strong>"Download" కి బదులు "Request Access" అని వస్తే:</strong> అడ్మిన్ ఇంకా మీ అకౌంట్‌ను యాక్టివేట్ చేయలేదని అర్థం. ఆ బటన్ నొక్కి వాట్సాప్ లేదా ఈమెయిల్ ద్వారా రిక్వెస్ట్ పంపండి. అడ్మిన్ ఓకే చేశాక మళ్లీ వచ్చి డౌన్‌లోడ్ చేసుకోండి.
   </div>
   <p>Download తర్వాత, <span class="path">Items/Products → Product Display Order</span> కి వెళ్ళి products ని మీరు stock count చేసే క్రమంలో arrange చేయండి. ఇది daily closing entry వేగంగా చేయడానికి సహాయపడుతుంది.</p>
-  <p>ఇక్కడ set చేసిన order app అంతటా consistently కనిపిస్తుంది — Daily Stock Entry, Opening Stock మరియు అన్ని reports లో products ఈ sequence లో appear అవుతాయి. Reorder చేయడానికి: <span class="path">Product Display Order</span> తాకి <strong>Edit</strong> switch on చేయండి, తర్వాత left వైపు drag handle తో rows move చేయండి లేదా ప్రతి product పక్కన ↑ ↓ nudge arrows తాకండి. పూర్తయినప్పుడు <strong>Renumber &amp; Save</strong> తాకండి. Edit switch off చేసిన స్థితిలో ఏదైనా product row ని double-tap చేస్తే దాన్ని deactivate చేయవచ్చు — deactivated products Inactive section కి move అవుతాయి మరియు daily stock entry లో కనిపించవు.</p>
+  <p>ఇక్కడ set చేసిన order app అంతటా consistently కనిపిస్తుంది — Daily Stock Entry, Opening Stock మరియు అన్ని reports లో products ఈ sequence లో appear అవుతాయి. Reorder చేయడానికి: <span class="path">Product Display Order</span> తాకి <strong>Edit Order</strong> switch on చేయండి, తర్వాత left వైపు drag handle తో rows move చేయండి లేదా ప్రతి product పక్కన ↑ ↓ nudge arrows తాకండి. పూర్తయినప్పుడు <strong>Renumber &amp; Save</strong> తాకండి. Edit Order off చేసిన స్థితిలో ఏదైనా product row ని double-tap చేస్తే దాన్ని deactivate చేయవచ్చు — deactivated products Inactive section కి move అవుతాయి మరియు daily stock entry లో కనిపించవు.</p>
 
   <hr />
 
@@ -757,7 +757,7 @@
   </div>
 
   <p>Load అయిన తర్వాత green tick కనిపిస్తుంది మరియు card "Trial setup complete — you're all set!" చూపిస్తుంది.</p>
-  <div class="callout tip">Sample data తర్వాత clear చేయవచ్చు. <span class="path">Settings → Help &amp; Support → Import Test Data</span> ద్వారా fresh sample data reload చేయవచ్చు. అన్ని local data తొలగించాలంటే: <span class="path">Settings → Business Info → (⋮ menu) → Clear Local Data</span>.</div>
+  <div class="callout tip">Sample data తర్వాత clear చేయవచ్చు. అన్ని daily stock data తొలగించాలంటే <span class="path">Daily Stock → ⋮ → Clear All History (All Dates)</span> వాడండి. ఆ తర్వాత <span class="path">Settings → Help &amp; Support → Import Test Data</span> ద్వారా sample data మళ్లీ load చేయవచ్చు.</div>
 
   <hr />
 
@@ -795,7 +795,7 @@
     <ol class="steps">
       <li>"Setup Opening Stock (manual)" పక్కన <strong>Enter</strong> తాకి Opening Stock Setup screen తెరవండి</li>
       <li><strong>⋮</strong> (కుడివైపు పై menu) → <strong>Download Template</strong> తాకండి</li>
-      <li>App మీ phone Downloads folder లో pre-filled Excel file save చేస్తుంది. Template లో ప్రతి product కు ఒక row, ప్రతి size కు (L, QQ, PP, NN, DD) ఒక column ఉంటుంది. Product codes ముందే fill అయి ఉంటాయి — వాటిని మార్చకండి.</li>
+      <li>App మీ phone Downloads folder లో pre-filled Excel file save చేస్తుంది. Template లో ప్రతి product కు ఒక row, ప్రతి size కు (QQ, PP, NN, DD) ఒక column ఉంటుంది. Product codes ముందే fill అయి ఉంటాయి — వాటిని మార్చకండి.</li>
       <li>Computer లో లేదా phone లో Google Sheets / Microsoft Excel లో template తెరవండి</li>
       <li>ప్రతి product మరియు size కు quantity columns లో opening stock counts enter చేయండి. ఆ size లేకపోతే blank వదలండి లేదా 0 enter చేయండి.</li>
       <li>File save చేసి phone కు transfer చేయండి (WhatsApp, Google Drive, email లేదా USB ద్వారా)</li>
@@ -813,7 +813,7 @@
         <div class="phone-caption">Opening Stock import</div>
       </div>
     </div>
-    <div class="callout tip">Import తర్వాత SAVE తాకడానికి ముందు screen లో figures review చేయండి. Save చేసిన తర్వాత bottom bar లో <strong>Upload to Cloud</strong> లేదా <strong>Restore from Cloud</strong> buttons కనిపిస్తాయి.</div>
+    <div class="callout tip">Import summary లో <strong>Fill Grid</strong> తాకితే అంకెలు screen లో నిండుతాయి, కానీ ఇంకా save కావు. సరిచూసుకుని <strong>SAVE</strong> లేదా <strong>UPDATE</strong> తాకండి. <strong>Upload to Cloud</strong>, <strong>Restore from Cloud</strong> ⋮ menu లో ఉంటాయి.</div>
   </div>
 
 </div>
@@ -892,7 +892,7 @@
     <li>ప్రతి ప్రొడక్ట్ లైన్ లోనూ ఆరోజు ఓపెనింగ్ బ్యాలెన్స్ (OB) మరియు పర్చేసెస్ (PQ) ఆటోమేటిక్‌గా కనిపిస్తాయి.</li>
     <li>Closing Balance (CB) కాలమ్‌లో మీరు లెక్కబెట్టిన ఫిజికల్ స్టాక్ నంబర్‌ను టైప్ చేయండి.</li>
     <li>మీరు టైప్ చేస్తున్నప్పుడే సేల్స్ క్వాంటిటీ (SQ) పక్కన మారిపోతూ ఉంటుంది. అమ్మకాల విలువ (ధరల ప్రకారం ఆటోమేటిక్‌గా లెక్కించబడుతుంది).</li>
-    <li>అంతా అయిపోయాక పైన ఉన్న Save (గ్రీన్ టిక్) బటన్ నొక్కండి.</li>
+    <li>అంతా అయిపోయాక పైన ఉన్న <strong>SAVE</strong> బటన్ నొక్కండి.</li>
   </ol>
 
   <div class="screenshots-row">
@@ -915,7 +915,7 @@
   <ol class="steps">
     <li>డైలీ స్టాక్ స్క్రీన్‌లో పైన కుడివైపు <strong>⋮ → Download Closing Template</strong> నొక్కండి.</li>
     <li>డౌన్‌లోడ్ అయిన ఎక్సెల్ షీట్‌లో క్లోజింగ్ బ్యాలెన్స్ వివరాలను, ట్రేడింగ్ తేదీని నింపి సేవ్ చేయండి.</li>
-    <li>యాప్‌లోకి వచ్చి <strong>⋮ → Import Closing</strong> నొక్కి ఆ ఫైల్‌ను సెలెక్ట్ చేయండి. ఒకే ఎక్సెల్ ఫైల్ ద్వారా ఒకటి కంటే ఎక్కువ రోజుల డేటాను కూడా ఒకేసారి ఇంపోర్ట్ చేసుకోవచ్చు.</li>
+    <li>యాప్‌లోకి వచ్చి <strong>⋮ → Import Closing Balances</strong> నొక్కి ఆ ఫైల్‌ను సెలెక్ట్ చేయండి. ఒకే ఎక్సెల్ ఫైల్ ద్వారా ఒకటి కంటే ఎక్కువ రోజుల డేటాను కూడా ఒకేసారి ఇంపోర్ట్ చేసుకోవచ్చు.</li>
   </ol>
 
   <div class="screenshots-row">
@@ -960,14 +960,16 @@
   <div class="table-wrap">
     <table>
       <tr><th>మెనూ ఆప్షన్</th><th>ఏమి చేస్తుంది</th></tr>
-      <tr><td>Export Daily Stock</td><td>పూర్తి స్టాక్ షీట్‌ను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
-      <tr><td>Export Current Date</td><td>నేటి డేటాను మాత్రమే ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
-      <tr><td>Export Date Range</td><td>ఒక తేదీ పరిధిలోని డేటాను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
+      <tr><td>Restore Daily Stock from Cloud</td><td>క్లౌడ్ నుండి డైలీ స్టాక్ డేటా తీసుకోండి</td></tr>
+      <tr><td>Export Daily Sheet</td><td>ఎంచుకున్న తేదీ పూర్తి స్టాక్ షీట్‌ను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
+      <tr><td>Export CBs Current Date</td><td>ఎంచుకున్న తేదీ క్లోజింగ్ బ్యాలెన్స్‌లను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
+      <tr><td>Export CBs Date Range</td><td>ఒక తేదీ పరిధిలోని క్లోజింగ్ బ్యాలెన్స్‌లను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
       <tr><td>Download Closing Template</td><td>క్లోజింగ్ బ్యాలెన్స్ ఇంపోర్ట్ కోసం ఎక్సెల్ టెంప్లేట్ డౌన్‌లోడ్ చేయండి</td></tr>
-      <tr><td>Import Closing</td><td>ఎక్సెల్ ఫైల్ నుండి క్లోజింగ్ బ్యాలెన్స్ ఇంపోర్ట్ చేయండి</td></tr>
-      <tr><td>Restore from Cloud</td><td>క్లౌడ్ నుండి డైలీ స్టాక్ డేటా తీసుకోండి</td></tr>
-      <tr><td>Clear Current Date</td><td>ఎంచుకున్న తేదీ ఎంట్రీలు మాత్రమే డిలీట్ చేయండి</td></tr>
-      <tr><td>Clear ALL Daily Stock</td><td>అన్ని డైలీ స్టాక్ డేటా డిలీట్ చేయండి ("DELETE ALL" అని టైప్ చేసి కన్ఫర్మ్ చేయాలి)</td></tr>
+      <tr><td>Import Closing Balances</td><td>ఎక్సెల్ ఫైల్ నుండి క్లోజింగ్ బ్యాలెన్స్ ఇంపోర్ట్ చేయండి</td></tr>
+      <tr><td>Clear Product Entry (Current Date)</td><td>ఎంచుకున్న తేదీలో ఒక ప్రొడక్ట్ ఎంట్రీని తొలగించండి</td></tr>
+      <tr><td>Clear All Products (Current Date)</td><td>ఎంచుకున్న తేదీలో అన్ని ప్రొడక్ట్స్ ఎంట్రీలను తొలగించండి</td></tr>
+      <tr><td>Recalculate Next Day's OB</td><td>ఎంచుకున్న తేదీ క్లోజింగ్‌ను మరుసటి రోజు ఓపెనింగ్‌గా మళ్లీ లెక్కించండి</td></tr>
+      <tr><td>Clear All History (All Dates)</td><td>అన్ని తేదీల స్టాక్ హిస్టరీ మొత్తం డిలీట్ చేయండి ("DELETE ALL" అని టైప్ చేసి కన్ఫర్మ్ చేయాలి)</td></tr>
     </table>
   </div>
 
@@ -1002,7 +1004,8 @@
   <ul>
     <li>కొత్త ఇన్వాయిస్ యాడ్ చేయడానికి పైన ఉన్న <strong>+</strong> గుర్తును నొక్కండి.</li>
     <li>పాత ఇన్వాయిస్‌ను ఎడిట్ చేయడానికి లేదా డిలీట్ చేయడానికి దానిపై డబుల్ ట్యాప్ (రెండుసార్లు నొక్కడం) చేయండి.</li>
-    <li>ప్రొడక్ట్ పేరు, కోడ్, తేదీ లేదా ఇన్వాయిస్ నంబర్ ద్వారా వెతకడానికి పైన సెర్చ్ బార్ వాడండి.</li>
+    <li>ప్రొడక్ట్ పేరు, కోడ్, తేదీ లేదా ఇన్వాయిస్ నంబర్ ద్వారా వెతకడానికి పైన సెర్చ్ ఐకాన్ తాకండి.</li>
+    <li>ప్రతి ఇన్వాయిస్ చివర సరుకు చేరిన తేదీ (Date Received) కనిపిస్తుంది. మొత్తం ఇన్వాయిస్‌కు ఆ తేదీని మార్చడానికి దానిపై డబుల్ ట్యాప్ చేయండి.</li>
   </ul>
 
   <h3>పర్చేస్ ఎంట్రీ చేయడం</h3>
@@ -1020,30 +1023,37 @@
   </div>
 
   <h4>ఇన్వాయిస్ వివరాలు (పైన)</h4>
-  <p>Invoice No, Reference No, సప్లయర్ పేరు మరియు డేట్ ఎంటర్ చేయండి.</p>
+  <ul>
+    <li><strong>Invoice Number</strong> — సప్లయర్ డెలివరీ పత్రంపై ఉన్న నంబర్ (పర్మిట్ లేదా ట్రాన్స్‌పోర్ట్ నంబర్ కూడా వాడవచ్చు)</li>
+    <li><strong>Purchase Date</strong> — ఇన్వాయిస్ తేదీ</li>
+    <li><strong>Date Received</strong> — సరుకు మీ షాపుకు చేరిన తేదీ. స్టాక్ ఈ తేదీన కలుస్తుంది. మీరు మార్చకపోతే ఇన్వాయిస్ తేదీనే ఉంటుంది.</li>
+  </ul>
 
   <h4>ప్రొడక్ట్ వివరాలు (కింద)</h4>
   <ol class="steps">
     <li><strong>Select Product</strong> నొక్కి వస్తువును ఎంచుకోండి.</li>
-    <li>వచ్చిన స్టాక్‌ను <strong>Cases</strong> (పూర్తి బాక్సులు) మరియు <strong>Loose</strong> (విడి బాటిళ్లు) లలో విడివిడిగా ఎంటర్ చేయండి. ధర ఆటోమేటిక్‌గా వస్తుంది, కావాలంటే మార్చుకోవచ్చు.</li>
-    <li>ఒకే ఇన్వాయిస్‌లో మరికొన్ని ప్రొడక్ట్స్ యాడ్ చేయడానికి <strong>Add Another Product</strong> నొక్కండి.</li>
-    <li>అంతా అయ్యాక <strong>Save</strong> నొక్కండి.</li>
+    <li>వచ్చిన స్టాక్‌ను <strong>Boxes</strong> (పూర్తి బాక్సులు) మరియు <strong>Loose</strong> (విడి యూనిట్లు) లలో విడివిడిగా ఎంటర్ చేయండి. ధర ఆటోమేటిక్‌గా వస్తుంది; మార్చాలంటే <strong>Edit</strong> తాకండి.</li>
+    <li><strong>Supplier Name</strong>, <strong>Notes</strong> ఐచ్ఛికం (Optional).</li>
+    <li><strong>Save Purchase</strong> నొక్కండి. అదే ఇన్వాయిస్‌లో తర్వాతి ప్రొడక్ట్ కోసం <strong>Add Another</strong>, ముగించడానికి <strong>Go Back</strong> ఎంచుకోండి.</li>
   </ol>
   <div class="callout tip">దీన్ని కూడా <strong>⋮ → Download Template</strong> ద్వారా ఎక్సెల్ ఫైల్ డౌన్‌లోడ్ చేసుకొని, కంప్యూటర్‌లో బల్క్‌గా డేటా నింపి, Import from Excel ద్వారా ఒకేసారి యాప్‌లోకి ఇంపోర్ట్ చేసుకోవచ్చు.</div>
+
+  <div class="callout warn">అదే ఇన్వాయిస్, తేదీతో ఆ ప్రొడక్ట్ ఇప్పటికే ఎంటర్ చేసి ఉంటే యాప్ మళ్లీ చేర్చదు. పాత ఎంట్రీని సరిచేయడానికి <strong>Edit Existing</strong> తాకండి.</div>
 
   <h3>పర్చేస్ ఎడిట్ లేదా డిలీట్ చేయడం</h3>
   <p>లిస్ట్‌లో ఏదైనా పర్చేస్‌ను డబుల్-ట్యాప్ చేస్తే <strong>Edit</strong>, <strong>Delete</strong> లేదా <strong>Insert Here</strong> ఆప్షన్లతో యాక్షన్ డైలాగ్ తెరుచుకుంటుంది. డిలీషన్స్ పర్మనెంట్ అవుతాయి మరియు ఆ తేదీ డైలీ స్టాక్ టోటల్స్ వెంటనే అప్‌డేట్ అవుతాయి.</p>
 
   <h3>అదే ఇన్వాయిస్‌లో మల్టిపుల్ ఐటమ్స్ చేర్చడం</h3>
-  <p>పర్చేసెస్ లిస్ట్‌లో ఇప్పటికే ఉన్న పర్చేస్‌ను డబుల్-ట్యాప్ చేసి <strong>Insert Here</strong> ఎంచుకోండి. అదే ఇన్వాయిస్ నంబర్, తేదీ మరియు సప్లయర్‌తో ముందే నింపబడిన కొత్త పర్చేస్ ఫామ్ తెరుచుకుంటుంది — ప్రొడక్ట్ మాత్రమే మార్చండి.</p>
+  <p>పర్చేసెస్ లిస్ట్‌లో ఇప్పటికే ఉన్న పర్చేస్‌ను డబుల్-ట్యాప్ చేసి <strong>Insert Here</strong> ఎంచుకోండి. అదే ఇన్వాయిస్ నంబర్, తేదీతో కొత్త పర్చేస్ ఫామ్ తెరుచుకుంటుంది — ప్రొడక్ట్ మాత్రమే ఎంచుకోండి.</p>
 
   <h3>ఎక్సెల్ నుండి పర్చేసెస్ ఇంపోర్ట్ చేయడం</h3>
   <p>చాలా ప్రొడక్ట్స్‌తో డెలివరీ వచ్చినప్పుడు లేదా పాత ఇన్వాయిస్‌లను ఒకేసారి ఎంటర్ చేయాల్సి వచ్చినప్పుడు, ఎక్సెల్ ద్వారా ఇంపోర్ట్ చేయడం వేగంగా ఉంటుంది.</p>
 
   <ol class="steps">
     <li>పర్చేసెస్ స్క్రీన్‌లో <strong>⋮ → Download Template</strong> తాకండి.</li>
-    <li>డౌన్‌లోడ్ అయిన ఎక్సెల్ టెంప్లేట్‌లో ప్రతి ఇన్వాయిస్‌కు తేదీ, ఇన్వాయిస్ నంబర్, సప్లయర్, ప్రొడక్ట్ కోడ్, Cases, Loose మరియు Price వివరాలు నింపండి.</li>
-    <li>ఒకే ఫైల్‌లో అనేక ఇన్వాయిస్‌లు ఎంటర్ చేయవచ్చు — ప్రతి డెలివరీకి వేరే Invoice No వాడండి.</li>
+    <li>టెంప్లేట్‌లో రెండు నమూనా ఇన్వాయిస్‌లు ఉంటాయి. వాటి స్థానంలో మీ వివరాలు నింపండి: <strong>INVOICE NUMBER</strong>, <strong>DATE</strong> (ఇన్వాయిస్ తేదీ), <strong>RECEIVED DATE</strong> (సరుకు చేరిన తేదీ). తేదీలో రోజు ముందు రాయండి, ఉదాహరణకు ఫిబ్రవరి 5 కు 5/2/26.</li>
+    <li>వాటి కింద ప్రతి ప్రొడక్ట్, ప్రతి సైజుకు ఒక వరుస నింపండి: <strong>Brand Code</strong>, <strong>Product Type</strong>, <strong>Size Code</strong> (QQ, PP, NN, DD), <strong>Qty Boxes</strong>, <strong>Qty Loose</strong>, <strong>Purchase Price</strong>.</li>
+    <li>ఒకే ఫైల్‌లో ఇంకో ఇన్వాయిస్ కోసం INVOICE NUMBER నుండి మొత్తం భాగాన్ని మళ్లీ రాయండి.</li>
     <li>ఫైల్ సేవ్ చేసి ఫోన్‌కు ట్రాన్స్‌ఫర్ చేయండి.</li>
     <li>పర్చేసెస్ స్క్రీన్‌లో <strong>⋮ → Import from Excel</strong> తాకి ఫైల్ సెలెక్ట్ చేయండి.</li>
   </ol>
@@ -1055,19 +1065,20 @@
     </div>
   </div>
 
-  <div class="callout warn"><strong>డూప్లికేట్ డిటెక్షన్:</strong> ఇప్పటికే ఉన్న రికార్డ్‌తో సేమ్ ప్రొడక్ట్ + ఇన్వాయిస్ నంబర్ + తేదీ ఉన్న rows ని యాప్ ఫ్లాగ్ చేసి అప్‌డేట్ చేయాలా లేదా స్కిప్ చేయాలా అని అడుగుతుంది.</div>
+  <div class="callout warn"><strong>డూప్లికేట్ డిటెక్షన్:</strong> అదే ప్రొడక్ట్, ఇన్వాయిస్ నంబర్, తేదీతో పర్చేస్ ఇప్పటికే ఉంటే యాప్ దాన్ని స్కిప్ చేసి, ఇంపోర్ట్ రిజల్ట్‌లో చూపిస్తుంది. మార్చాలంటే ఇప్పటికే ఉన్న పర్చేస్‌ను ఎడిట్ చేయండి.</div>
 
   <h3>Purchases Menu (⋮ కుడివైపు పైన)</h3>
   <div class="table-wrap">
     <table>
       <tr><th>మెనూ ఆప్షన్</th><th>ఏమి చేస్తుంది</th></tr>
       <tr><td>Import from Excel</td><td>ఎక్సెల్ ఫైల్ నుండి పర్చేసెస్ బల్క్-ఇంపోర్ట్ చేయండి (ముందు టెంప్లేట్ డౌన్‌లోడ్ చేయండి)</td></tr>
-      <tr><td>Export All</td><td>అన్ని పర్చేస్ రికార్డులను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
-      <tr><td>Export Filtered</td><td>ఒక తేదీ పరిధిలో పర్చేసెస్ ఎక్స్‌పోర్ట్ చేయండి</td></tr>
-      <tr><td>Download Template</td><td>మీ ప్రొడక్ట్ లిస్ట్‌తో ముందే నింపబడిన ఎక్సెల్ టెంప్లేట్ పొందండి</td></tr>
-      <tr><td>Delete by Date Range</td><td>ఒక తేదీ పరిధిలో అన్ని పర్చేసెస్ డిలీట్ చేయండి</td></tr>
-      <tr><td>Multi-Select</td><td>ఒకేసారి డిలీట్ చేయడానికి మల్టిపుల్ పర్చేసెస్ సెలెక్ట్ చేయండి</td></tr>
-      <tr><td>Download from Cloud</td><td>క్లౌడ్ నుండి పర్చేస్ డేటా తీసుకోండి</td></tr>
+      <tr><td>Import purchases from cloud</td><td>మీ క్లౌడ్ షీట్‌లోని PurchaseImport ట్యాబ్‌లో ఎంటర్ చేసిన కొత్త పర్చేసెస్ తీసుకోండి</td></tr>
+      <tr><td>Restore purchases from cloud</td><td>క్లౌడ్‌లో ఉండి ఈ ఫోన్‌లో లేని పర్చేసెస్ తిరిగి తెచ్చుకోండి</td></tr>
+      <tr><td>Export All to Excel</td><td>అన్ని పర్చేస్ రికార్డులను ఎక్సెల్‌గా ఎక్స్‌పోర్ట్ చేయండి</td></tr>
+      <tr><td>Export Filtered...</td><td>తేదీ పరిధి, ఒక ప్రొడక్ట్ లేదా ప్రొడక్ట్ టైప్ ప్రకారం ఎక్స్‌పోర్ట్ చేయండి</td></tr>
+      <tr><td>Download Template</td><td>నమూనా ఇన్వాయిస్‌లతో ఎక్సెల్ టెంప్లేట్ పొందండి</td></tr>
+      <tr><td>Select Multiple</td><td>ఒకేసారి డిలీట్ చేయడానికి కొన్ని పర్చేసెస్ సెలెక్ట్ చేయండి</td></tr>
+      <tr><td>Delete by Date Range...</td><td>ఒక తేదీ పరిధిలో అన్ని పర్చేసెస్ డిలీట్ చేయండి</td></tr>
     </table>
   </div>
 </div>
@@ -1080,7 +1091,7 @@
   <p>హోమ్ స్క్రీన్ నుండి <strong>Reports</strong> కార్డ్ నొక్కితే రకరకాల రిపోర్టులు కనిపిస్తాయి.</p>
 
   <h3>Daily Stock Sheet</h3>
-  <p>ఒక నిర్దిష్ట రోజున అన్ని ప్రొడక్ట్స్ యొక్క ఓపెనింగ్, పర్చేస్, క్లోజింగ్ మరియు సేల్స్ వివరాల పూర్తి టేబుల్. దీన్ని Export to Excel ద్వారా సేవ్ చేసుకోవచ్చు.</p>
+  <p>ఒక నిర్దిష్ట రోజున అన్ని ప్రొడక్ట్స్ యొక్క ఓపెనింగ్, పర్చేస్, క్లోజింగ్ మరియు సేల్స్ వివరాల పూర్తి టేబుల్. దీన్ని ప్రింట్ చేయవచ్చు లేదా షేర్ చేయవచ్చు.</p>
   <ol class="steps">
     <li><strong>Daily Stock Sheet</strong> తాకండి</li>
     <li>తేదీ ఎంచుకోండి</li>
@@ -1101,7 +1112,7 @@
 
   <ul>
     <li>బిజినెస్ పేరు, యజమాని పేరు మరియు తేదీ రిపోర్ట్ హెడర్‌లో కనిపిస్తాయి (Business Info నుండి)</li>
-    <li>షీట్‌ను Downloads కు సేవ్ చేయడానికి <strong>Export to Excel</strong> (కుడివైపు పైన) తాకండి</li>
+    <li>ప్రింట్ లేదా PDF కోసం <strong>Print</strong>, పంపడానికి <strong>Share</strong> తాకండి. ఎక్సెల్ కాపీ కావాలంటే <span class="path">Daily Stock → ⋮ → Export Daily Sheet</span> వాడండి.</li>
   </ul>
 
   <h3>Quick Sale Check</h3>
@@ -1139,7 +1150,7 @@
     <li><strong>Daily Brand Wise A/c</strong> తాకండి</li>
     <li>తేదీ ఎంచుకోండి</li>
     <li><strong>View Report</strong> తాకండి</li>
-    <li>అవసరమైతే ఎక్సెల్‌కి ఎక్స్‌పోర్ట్ చేయండి</li>
+    <li>అవసరమైతే <strong>Print</strong> లేదా <strong>Share</strong> తాకండి</li>
   </ol>
 
   <div class="screenshots-row">
@@ -1181,7 +1192,7 @@
   <div class="callout warn">రిపోర్ట్‌లో <strong>closing stock not yet entered for this date</strong> అని వస్తే, షేర్ చేసే ముందు Daily Stock లో ఆ రోజు క్లోజింగ్ బ్యాలెన్స్ ఎంటర్ చేసి సేవ్ చేయండి.</div>
 
   <h3>Purchase Report (Period)</h3>
-  <p>ఒక నిర్దిష్ట కాలంలో (ఉదాహరణకు ఒక వారంలో లేదా నెలలో) వచ్చిన అన్ని ఇన్వాయిస్‌ల వివరాలు.</p>
+  <p>ఒక నిర్దిష్ట కాలంలో (ఉదాహరణకు ఒక వారంలో లేదా నెలలో) వచ్చిన పర్చేసెస్ ప్రొడక్ట్‌ల వారీగా — ప్రతి డెలివరీ తేదీ, ఇన్వాయిస్ నంబర్, క్వాంటిటీ, ఖర్చుతో.</p>
   <ol class="steps">
     <li><strong>Purchase Report</strong> తాకండి</li>
     <li>From మరియు To తేదీలు ఎంచుకోండి</li>
@@ -1208,9 +1219,9 @@
     <table>
       <tr><th>Monthly Summary Menu (⋮)</th><th>ఏమి చేస్తుంది</th></tr>
       <tr><td>Share</td><td>రిపోర్ట్‌ను కలర్-కోడెడ్ HTML ఫైల్‌గా షేర్ చేయండి</td></tr>
-      <tr><td>Print / Save as PDF</td><td>ఫోన్ ప్రింట్ సర్వీస్ ద్వారా ప్రింట్ చేయండి లేదా PDF గా సేవ్ చేయండి</td></tr>
+      <tr><td>Print / PDF</td><td>ఫోన్ ప్రింట్ సర్వీస్ ద్వారా ప్రింట్ చేయండి లేదా PDF గా సేవ్ చేయండి</td></tr>
       <tr><td>Import Reconciliation from Cloud</td><td>అన్ని తేదీల డే-ఎండ్ డేటాను క్లౌడ్ నుండి తీసుకోండి. ఈ ఫోన్‌లో ఇంకా Sync కాని మార్పులు ఉన్న రోజులు అలాగే ఉంటాయి.</td></tr>
-      <tr><td>Delete Reconciliation Range</td><td>ఒక తేదీ పరిధిలో డే-ఎండ్ రికార్డులు రిమూవ్ చేయండి</td></tr>
+      <tr><td>Delete Reconciliation by Date Range</td><td>ఒక తేదీ పరిధిలో డే-ఎండ్ రికార్డులు రిమూవ్ చేయండి</td></tr>
     </table>
   </div>
 
@@ -1235,9 +1246,6 @@
   </div>
   <div class="callout warn">Cost లెక్కకు మొత్తం కాలానికి నేటి కొనుగోలు ధరనే వాడుతుంది. ఏదైనా ప్రొడక్ట్ కొనుగోలు ధర లేకపోయినా, పాతదైనా దాని లాభం తప్పుగా వస్తుంది, కాబట్టి ముందు <span class="path">Items / Products</span> లో ధరలు సరిచూసుకోండి. రోజువారీ ఖర్చులు ఇందులో తీసివేయబడవు.</div>
 
-  <h3>Monthly Stock Purchases</h3>
-  <p>ఎంచుకున్న నెలలో ప్రతి ప్రొడక్ట్‌కు మొత్తం కొనుగోళ్ల క్వాంటిటీలు, ఒక ప్రొడక్ట్‌కు ఒక row.</p>
-
   <h3>Zero-Activity Products చేర్చడం</h3>
   <p>రిపోర్టులలో స్టాక్ లేని (Zero-Activity) ప్రొడక్ట్స్ కనిపించకుండా ఉండటానికి <strong>"Include products with zero activity"</strong> స్విచ్‌ను ఆఫ్ చేసి ఉంచవచ్చు. డిఫాల్ట్‌గా ఆఫ్‌లో ఉంటుంది.</p>
 
@@ -1255,7 +1263,7 @@
   <p>మీ షాపులో రాక్‌లలో బాటిళ్లు అమర్చిన క్రమం ప్రకారం ప్రొడక్ట్స్ వరుసను మార్చుకోవచ్చు.</p>
   <ol class="steps">
     <li><strong>Product Display Order</strong> తాకండి.</li>
-    <li>ఎడిట్ మోడ్‌లోకి వెళ్ళడానికి <strong>Edit switch</strong> టోగుల్ చేయండి.</li>
+    <li>ఎడిట్ మోడ్‌లోకి వెళ్ళడానికి <strong>Edit Order</strong> ఆన్ చేయండి.</li>
     <li>ఏదైనా ప్రొడక్ట్‌ను పైకి లేదా కిందికి మార్చడానికి <strong>Long-press చేసి drag</strong> చేయండి.</li>
     <li>Edit Order switch ఆఫ్ చేసి ప్రొడక్ట్ row ను డబుల్-ట్యాప్ చేస్తే <strong>Deactivate</strong> ఆప్షన్ వస్తుంది (డైలీ స్టాక్ నుండి దాచి, కింద Inactive సెక్షన్‌కి మూవ్ చేస్తుంది). Inactive ప్రొడక్ట్‌ను డబుల్-ట్యాప్ చేసి <strong>Re-activate</strong> చేయండి.</li>
     <li>పూర్తయినప్పుడు <strong>Renumber &amp; Save</strong> తాకండి, లేదా <strong>Discard</strong> తో క్యాన్సెల్ చేయండి.</li>
@@ -1282,9 +1290,10 @@
     <div class="option-tag tag-a">మాన్యువల్ ఎంట్రీ</div>
     <ol class="steps">
       <li><strong>Opening Stock Setup</strong> తాకండి.</li>
-      <li>తేదీ ఎంచుకుని <strong>Begin Entry</strong> లేదా <strong>Edit</strong> తాకండి.</li>
+      <li>మొదటిసారి తేదీ ఎంచుకుని <strong>Begin Entry</strong> తాకండి. తర్వాత మార్చాలంటే లిస్ట్‌లో ఓపెనింగ్ తేదీ ఎంచుకుని <strong>Use Selected</strong>, ఆపై <strong>Edit</strong> తాకండి.</li>
       <li>కీబోర్డ్ వాడి ప్రతి ప్రొడక్ట్‌కు సైజు వారీగా యూనిట్ కౌంట్ ఎంటర్ చేయండి.</li>
-      <li>కిందన <strong>SAVE</strong> తాకండి.</li>
+      <li>కిందన <strong>SAVE</strong> (లేదా <strong>UPDATE</strong>) తాకండి.</li>
+      <li>తర్వాతి తేదీన కొత్త ఓపెనింగ్ బ్యాలెన్స్ మొదలుపెట్టాలంటే <strong>⋮ → Start New Opening Balance</strong> వాడండి.</li>
     </ol>
   </div>
   <div class="option-box">
@@ -1367,14 +1376,19 @@
   <h3>Help &amp; Support</h3>
   <p>యాప్ టీమ్‌కు ఈమెయిల్ పంపడానికి లేదా సమస్యలను రిపోర్ట్ చేయడానికి.</p>
   <ul>
-    <li><strong>Report an Issue / Ask for Help</strong> — డివైస్ మరియు యాప్ వెర్షన్ ముందే నింపబడిన సపోర్ట్ ఈమెయిల్ పంపుతుంది</li>
-    <li><strong>Request Feature</strong> — Simhadri Systems కు ఫీచర్ రిక్వెస్ట్ పంపుతుంది</li>
-    <li><strong>Import Test Data</strong> — శాంపిల్ డేటా లోడ్ చేస్తుంది (రిజిస్ట్రేషన్ అవసరం)</li>
+    <li><strong>Contact Support</strong> — డివైస్ మరియు యాప్ వెర్షన్ ముందే నింపిన ఈమెయిల్ తెరుస్తుంది</li>
+    <li><strong>Import Test Data</strong> — శాంపిల్ డేటా లోడ్ చేస్తుంది. ఫోన్‌లో డైలీ స్టాక్ డేటా లేనప్పుడు మాత్రమే పనిచేస్తుంది; రిజిస్ట్రేషన్ అవసరం.</li>
     <li><strong>User Guide</strong> — ఈ గైడ్‌ను బ్రౌజర్‌లో తెరుస్తుంది</li>
   </ul>
 
+  <h3>Check Data Integrity</h3>
+  <p>ఈ ఫోన్‌లోని స్టాక్, పర్చేస్ రికార్డులలో తేడాలు ఉన్నాయేమో చూసి సమ్మరీ చూపిస్తుంది. సరిచేయగలిగేవి ఉంటే <strong>Repair</strong> తాకండి; ముందుగా డేటా కాపీ ఫోన్‌లో సేవ్ అవుతుంది.</p>
+
+  <h3>Re-upload All Data to Cloud</h3>
+  <p>ఈ ఫోన్‌లోని మొత్తం డేటాను మీ క్లౌడ్ షీట్‌కు మళ్లీ పంపుతుంది. ఫోన్‌లో ఉన్న డేటా షీట్‌లో లేనప్పుడు మాత్రమే వాడండి. ముందు <strong>Check Data Integrity</strong> రన్ చేయండి.</p>
+
   <h3>Error Log</h3>
-  <p>యాప్‌లో ఏదైనా ఎర్రర్ వస్తే, డివైస్‌లో లాగ్ సేవ్ అవుతుంది. ఎర్రర్‌లు ఉంటే Settings కిందన <strong>Share Error Log</strong> బటన్ కనిపిస్తుంది. సపోర్ట్ సంప్రదించేటప్పుడు లాగ్ షేర్ చేయండి.</p>
+  <p>యాప్‌లో ఏదైనా ఎర్రర్ వస్తే, డివైస్‌లో లాగ్ సేవ్ అవుతుంది. ఎర్రర్‌లు ఉంటే Settings కిందన <strong>Share Error Log with Admin</strong> బటన్ కనిపిస్తుంది. సపోర్ట్ సంప్రదించేటప్పుడు లాగ్ షేర్ చేయండి.</p>
 
   <h3>App Version</h3>
   <p>Settings కిందన చూపిస్తుంది. Play Store లో కొత్త వెర్షన్ చెక్ చేయడానికి <strong>Check for Update</strong> తాకండి.</p>
@@ -1472,11 +1486,11 @@
   <div class="table-wrap">
     <table>
       <tr><th>ఏమి ఎక్స్‌పోర్ట్ చేయాలి</th><th>ఎక్కడ దొరుకుతుంది</th><th>గమనికలు</th></tr>
-      <tr><td>డైలీ స్టాక్ పూర్తి షీట్</td><td><span class="path">Daily Stock → ⋮ → Export Daily Stock</span></td><td>ఎంచుకున్న తేదీలో అన్ని ప్రొడక్ట్స్, అన్ని సైజులు</td></tr>
-      <tr><td>క్లోజింగ్ బ్యాలెన్స్ (ఒకే తేదీ)</td><td><span class="path">Daily Stock → ⋮ → Export Current Date</span></td><td>రోజు ముగింపు స్టాక్ స్నాప్‌షాట్ కోసం ఉపయోగకరం</td></tr>
-      <tr><td>డైలీ స్టాక్ (తేదీ పరిధి)</td><td><span class="path">Daily Stock → ⋮ → Export Date Range</span></td><td>From మరియు To తేదీలు ఎంచుకోండి</td></tr>
-      <tr><td>అన్ని కొనుగోళ్లు</td><td><span class="path">Purchases → ⋮ → Export All</span></td><td>రికార్డ్ చేసిన ప్రతి ఇన్వాయిస్</td></tr>
-      <tr><td>కొనుగోళ్లు (తేదీ పరిధి)</td><td><span class="path">Purchases → ⋮ → Export Filtered</span></td><td>From మరియు To తేదీలు ఎంచుకోండి</td></tr>
+      <tr><td>డైలీ స్టాక్ పూర్తి షీట్</td><td><span class="path">Daily Stock → ⋮ → Export Daily Sheet</span></td><td>ఎంచుకున్న తేదీలో అన్ని ప్రొడక్ట్స్, అన్ని సైజులు</td></tr>
+      <tr><td>క్లోజింగ్ బ్యాలెన్స్ (ఒకే తేదీ)</td><td><span class="path">Daily Stock → ⋮ → Export CBs Current Date</span></td><td>రోజు ముగింపు స్టాక్ స్నాప్‌షాట్ కోసం ఉపయోగకరం</td></tr>
+      <tr><td>క్లోజింగ్ బ్యాలెన్స్ (తేదీ పరిధి)</td><td><span class="path">Daily Stock → ⋮ → Export CBs Date Range</span></td><td>From మరియు To తేదీలు ఎంచుకోండి</td></tr>
+      <tr><td>అన్ని కొనుగోళ్లు</td><td><span class="path">Purchases → ⋮ → Export All to Excel</span></td><td>రికార్డ్ చేసిన ప్రతి ఇన్వాయిస్</td></tr>
+      <tr><td>ఎంచుకున్న కొనుగోళ్లు</td><td><span class="path">Purchases → ⋮ → Export Filtered...</span></td><td>తేదీ పరిధి, ప్రొడక్ట్ లేదా ప్రొడక్ట్ టైప్ ప్రకారం</td></tr>
       <tr><td>మంత్లీ సమ్మరీ</td><td><span class="path">Reports → Monthly Sale Data → ⋮ → Share</span></td><td>కలర్-కోడెడ్ HTML లేదా Print ద్వారా PDF</td></tr>
     </table>
   </div>
@@ -1509,7 +1523,7 @@
       <tr>
         <td>Closing balances</td>
         <td><span class="path">Daily Stock → ⋮ → Download Closing Template</span></td>
-        <td><span class="path">Daily Stock → ⋮ → Import Closing</span></td>
+        <td><span class="path">Daily Stock → ⋮ → Import Closing Balances</span></td>
       </tr>
       <tr>
         <td>Purchases</td>
@@ -1529,11 +1543,11 @@
     <table>
       <tr><th>రిజల్ట్</th><th>అర్థం</th></tr>
       <tr><td><strong>New</strong></td><td>రికార్డులు విజయవంతంగా ఇంపోర్ట్ అయ్యాయి</td></tr>
-      <tr><td><strong>Skipped</strong></td><td>ఇప్పటికే ఉన్నాయి — సేమ్ ప్రొడక్ట్ + తేదీ, లేదా సేమ్ ఇన్వాయిస్ + తేదీ. మార్పు చేయబడలేదు.</td></tr>
+      <tr><td><strong>Skipped</strong></td><td>అదే ప్రొడక్ట్, ఇన్వాయిస్ నంబర్, తేదీతో ఇప్పటికే ఉన్న పర్చేసెస్. మార్పు చేయబడలేదు.</td></tr>
       <tr><td><strong>Failed</strong></td><td>ప్రొడక్ట్ కోడ్ కనుగొనబడలేదు, లేదా డేటా ఫార్మాట్ ఎర్రర్</td></tr>
     </table>
   </div>
-  <p>స్కిప్ లేదా ఫెయిల్ అయిన rows లిస్ట్‌ను క్లిప్‌బోర్డ్‌కి కాపీ చేయడానికి <strong>Copy List</strong> తాకండి. సరిచూసుకుని మళ్లీ ఇంపోర్ట్ చేయండి.</p>
+  <p>క్లోజింగ్ బ్యాలెన్స్ ఇంపోర్ట్‌లో తెలియని ప్రొడక్ట్స్ లేదా తేడాగా ఉన్న అంకెలు ఉంటే, ఆ లిస్ట్‌ను కాపీ చేయడానికి <strong>Copy List</strong> తాకండి. సరిచూసుకుని మళ్లీ ఇంపోర్ట్ చేయండి.</p>
   <div class="callout warn">"product code not found" అంటూ చాలా rows ఫెయిల్ అయితే: <span class="path">Items/Products → Download Standard Product List</span> ద్వారా ప్రొడక్ట్ లిస్ట్ అప్‌డేట్ చేసి మళ్లీ ఇంపోర్ట్ చేయండి.</div>
 </div>
 
@@ -1546,7 +1560,7 @@
   <p><strong>సపోర్ట్ ఈమెయిల్:</strong> simhadrisystems@gmail.com</p>
 
   <h3>సపోర్ట్ కోసం సంప్రదించడం</h3>
-  <p><strong>Ask for Help</strong> లేదా <strong>Report Issue</strong> తాకండి. యాప్ మీ వెర్షన్, ఆండ్రాయిడ్ వెర్షన్ మరియు డివైస్ మోడల్‌తో మెసేజ్ టెంప్లేట్ ముందే నింపుతుంది. డేటా ఆటోమేటిక్‌గా పంపబడదు.</p>
+  <p><strong>Contact Support</strong> తాకి <strong>Email</strong> ఎంచుకోండి. యాప్ మీ వెర్షన్, ఆండ్రాయిడ్ వెర్షన్ మరియు డివైస్ మోడల్‌తో మెసేజ్ టెంప్లేట్ ముందే నింపుతుంది. డేటా ఆటోమేటిక్‌గా పంపబడదు.</p>
 
   <h3>సాధారణ సమస్యలు — పరిష్కారాలు</h3>
   <div class="table-wrap">
@@ -1564,7 +1578,7 @@
   </div>
 
   <h3>టెస్ట్ డేటా ఇంపోర్ట్ చేయడం</h3>
-  <p><span class="path">Settings → Help &amp; Support → Import Test Data</span> కి వెళ్ళండి. ప్రాక్టీస్ కోసం శాంపిల్ ఓపెనింగ్ బ్యాలెన్స్ మరియు డమ్మీ స్టాక్ డేటా లోడ్ అవుతుంది. యాప్ రిజిస్ట్రేషన్ అవసరం.</p>
+  <p><span class="path">Settings → Help &amp; Support → Import Test Data</span> కి వెళ్ళండి. ప్రాక్టీస్ కోసం శాంపిల్ ఓపెనింగ్ బ్యాలెన్స్ మరియు డమ్మీ స్టాక్ డేటా లోడ్ అవుతుంది. ఫోన్‌లో డైలీ స్టాక్ డేటా లేనప్పుడు మాత్రమే పనిచేస్తుంది. యాప్ రిజిస్ట్రేషన్ అవసరం.</p>
   <p>శాంపిల్ ఓపెనింగ్ బ్యాలెన్స్ తేదీ కన్ఫర్మ్ చేయండి. నిజమైన వ్యాపారం మొదలుపెట్టడానికి రెడీ అయినప్పుడు శాంపిల్ డేటాను నిజమైన వివరాలతో రీప్లేస్ చేయండి.</p>
 
   <hr />

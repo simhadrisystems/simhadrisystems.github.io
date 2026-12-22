@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinEntry — यूज़र गाइड v1.6.0</title>
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Base ── */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #1a2233;
+      background: #eef1f7;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 880px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* ── Site Header ── */
+    .site-header {
+      background: linear-gradient(135deg, #0d1b2a 0%, #1248a8 100%);
+      color: #fff;
+      padding: 52px 24px 44px;
+      margin-bottom: 32px;
+    }
+    .site-header .inner { max-width: 880px; margin: 0 auto; }
+    .app-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.9);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .lang-badge {
+      display: inline-block;
+      background: rgba(255,200,0,0.25);
+      color: #ffe082;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      margin-left: 8px;
+      text-decoration: none;
+    }
+    .lang-badge:hover { background: rgba(255,200,0,0.4); }
+    .site-header h1 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .site-header .tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 20px;
+    }
+    .header-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .header-meta span {
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 12px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: #fff;
+      border: 1px solid #dde3f0;
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #1248a8;
+      margin-bottom: 14px;
+    }
+    .toc ol { margin-left: 18px; column-count: 2; column-gap: 32px; }
+    .toc li { margin-bottom: 5px; break-inside: avoid; font-size: 14px; }
+    .toc a { color: #1248a8; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    @media (max-width: 560px) { .toc ol { column-count: 1; } }
+
+    /* ── Section card ── */
+    .section-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.07);
+      border: 1px solid #e4e9f5;
+    }
+    @media (max-width: 560px) { .section-card { padding: 20px 18px; } }
+
+    /* ── Headings ── */
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0d1b2a;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e8f0fe;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px; height: 30px;
+      min-width: 30px;
+      background: #1248a8;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1248a8;
+      margin: 26px 0 8px;
+      padding-left: 12px;
+      border-left: 3px solid #1248a8;
+    }
+    h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+      margin: 18px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Prose ── */
+    p { margin-bottom: 12px; color: #2d3748; }
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 6px; color: #2d3748; }
+    strong { color: #1a2233; }
+
+    /* ── Step list ── */
+    ol.steps { list-style: none; margin: 10px 0 16px 0; counter-reset: step; }
+    ol.steps > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 10px;
+    }
+    ol.steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      background: #1248a8;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ── Callout boxes ── */
+    .callout {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .tip  { background: #e8f0fe; border-left: 4px solid #1248a8; color: #0d2460; }
+    .warn { background: #fff8e1; border-left: 4px solid #f9a825; color: #5a3e00; }
+    .note { background: #e8f5e9; border-left: 4px solid #43a047; color: #1b4d1e; }
+    .info { background: #f3e5f5; border-left: 4px solid #8e24aa; color: #480060; }
+
+    /* ── Tables ── */
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: #1248a8;
+      color: #fff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    td { padding: 8px 14px; border: 1px solid #dde3f0; vertical-align: top; color: #2d3748; }
+    tr:nth-child(even) td { background: #f7f9ff; }
+    tr:nth-child(odd) td { background: #fff; }
+
+    /* ── Menu path ── */
+    .path {
+      font-family: "SF Mono","Fira Code",monospace;
+      font-size: 12px;
+      background: #f0f2f7;
+      color: #1248a8;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #dde3f0;
+      display: inline;
+      white-space: nowrap;
+    }
+
+    /* ── Formula highlight ── */
+    .formula {
+      display: inline-block;
+      background: #1248a8;
+      color: #fff;
+      font-family: "SF Mono","Fira Code",monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 6px;
+      margin: 6px 0;
+    }
+
+    /* ── Option A / B boxes ── */
+    .option-box {
+      border: 1px solid #dde3f0;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    .option-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .tag-a { background: #1248a8; }
+    .tag-b { background: #00796b; }
+
+    /* ── Mobile screenshot placeholder ── */
+    .screenshots-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+    }
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    @media (max-width: 767px) {
+      .phone-wrap { width: 100%; }
+      .screenshots-row img { width: 100% !important; height: auto; }
+    }
+    .phone-caption {
+      font-size: 11px;
+      color: #8a97aa;
+      text-align: center;
+      max-width: 180px;
+      font-style: italic;
+    }
+    .phone-frame {
+      width: 200px;
+      background: #1a2233;
+      border-radius: 34px;
+      padding: 10px 6px 14px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.07);
+      position: relative;
+    }
+    .phone-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 0 6px;
+    }
+    .phone-cam {
+      width: 10px; height: 10px;
+      background: #0d1118;
+      border-radius: 50%;
+      border: 1.5px solid #2a3348;
+    }
+    .phone-speaker {
+      width: 36px; height: 5px;
+      background: #0d1118;
+      border-radius: 3px;
+    }
+    .phone-screen {
+      background: #eef1f7;
+      border-radius: 22px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      text-align: center;
+      border: 1px solid #d5dae8;
+    }
+    .ph-icon { font-size: 28px; margin-bottom: 10px; }
+    .ph-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1248a8;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .ph-note {
+      font-size: 10px;
+      color: #8a97aa;
+      font-style: italic;
+      margin-top: 4px;
+    }
+    .phone-bottom {
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+    }
+    .phone-pill {
+      width: 48px; height: 5px;
+      background: #2d3748;
+      border-radius: 3px;
+    }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid #e8ecf5; margin: 24px 0; }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 48px;
+      padding: 20px 0;
+      border-top: 1px solid #dde3f0;
+      font-size: 12px;
+      color: #8a97aa;
+      text-align: center;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="inner">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div class="app-badge" style="margin-bottom:0;">आधिकारिक यूज़र गाइड</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px;">
+        <a href="../en/index.html" class="lang-badge" style="margin:0;">English Version</a>
+        <a href="../te/index.html" class="lang-badge" style="margin:0;">తెలుగు వెర్షన్</a>
+      </div>
+    </div>
+    <div style="display:flex; align-items:flex-end; gap:14px; margin:14px 0 0;">
+      <img src="../en/img/WinEntry_Logo.svg" alt="WinEntry" style="width:56px; height:56px; display:block;" />
+      <h1 style="font-size:50px; line-height:1; margin:0; align-self:flex-end; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">WinEntry</h1>
+    </div>
+    <p class="tagline">रिटेल इन्वेंटरी और जवाबदेही &nbsp;·&nbsp; दैनिक स्टॉक &nbsp;·&nbsp; बिक्री &nbsp;·&nbsp; खरीद</p>
+    <div class="header-meta">
+      <span>वर्ज़न 1.6.0 (बिल्ड 25)</span>
+      <span>Android ऐप</span>
+      <span>दिसंबर 2026 अपडेट</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ═══ TABLE OF CONTENTS ═══ -->
+<div class="toc">
+  <div class="toc-title">विषय-सूची</div>
+  <ol>
+    <li><a href="#s1">WinEntry के बारे में</a></li>
+    <li><a href="#s2">ऐप इंस्टॉल करना</a></li>
+    <li><a href="#s3">साइन इन करना</a></li>
+    <li><a href="#s4">शुरुआत — पहली बार सेटअप</a></li>
+    <li><a href="#s5">होम स्क्रीन</a></li>
+    <li><a href="#s6">दैनिक स्टॉक एंट्री</a></li>
+    <li><a href="#s7">खरीद (Purchases)</a></li>
+    <li><a href="#s8">रिपोर्ट</a></li>
+    <li><a href="#s9">सामान / उत्पाद (Items / Products)</a></li>
+    <li><a href="#s10">सेटिंग्स</a></li>
+    <li><a href="#s11">क्लाउड ड्राइव बैकअप</a></li>
+    <li><a href="#s12">डेटा प्रबंधन और Excel आयात/निर्यात</a></li>
+    <li><a href="#s13">मदद और सहायता</a></li>
+  </ol>
+</div>
+
+<div class="callout note">इस गाइड में ऐप की स्क्रीन, बटन और मेनू के नाम अंग्रेज़ी में दिए गए हैं, जैसे वे ऐप में दिखते हैं, ताकि आप उन्हें आसानी से पहचान सकें। चित्र अंग्रेज़ी गाइड से लिए गए हैं।</div>
+
+
+<!-- ═══ SECTION 1 — ABOUT ═══ -->
+<div class="section-card" id="s1">
+  <h2><span class="sec-num">1</span> WinEntry के बारे में</h2>
+
+  <p>WinEntry को <strong>सिम्हाद्री सिस्टम्स</strong> ने तेलुगु राज्यों की लाइसेंसशुदा वाइन और शराब की दुकानों के रोज़ के सख़्त स्टॉक मिलान के लिए बनाया था। यह एक मज़बूत और लचीला इन्वेंटरी ऐप है, जो किसी भी ऐसी रिटेल दुकान के काम आता है जो स्टॉक को गिनती (यूनिट) में रखती है।</p>
+
+  <h3>ऐप क्या करता है</h3>
+  <p>WinEntry रोज़ का ज़रूरी मिलान — "शुरुआती बनाम अंतिम" बैलेंस — अपने आप करता है, जो ज़्यादा बिक्री वाली दुकानों के लिए बहुत ज़रूरी है।</p>
+  <ul>
+    <li><strong>यूनिट के स्तर पर हिसाब</strong> — कई ब्रांड, श्रेणियाँ और अलग-अलग साइज़ (बोतलें, पेटियाँ, पैकेट, बोरी आदि) का स्टॉक संभालें</li>
+    <li><strong>दैनिक मिलान</strong> — रोज़ की खरीद, बिक्री और खर्च दर्ज करें और तुरंत सही दैनिक स्टॉक शीट पाएँ</li>
+    <li><strong>बिक्री की गणना</strong> — शुरुआती बैलेंस + खरीद − अंतिम बैलेंस = दैनिक बिक्री, हर उत्पाद और साइज़ के लिए अपने आप</li>
+    <li><strong>कई भाषाएँ</strong> — अंग्रेज़ी, तेलुगु और हिन्दी; थोड़े बदलाव से किसी भी दूसरी भारतीय भाषा में लाया जा सकता है</li>
+    <li><strong>निजता पहले</strong> — डिफ़ॉल्ट रूप से पूरी तरह ऑफ़लाइन चलता है, ताकि आपका डेटा आपके फ़ोन पर रहे; कई फ़ोन के लिए वैकल्पिक सुरक्षित क्लाउड बैकअप</li>
+    <li><strong>Excel निर्यात</strong> — स्टॉक, क्लोज़िंग बैलेंस और खरीद के रिकॉर्ड ऑडिट, हिसाब या बैकअप के लिए Excel में निकालें; रिपोर्ट प्रिंट करें, PDF बनाएँ या शेयर करें</li>
+  </ul>
+
+  <h3>यह क्यों उपयोगी है</h3>
+  <p><strong>व्यापार के लोगों द्वारा, व्यापार के लिए।</strong> रिटेल लाइसेंसधारकों की ज़रूरतों से बना WinEntry एक साझा साधन के रूप में दिया जाता है। लाइसेंसधारक अलग-अलग इलाकों में काम करते हैं, इसलिए यह ऐप साथियों के बीच साझा किया जाता है, ताकि सुझाव मिलते रहें और ऐप लगातार बेहतर हो।</p>
+  <p><strong>गलतियाँ कम।</strong> कागज़ पर हाथ से लिखने की जगह डिजिटल एंट्री से जोड़-घटाव की गलतियाँ और पैसों का अंतर काफ़ी कम हो जाता है।</p>
+  <p><strong>अपनी ज़रूरत के अनुसार।</strong> यह लाइसेंसशुदा रिटेल व्यापार में सबसे अच्छा काम करता है, पर इसका तर्क किसी एक व्यापार से बँधा नहीं है। डेयरी, हार्डवेयर या कॉस्मेटिक्स जैसी किसी भी रिटेल दुकान में बिना कोड बदले इस्तेमाल हो सकता है।</p>
+
+  <h3>व्यापार में उपयोग</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>क्षेत्र</th><th>उदाहरण</th></tr>
+      <tr><td>लाइसेंसशुदा रिटेलर (वर्तमान उपयोग)</td><td>ब्रांड और पैक साइज़ के अनुसार बोतलें — रोज़ का मिलान और नियमों के लिए दैनिक हिसाब की रिपोर्ट</td></tr>
+      <tr><td>डेयरी और पेय</td><td>क्रेट और अलग बोतलें, रोज़ ज़्यादा बिक्री</td></tr>
+      <tr><td>निर्माण और हार्डवेयर</td><td>सीमेंट की बोरियाँ, टाइल्स के डिब्बे, प्लंबिंग का सामान</td></tr>
+      <tr><td>पर्सनल केयर और कॉस्मेटिक्स</td><td>कई ब्रांड, अलग-अलग साइज़ (ml / ग्राम)</td></tr>
+      <tr><td>पालतू पशु का सामान</td><td>खाने के पैकेट और सामान, यूनिट के हिसाब से</td></tr>
+    </table>
+  </div>
+
+  <h3>साइज़ कोड (वर्तमान रिटेल उपयोग)</h3>
+  <p>ऐप हर उत्पाद के लिए पाँच साइज़ तक संभालता है। वर्तमान लाइसेंसशुदा रिटेल सेटअप में ये हैं:</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>साइज़ कोड</th><th>विवरण</th><th>सामान्य मात्रा</th><th>पेटी में यूनिट</th></tr>
+      <tr><td>QQ</td><td>पूरी / बड़ी (Full)</td><td>551–900 ml (आमतौर पर 750 ml या 650 ml बीयर)</td><td>12</td></tr>
+      <tr><td>QQ / PP / NN</td><td>लीटर उत्पाद</td><td>1000 / 500 / 250 ml (अलग उत्पाद: ब्रांड कोड के अंत में "L")</td><td>9 / 24 / 24</td></tr>
+      <tr><td>PP</td><td>आधी / पिंट (Pint)</td><td>201–550 ml (आमतौर पर 375 ml या कैन बीयर)</td><td>24</td></tr>
+      <tr><td>NN</td><td>क्वार्टर / निप (Nip)</td><td>101–200 ml (आमतौर पर 180 ml)</td><td>48</td></tr>
+      <tr><td>DD</td><td>डिप / मिनिएचर (Dip)</td><td>≤ 100 ml (आमतौर पर 90 ml या 60 ml)</td><td>96</td></tr>
+    </table>
+  </div>
+  <h4>लीटर उत्पाद (1000, 500 और 250 ml)</h4>
+  <p>जो ब्रांड लीटर साइज़ में बिकता है, उसका एक दूसरा उत्पाद बनता है, जिसका कोड वही होता है और अंत में <strong>L</strong> लगता है, जैसे <strong>C399</strong> और <strong>C399L</strong>। इसमें 1000 ml QQ में, 500 ml PP में और 250 ml NN में रहते हैं।</p>
+  <ul>
+    <li>दैनिक स्टॉक में इसका कार्ड मुख्य ब्रांड के ठीक नीचे, मुख्य ब्रांड के नाम से और <strong>1000ml / 500ml / 250ml</strong> शीर्षकों के साथ दिखता है</li>
+    <li>खरीद, क्लोज़िंग एंट्री और रिपोर्ट में भी यही साइज़ दिखते हैं। रिपोर्ट में साइज़ नाम के बाद आते हैं, जैसे "Royal Stag (1000/500/250)"</li>
+    <li>नया बनाने के लिए Product Master Data में मुख्य ब्रांड खोलें और <strong>Add 1000 / 500 / 250 ml</strong> दबाएँ (भाग 9 देखें)</li>
+    <li>बीयर भी अपने बोतल साइज़ इसी तरह दिखाती है: QQ में 650 और PP में 500/330</li>
+  </ul>
+  <p>QQ, PP, NN और DD की जगह दूसरे नाम दिखाने के लिए <span class="path">Settings → Bottle Size Names</span> का उपयोग करें।</p>
+  <p style="font-size:13px; color:#666;">दूसरे व्यापारों के लिए साइज़ कोड और उनके विवरण उस व्यापार के सेटअप के समय तय किए जाते हैं।</p>
+</div>
+
+
+<!-- ═══ SECTION 2 — INSTALLING ═══ -->
+<div class="section-card" id="s2">
+  <h2><span class="sec-num">2</span> ऐप इंस्टॉल करना</h2>
+
+  <ol class="steps">
+    <li>अपने Android फ़ोन पर <strong>Google Play Store</strong> खोलें</li>
+    <li><strong>WinEntry</strong> या <strong>WinEntry Simple Inventory</strong> खोजें</li>
+    <li><strong>Simhadri Systems</strong> का ऐप चुनें → <strong>Install</strong> दबाएँ</li>
+    <li>इंस्टॉल होने के बाद <strong>Open</strong> दबाएँ</li>
+  </ol>
+
+  <p><strong>ज़रूरतें:</strong> Android 8.0 (Oreo) या नया &nbsp;·&nbsp; साइन इन के लिए एक Google खाता</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PlayStoreSearch.png" alt="Play Store" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Play Store पर ऐप</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PlayStoreInstall.png" alt="Play Store Install" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Play Store से इंस्टॉल</div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <strong>अपडेट:</strong> नया वर्ज़न आने पर Play Store अपने आप बताता है। WinEntry के स्टोर पेज पर <strong>Update</strong> दबाएँ, या Play Store सेटिंग्स में ऑटो-अपडेट चालू करें। ऐप के अंदर से भी देख सकते हैं: <span class="path">Settings → Check for Update</span>।
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 3 — SIGNING IN ═══ -->
+<div class="section-card" id="s3">
+  <h2><span class="sec-num">3</span> साइन इन करना</h2>
+
+  <p>WinEntry साइन इन के लिए आपका <strong>Google खाता</strong> उपयोग करता है — वही खाता जो आप Gmail या YouTube के लिए उपयोग करते हैं।</p>
+
+  <ol class="steps">
+    <li>WinEntry खोलें — साइन इन स्क्रीन दिखेगी</li>
+    <li><strong>Sign in with Google</strong> दबाएँ</li>
+    <li>सूची से अपना Google खाता चुनें (या पूछे जाने पर नया जोड़ें)</li>
+    <li>माँगी गई अनुमति दें — Sheets की अनुमति केवल वैकल्पिक क्लाउड बैकअप के लिए है</li>
+    <li>आप होम स्क्रीन पर पहुँच जाएँगे</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_SignIn.png" alt="Sign In" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">साइन इन स्क्रीन</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_SignInIdSelect.png" alt="Sign In account" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">ईमेल खाता चुनना</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    हमेशा एक ही Google खाते से साइन इन करें। दूसरे खाते से साइन इन करने पर आपका पिछला डेटा नहीं दिखेगा।
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 4 — GETTING STARTED ═══ -->
+<div class="section-card" id="s4">
+  <h2><span class="sec-num">4</span> शुरुआत — पहली बार सेटअप</h2>
+
+  <p>पहली बार साइन इन करने के बाद होम स्क्रीन के ऊपर पीले रंग का <strong>Getting Started (शुरुआत)</strong> कार्ड दिखता है। <strong>सेटअप चेकलिस्ट खोलने के लिए इस कार्ड को दबाएँ।</strong></p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_HomeGetStartEng.png" alt="Getting Started" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">होम — Getting Started कार्ड</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_OnBoardEng0.png" alt="Getting Started" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">सेटअप चेकलिस्ट</div>
+    </div>
+  </div>
+
+  <p>चेकलिस्ट में 4 चरण हैं। चरण 1 और 2 ज़रूरी हैं। इसके अलावा चरण 3 या चरण 4 में से एक पूरा करना होगा, तभी कार्ड हटेगा और आप रोज़ का काम शुरू कर सकेंगे।</p>
+
+  <div class="callout tip">
+    <strong>भाषा बदलना:</strong> इस डायलॉग के ऊपर <strong>English / తెలుగు / हिन्दी</strong> बटन से ऐप की भाषा तुरंत बदलती है। बदलाव सभी स्क्रीन पर लागू होता है। बाद में भी Settings से कभी भी भाषा बदल सकते हैं।
+  </div>
+
+  <hr />
+
+  <h3>चरण 1 — व्यवसाय की जानकारी (Business Info)</h3>
+  <p>आपके व्यवसाय का नाम और मालिक का विवरण सभी रिपोर्ट के शीर्षक में और होम स्क्रीन पर दिखता है।</p>
+
+  <ol class="steps">
+    <li>"Set Up Business Information" के सामने <strong>Set Up</strong> दबाएँ — Business Info स्क्रीन खुलेगी</li>
+    <li>ये जानकारी भरें:
+      <ul>
+        <li><strong>Owner Name</strong> — आपका पूरा नाम</li>
+        <li><strong>Business Name</strong> (ज़रूरी) — दुकान या व्यवसाय का नाम</li>
+        <li><strong>Licence / Reg. No</strong> — लाइसेंस या रजिस्ट्रेशन नंबर (केवल फ़ोन पर रहता है, एडमिन को नहीं भेजा जाता)</li>
+        <li><strong>Address Lines 1 &amp; 2, Location</strong> — दुकान का पता और इलाका</li>
+        <li><strong>Phone</strong> — 10 अंकों का मोबाइल नंबर</li>
+      </ul>
+    </li>
+    <li><strong>Save &amp; Register</strong> दबाएँ</li>
+    <li>एक डायलॉग बताता है कि कौन-सी जानकारी एडमिन के साथ साझा होगी। पुष्टि के लिए <strong>Save &amp; Register</strong> दबाएँ।</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_BusinessInfo.png" alt="Business Info" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Business Info फ़ॉर्म</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_OnBoardEngStep1.png" alt="Step 1" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">चरण 1 पर हरा निशान</div>
+    </div>
+  </div>
+
+  <p>सेव करने के बाद चेकलिस्ट में चरण 1 पर हरा निशान दिखता है। बाद में बदलाव करने पर बटन का नाम "Save &amp; Update Registration" होता है।</p>
+  <div class="callout tip">फ़ॉर्म के ऊपर "Account: ..." पंक्ति आपका Google साइन इन ईमेल दिखाती है — इसे बदला नहीं जा सकता, यह आपके डेटा को आपके खाते से जोड़ता है।</div>
+
+  <hr />
+
+  <h3>चरण 2 — उत्पाद सूची आयात करें</h3>
+  <p>एडमिन की स्टैंडर्ड उत्पाद मास्टर सूची (कोड, नाम, साइज़ और दाम) आपके फ़ोन पर डाउनलोड होती है।</p>
+
+  <ol class="steps">
+    <li>"Import Product List" के सामने <strong>Download</strong> दबाएँ</li>
+    <li>प्रगति चिह्न दिखेगा — इंटरनेट की गति के अनुसार 5–30 सेकंड प्रतीक्षा करें</li>
+    <li>पूरा होने पर हरा निशान दिखेगा</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_OnBoardEng2.png" alt="Step 2" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">उत्पाद सूची डाउनलोड</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ProductDisplayOrder.png" alt="Product Display Order" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Product Display Order</div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong>अगर "Download" की जगह "Request Access" दिखे:</strong> आपका खाता अभी एडमिन ने चालू नहीं किया है। "Request Access" दबाकर ईमेल या WhatsApp से अनुरोध भेजें। एडमिन द्वारा आपका खाता जोड़ने के बाद वापस आकर Download दबाएँ।
+  </div>
+  <p>डाउनलोड के बाद <span class="path">Items/Products → Product Display Order</span> में जाकर उत्पादों को उसी क्रम में रखें जिसमें आप स्टॉक गिनते हैं। इससे रोज़ की क्लोज़िंग एंट्री तेज़ होती है।</p>
+  <p>यहाँ तय किया गया क्रम पूरे ऐप में एक जैसा रहता है — दैनिक स्टॉक एंट्री, शुरुआती स्टॉक और सभी रिपोर्ट में उत्पाद इसी क्रम में दिखते हैं। क्रम बदलने के लिए: <span class="path">Product Display Order</span> दबाएँ, <strong>Edit Order</strong> चालू करें, फिर बाईं ओर के हैंडल से पंक्ति खींचें, या हर उत्पाद के पास ↑ ↓ तीर दबाएँ। पूरा होने पर <strong>Renumber &amp; Save</strong> दबाएँ। (Edit Order बंद होने पर) किसी उत्पाद की पंक्ति पर दो बार टैप करके उसे निष्क्रिय (Deactivate) करें — निष्क्रिय उत्पाद नीचे Inactive भाग में चले जाते हैं और दैनिक स्टॉक एंट्री में नहीं दिखते।</p>
+
+  <hr />
+
+  <h3>चरण 3 — नमूना डेटा लोड करें (वैकल्पिक)</h3>
+  <p>असली आँकड़े डालने से पहले नमूना डेटा से ऐप का अभ्यास कर सकते हैं। इसमें नमूना शुरुआती स्टॉक और कुछ दिनों का लेन-देन लोड होता है, ताकि आप देख सकें कि डेटा के साथ हर स्क्रीन कैसी दिखती है।</p>
+
+  <div class="callout info"><strong>अगर आपके पास असली शुरुआती स्टॉक है, तो यह चरण छोड़ दें</strong> — सीधे चरण 4 पर जाएँ।</div>
+
+  <ol class="steps">
+    <li>"Import Sample / Test Data (Optional)" के सामने <strong>Load</strong> दबाएँ</li>
+    <li>तारीख चुनने का डायलॉग खुलेगा — नमूना डेटा के शुरुआती बैलेंस की तारीख चुनें। डिफ़ॉल्ट 7 दिन पहले की है।</li>
+    <li><strong>OK</strong> दबाएँ — नमूना डेटा पीछे लोड होता है (10–30 सेकंड)</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_TestDataStartDate.png" alt="Test Data Date" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">नमूना डेटा की तारीख</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_TestDataLoaded.png" alt="Test Data Loaded" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">नमूना डेटा लोड हुआ</div>
+    </div>
+  </div>
+
+  <p>लोड होने पर हरा निशान दिखता है और कार्ड पर "Trial setup complete — you're all set!" लिखा आता है।</p>
+  <div class="callout tip">नमूना डेटा बाद में हटाया जा सकता है। सारा दैनिक स्टॉक हटाने के लिए <span class="path">Daily Stock → ⋮ → Clear All History (All Dates)</span> का उपयोग करें। उसके बाद <span class="path">Settings → Help &amp; Support → Import Test Data</span> से फिर से नमूना डेटा लोड कर सकते हैं।</div>
+
+  <hr />
+
+  <h3>चरण 4 — शुरुआती स्टॉक सेटअप</h3>
+  <p>अगर आप असली डेटा से शुरू कर रहे हैं (नमूना नहीं), तो हर उत्पाद और साइज़ की असली गिनती शुरुआती स्टॉक के रूप में भरनी होगी। यह केवल एक बार, शुरुआत के समय किया जाता है। इसके दो तरीके हैं — जो सुविधाजनक लगे, चुनें।</p>
+
+  <div class="option-box">
+    <div class="option-tag tag-a">तरीका A — हाथ से एंट्री</div>
+    <p>सीधे स्क्रीन पर भरें — छोटी उत्पाद सूची के लिए अच्छा।</p>
+    <ol class="steps">
+      <li>"Setup Opening Stock (manual)" के सामने <strong>Enter</strong> दबाएँ</li>
+      <li>Opening Stock Setup स्क्रीन खुलेगी</li>
+      <li>ऊपर अपने कारोबार की पहली तारीख चुनें</li>
+      <li>हर उत्पाद के साइज़ वाले खाने में दुकान में मौजूद गिनती लिखें</li>
+      <li>कीबोर्ड के Next बटन से अगले साइज़ और उत्पाद पर जल्दी जाएँ</li>
+      <li>नीचे <strong>SAVE</strong> दबाएँ — पुष्टि से पहले कुल गिनती दिखाई जाती है</li>
+    </ol>
+    <div class="screenshots-row">
+      <div class="phone-wrap">
+        <img src="../en/img/WinEntry_OpeningStockNewSetup.png" alt="Opening First Day" style="width:250px; border-radius:20px;" />
+        <div class="phone-caption">नया शुरुआती सेटअप</div>
+      </div>
+      <div class="phone-wrap">
+        <img src="../en/img/WinEntry_OpeningStockSaved.png" alt="Opening Stock" style="width:250px; border-radius:20px;" />
+        <div class="phone-caption">शुरुआती स्टॉक एंट्री स्क्रीन</div>
+      </div>
+    </div>
+    <div class="callout tip">पेटियों की नहीं, अलग-अलग यूनिट की गिनती भरें। अगर 2 पूरी पेटियाँ (12 यूनिट प्रति पेटी) और 3 खुली यूनिट हैं, तो 27 भरें।</div>
+  </div>
+
+  <div class="option-box">
+    <div class="option-tag tag-b">तरीका B — Excel से आयात</div>
+    <p>बड़ी उत्पाद सूची के लिए तेज़ — अगर आपके शुरुआती स्टॉक के आँकड़े पहले से स्प्रेडशीट में हैं।</p>
+    <ol class="steps">
+      <li>"Setup Opening Stock (manual)" के सामने <strong>Enter</strong> दबाकर Opening Stock Setup स्क्रीन खोलें</li>
+      <li><strong>⋮</strong> (ऊपर दाएँ मेनू) → <strong>Download Template</strong> दबाएँ</li>
+      <li>ऐप एक भरी हुई Excel फ़ाइल फ़ोन के Downloads फ़ोल्डर में सेव करता है। इसमें हर उत्पाद की एक पंक्ति और हर साइज़ (QQ, PP, NN, DD) का कॉलम है। उत्पाद कोड पहले से भरे हैं — उन्हें न बदलें।</li>
+      <li>टेम्पलेट को कंप्यूटर पर या फ़ोन में Google Sheets / Microsoft Excel में खोलें</li>
+      <li>हर उत्पाद और साइज़ के मात्रा वाले कॉलम में शुरुआती गिनती भरें। जो साइज़ नहीं है, उसे खाली छोड़ें या 0 लिखें।</li>
+      <li>फ़ाइल सेव करें और वापस फ़ोन पर भेजें (WhatsApp, Google Drive, ईमेल या USB से)</li>
+      <li>Opening Stock Setup स्क्रीन पर <strong>⋮ → Import from Excel</strong> दबाएँ</li>
+      <li>फ़ोन से सेव की हुई फ़ाइल चुनें</li>
+      <li>सारांश देखें और <strong>Fill Grid</strong> दबाएँ। आँकड़े स्क्रीन पर भर जाते हैं, पर अभी सेव नहीं होते।</li>
+      <li>आँकड़े जाँचें, फिर <strong>SAVE</strong> (या <strong>UPDATE</strong>) दबाएँ</li>
+    </ol>
+    <div class="screenshots-row">
+      <div class="phone-wrap">
+        <img src="../en/img/WinEntry_OpeningExcelTemplate.png" alt="OB Excel Import" style="width:250px; border-radius:20px;" />
+        <div class="phone-caption">आयात/निर्यात वाला ⋮ मेनू</div>
+      </div>
+      <div class="phone-wrap">
+        <img src="../en/img/WinEntry_OpeningStockTemplate.png" alt="Opening Stock Template" style="width:400px; border-radius:20px;" />
+        <div class="phone-caption">Excel टेम्पलेट</div>
+      </div>
+    </div>
+    <div class="callout tip">नीचे की पट्टी सिंक की स्थिति दिखाती है। <strong>Upload to Cloud</strong> और <strong>Restore from Cloud</strong> ⋮ मेनू में हैं।</div>
+  </div>
+
+  <p>किसी भी तरीके से सेव करने के बाद चरण 4 पर हरा निशान दिखता है, और सभी ज़रूरी चरण पूरे होने पर Getting Started कार्ड अपने आप हट जाता है।</p>
+</div>
+
+
+<!-- ═══ SECTION 5 — HOME SCREEN ═══ -->
+<div class="section-card" id="s5">
+  <h2><span class="sec-num">5</span> होम स्क्रीन</h2>
+
+  <p>सेटअप के बाद होम स्क्रीन पर पाँच मॉड्यूल कार्ड दिखते हैं। हिन्दी चुनने पर इन कार्ड के नाम हिन्दी में दिखते हैं।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_HomeAfterSetup.png" alt="Home" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">होम स्क्रीन (सेटअप के बाद)</div>
+    </div>
+  </div>
+
+  <h3>ऊपर की पट्टी</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>हिस्सा</th><th>क्या करता है</th></tr>
+      <tr><td>व्यवसाय का नाम + स्थान</td><td>ऊपर दिखता है — Business Info से</td></tr>
+      <tr><td>क्लाउड/सिंक आइकन 🔄 (ऊपर दाएँ)</td><td>डेटा को क्लाउड पर भेजने के लिए दबाएँ। <strong>सफ़ेद</strong> = सब सिंक; <strong>लाल</strong> = सिंक में गड़बड़ी, दोबारा कोशिश के लिए दबाएँ; <strong>पीला</strong> = ड्राइव बैकअप सेट नहीं है</td></tr>
+      <tr><td>खाते का आइकन</td><td>साइन इन होने पर आपकी Google प्रोफ़ाइल फ़ोटो। ईमेल देखने या साइन आउट के लिए दबाएँ</td></tr>
+    </table>
+  </div>
+
+  <h3>मॉड्यूल कार्ड</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>कार्ड</th><th>क्या करता है</th></tr>
+      <tr><td>दैनिक क्लोज़िंग स्टॉक एंट्री (Daily Closing Stock Entry)</td><td>आज की क्लोज़िंग गिनती भरें और दिन का हिसाब पक्का करें</td></tr>
+      <tr><td>खरीद (Purchases)</td><td>सप्लायर के बिल, नंबर, मात्रा और दाम के साथ दर्ज करें</td></tr>
+      <tr><td>रिपोर्ट (Reports)</td><td>दैनिक, अवधि और मासिक रिपोर्ट देखें, प्रिंट करें और शेयर करें</td></tr>
+      <tr><td>सामान / उत्पाद (Items / Products)</td><td>उत्पाद सूची, दिखने का क्रम और शुरुआती स्टॉक संभालें</td></tr>
+      <tr><td>सेटिंग्स (Settings)</td><td>व्यवसाय की जानकारी, भाषा, थीम, क्लाउड बैकअप, सिंक और सहायता</td></tr>
+    </table>
+  </div>
+
+  <p>कोई भी कार्ड दबाकर मॉड्यूल खोलें। होम पर लौटने के लिए ऊपर बाएँ पीछे का तीर या फ़ोन का Back बटन दबाएँ।</p>
+</div>
+
+
+<!-- ═══ SECTION 6 — DAILY STOCK ═══ -->
+<div class="section-card" id="s6">
+  <h2><span class="sec-num">6</span> दैनिक स्टॉक एंट्री</h2>
+
+  <p>यह रोज़ का मुख्य काम है। दिन के अंत में अलमारियों में बची यूनिट गिनें और क्लोज़िंग बैलेंस भरें। ऐप दैनिक बिक्री अपने आप निकालता है।</p>
+
+  <p><span class="formula">शुरुआती बैलेंस (OB) + खरीद (PQ) − अंतिम बैलेंस (CB) = दैनिक बिक्री (SQ)</span></p>
+
+  <h3>स्क्रीन खोलना</h3>
+  <p>होम स्क्रीन पर <strong>दैनिक क्लोज़िंग स्टॉक एंट्री</strong> दबाएँ।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_DailyStockViewMode.png" alt="Daily Stock View Mode" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">दैनिक स्टॉक — केवल देखना</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_DAilyStockEntryMode.png" alt="Daily Stock Entry Mode" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">दैनिक स्टॉक — एंट्री मोड</div>
+    </div>
+  </div>
+
+  <p><strong>ऊपर के बटन:</strong></p>
+  <ul>
+    <li><strong>तारीख</strong> — डिफ़ॉल्ट आज की। ‹ और › तीर से या तारीख दबाकर दूसरी तारीख चुनें।</li>
+    <li><strong>CB Entry / View Only</strong> — एंट्री मोड और केवल देखने के मोड के बीच बदलता है। डिफ़ॉल्ट View Only है।</li>
+  </ul>
+
+  <h3>क्लोज़िंग बैलेंस भरना</h3>
+  <ol class="steps">
+    <li>ऊपर की पट्टी में <strong>CB Entry</strong> दबाकर एंट्री मोड चालू करें</li>
+    <li>उत्पाद सूची हर साइज़ के कॉलम के साथ दिखती है</li>
+    <li>हर कार्ड में शुरुआती बैलेंस (OB) और खरीद (PQ) पहले से भरे होते हैं</li>
+    <li>क्लोज़िंग बैलेंस (CB) के खाने में अपनी गिनी हुई संख्या लिखें</li>
+    <li>बिक्री (SQ) तुरंत दिखती है: SQ = OB + PQ − CB</li>
+    <li>साइज़ शीर्षकों के नीचे <strong>Rate</strong> पंक्ति हर बोतल का बिक्री दाम उसी साइज़ के रंग में दिखाती है। पहले से सेव किए दिन के लिए वही दाम दिखता है जिस पर वह दिन सेव हुआ था, इसलिए SQ × Rate हमेशा दिखाई गई राशि के बराबर होता है। जिस साइज़ का OB + PQ शून्य है, उसका दाम नहीं दिखता (उसका CB खाना भी बंद रहता है)।</li>
+    <li>सभी उत्पाद भरने के बाद ऊपर <strong>SAVE</strong> दबाएँ</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_CB EntryNos.png" alt="CB Entry in Numbers" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">CB एंट्री — संख्या में</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_CB EntryBoxes.png" alt="CB Entry in Boxes" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">CB एंट्री — पेटियों में</div>
+    </div>
+  </div>
+
+  <div class="callout tip">कीबोर्ड का Next बटन एक साइज़ से अगले साइज़ और फिर अगले उत्पाद पर ले जाता है। सूची अपने आप खिसकती है ताकि चालू खाना दिखता रहे।</div>
+  <div class="callout warn"><strong>उल्टी बिक्री की चेतावनी:</strong> अगर क्लोज़िंग बैलेंस OB + PQ से ज़्यादा है (जितना हो सकता है उससे ज़्यादा स्टॉक), तो ऐप चेतावनी देता है। सेव करने से पहले आँकड़े जाँचें।</div>
+
+  <h3>Excel से क्लोज़िंग बैलेंस आयात करना</h3>
+  <p>अगर उत्पाद बहुत ज़्यादा हैं या क्लोज़िंग स्टॉक पहले से स्प्रेडशीट में है, तो हर संख्या टाइप करने की जगह सीधे आयात करें।</p>
+
+  <ol class="steps">
+    <li>Daily Stock स्क्रीन में <strong>⋮</strong> (ऊपर दाएँ) → <strong>Download Closing Template</strong> दबाएँ</li>
+    <li>ऐप Downloads फ़ोल्डर में एक भरी हुई Excel फ़ाइल सेव करता है। इसमें हर उत्पाद की पंक्ति, हर साइज़ (QQ, PP, NN, DD) का कॉलम और तारीख का कॉलम है। उत्पाद कोड और नाम पहले से भरे हैं — उन्हें न बदलें।</li>
+    <li>टेम्पलेट को कंप्यूटर पर या Google Sheets / Microsoft Excel में खोलें</li>
+    <li>हर उत्पाद और साइज़ की क्लोज़िंग गिनती भरें। जो साइज़ नहीं है, उसे खाली छोड़ें या 0 लिखें।</li>
+    <li>तारीख वाले कॉलम में वह तारीख लिखें जिसकी एंट्री कर रहे हैं</li>
+    <li>फ़ाइल सेव करें और वापस फ़ोन पर भेजें (WhatsApp, Google Drive, ईमेल या USB से)</li>
+    <li>Daily Stock स्क्रीन में <strong>⋮ → Import Closing Balances</strong> दबाएँ</li>
+    <li>फ़ोन से फ़ाइल चुनें</li>
+    <li>ऐप क्लोज़िंग बैलेंस आयात करके परिणाम का सारांश दिखाता है (<a href="#s12">भाग 12</a> देखें)</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_DailyStockImport.png" alt="CB Stock Import" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">दैनिक स्टॉक आयात/निर्यात मेनू</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_DailyStockCloudRestore.png" alt="CB Stock Cloud Restore" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">क्लाउड से दैनिक स्टॉक वापस लाना</div>
+    </div>
+  </div>
+
+  <div class="callout tip">एक ही फ़ाइल में कई तारीखों के क्लोज़िंग बैलेंस आयात कर सकते हैं — हर उत्पाद और तारीख की अलग पंक्ति रखें। ऐप हर तारीख को अलग से संभालता है।</div>
+
+  <h3>दिन के अंत का मिलान (Day-End Reconciliation)</h3>
+  <p>क्लोज़िंग बैलेंस भरने के बाद सूची के सबसे नीचे जाकर दिन का सारांश पूरा करें:</p>
+  <ul>
+    <li><strong>A — Total day sales (दिन की कुल बिक्री)</strong> — सभी उत्पादों और उनके दामों से अपने आप</li>
+    <li><strong>B — Misc Receipts 01</strong> — उत्पाद बिक्री के अलावा उस दिन मिली कोई और राशि (₹)</li>
+    <li><strong>C — Misc Receipts 02</strong> — दूसरी अन्य प्राप्ति के लिए (₹)</li>
+    <li><strong>D — Total receipts (कुल प्राप्ति)</strong> — A + B + C, अपने आप</li>
+    <li><strong>E — UPI / Online receipts</strong> — दिन में UPI और डिजिटल भुगतान से मिली कुल राशि (₹)</li>
+    <li><strong>F — Day expenses (दिन का खर्च)</strong> — उस दिन नकद में किया गया कोई खर्च</li>
+    <li><strong>G — Cash for deposit (जमा के लिए नकद)</strong> — D − E − F, अपने आप (ऋणात्मक हो तो लाल)</li>
+    <li><strong>H — Bank deposits</strong> — बैंक में असल में जमा की गई राशि</li>
+    <li><strong>I — Notes</strong> — दिन की कोई टिप्पणी</li>
+  </ul>
+  <p>इस भाग के ऊपर की गहरी पट्टी तारीख और आपका क्लोज़िंग स्टॉक (मूल्य और यूनिट) दिखाती है। दिन का सारांश सेव करने के लिए उसी पट्टी में <strong>SAVE</strong> दबाएँ। अगर Misc Receipts की ज़रूरत नहीं है तो उन्हें 0 रहने दें।</p>
+
+  <h4>Misc Receipts का नाम बदलना</h4>
+  <p><strong>Misc Receipts 01</strong> या <strong>Misc Receipts 02</strong> लेबल दबाएँ, अपनी दुकान में चलने वाला नाम लिखें (हर एक 24 अक्षर तक) और <strong>Save</strong> दबाएँ। आपके नाम Monthly Sale Data रिपोर्ट और प्रिंट में भी दिखते हैं। नाम केवल उसी फ़ोन पर रहते हैं, इसलिए हर फ़ोन पर अलग से सेट करें।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_DayEndReconciliation_v153.png" alt="Day end reconciliation" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">दिन के अंत का मिलान</div>
+    </div>
+  </div>
+
+  <div class="callout tip">गलती सुधारने के लिए उसी दिन को कभी भी बदलकर दोबारा सेव कर सकते हैं। दोबारा सेव करने पर पुराने आँकड़े बदल जाते हैं।</div>
+
+  <h3>दैनिक स्टॉक मेनू (⋮ ऊपर दाएँ)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>मेनू</th><th>क्या करता है</th></tr>
+      <tr><td>Restore Daily Stock from Cloud</td><td>क्लाउड वर्कस्पेस से दैनिक स्टॉक डेटा वापस लाएँ</td></tr>
+      <tr><td>Export Daily Sheet</td><td>चुनी हुई तारीख की पूरी स्टॉक शीट Excel में</td></tr>
+      <tr><td>Export CBs Current Date</td><td>चुनी हुई तारीख के क्लोज़िंग बैलेंस Excel में</td></tr>
+      <tr><td>Export CBs Date Range</td><td>कई तारीखों के क्लोज़िंग बैलेंस Excel में</td></tr>
+      <tr><td>Download Closing Template</td><td>क्लोज़िंग एंट्री के लिए भरा हुआ Excel टेम्पलेट</td></tr>
+      <tr><td>Import Closing Balances</td><td>Excel फ़ाइल से क्लोज़िंग बैलेंस आयात करें</td></tr>
+      <tr><td>Clear Product Entry (Current Date)</td><td>चुनी हुई तारीख पर एक उत्पाद की सेव की हुई एंट्री हटाएँ</td></tr>
+      <tr><td>Clear All Products (Current Date)</td><td>चुनी हुई तारीख पर सभी उत्पादों की एंट्री हटाएँ</td></tr>
+      <tr><td>Recalculate Next Day's OB</td><td>चुनी हुई तारीख का क्लोज़िंग बैलेंस अगले दिन के शुरुआती बैलेंस में ले जाएँ</td></tr>
+      <tr><td>Clear All History (All Dates)</td><td>सभी तारीखों का पूरा स्टॉक इतिहास हटाएँ (पुष्टि के लिए "DELETE ALL" लिखना होता है)</td></tr>
+    </table>
+  </div>
+
+  <h3>खोज</h3>
+  <p>दैनिक स्टॉक स्क्रीन में उत्पाद के नाम या कोड से छाँटने के लिए ऊपर खोज (search) आइकन दबाएँ।</p>
+
+  <h3>बिना सेव किए बदलाव</h3>
+  <p>बिना सेव किए दूसरी स्क्रीन या तारीख पर जाने पर ऐप पूछता है: <strong>Save Now / Discard / Keep Editing</strong>। जब तक आप Discard नहीं दबाते, आपका डेटा सुरक्षित रहता है।</p>
+</div>
+
+
+<!-- ═══ SECTION 7 — PURCHASES ═══ -->
+<div class="section-card" id="s7">
+  <h2><span class="sec-num">7</span> खरीद (Purchases)</h2>
+
+  <p>सप्लायर से आया हर बिल यहाँ दर्ज करें। खरीद अपने आप माल मिलने की तारीख के दैनिक स्टॉक में जुड़ जाती है।</p>
+
+  <h3>खरीद की सूची</h3>
+  <p>सभी दर्ज बिल देखने के लिए होम स्क्रीन पर <strong>खरीद</strong> दबाएँ।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PurrchasesScreen.png" alt="Purchases list" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">खरीद की सूची</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PurchaseEntryEdit.png" alt="Purchases list" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">खरीद की सूची</div>
+    </div>
+  </div>
+
+  <ul>
+    <li>खरीद बिल के अनुसार समूहों में दिखती है, हर बिल की कुल पेटियाँ, खुली यूनिट और कुल यूनिट के साथ</li>
+    <li>हर बिल के अंत में माल मिलने की तारीख दिखती है। पूरे बिल की तारीख बदलने के लिए उस पर दो बार टैप करें।</li>
+    <li>नई खरीद जोड़ने के लिए <strong>+</strong> (ऊपर दाएँ) दबाएँ</li>
+    <li>उत्पाद नाम, कोड, तारीख या बिल नंबर से छाँटने के लिए ऊपर खोज आइकन दबाएँ</li>
+  </ul>
+
+  <h3>खरीद दर्ज करना</h3>
+  <p>Purchase Entry फ़ॉर्म खोलने के लिए <strong>+</strong> दबाएँ।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PruchaseEntry.png" alt="Purchase Entry form" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Purchase Entry — बिल का विवरण</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PurchaseEntryProductSelected.png" alt="Purchase Entry product detail" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Purchase Entry — उत्पाद का विवरण</div>
+    </div>
+  </div>
+
+  <h4>बिल का विवरण (ऊपर)</h4>
+  <ul>
+    <li><strong>Invoice Number</strong> — सप्लायर के डिलीवरी कागज़ का नंबर (परमिट या ट्रांसपोर्ट नंबर भी चलता है)</li>
+    <li><strong>Purchase Date</strong> — बिल की तारीख</li>
+    <li><strong>Date Received</strong> — जिस दिन माल दुकान पर पहुँचा। स्टॉक इसी तारीख में जुड़ता है। आप न बदलें तो यह बिल की तारीख ही रहती है।</li>
+  </ul>
+
+  <h4>उत्पाद का विवरण (नीचे)</h4>
+  <ol class="steps">
+    <li><strong>Select Product</strong> दबाएँ और उत्पाद खोजने के लिए टाइप करें</li>
+    <li>मिले हुए हर साइज़ के लिए भरें:
+      <ul>
+        <li><strong>Boxes</strong> — पूरी बंद पेटियों की संख्या</li>
+        <li><strong>Loose</strong> — खुली यूनिट (अधूरी पेटी)</li>
+        <li><strong>₹ Price</strong> — प्रति यूनिट दाम (उत्पाद मास्टर में हो तो अपने आप भरता है)। बदलने के लिए <strong>Edit</strong> दबाएँ।</li>
+      </ul>
+    </li>
+    <li>कुल यूनिट = (पेटियाँ × पेटी में यूनिट) + खुली, और लागत = यूनिट × दाम — अपने आप</li>
+    <li><strong>Supplier Name</strong> और <strong>Notes</strong> वैकल्पिक हैं</li>
+    <li><strong>Save Purchase</strong> दबाएँ। फिर उसी बिल का अगला उत्पाद भरने के लिए <strong>Add Another</strong>, या पूरा करने के लिए <strong>Go Back</strong> चुनें।</li>
+  </ol>
+  <div class="callout tip">जो साइज़ इस डिलीवरी में नहीं आया, उसके Boxes और Loose शून्य रहने दें।</div>
+  <div class="callout warn">अगर वही उत्पाद उसी बिल और तारीख में पहले से दर्ज है, तो ऐप उसे दोबारा नहीं जोड़ता। पुरानी एंट्री सुधारने के लिए <strong>Edit Existing</strong> दबाएँ।</div>
+
+  <h3>खरीद बदलना या हटाना</h3>
+  <p>सूची में किसी खरीद पर दो बार टैप करें — <strong>Edit</strong>, <strong>Delete</strong> या <strong>Insert Here</strong> के विकल्प आते हैं। हटाना स्थायी है और उस तारीख का दैनिक स्टॉक तुरंत बदल जाता है।</p>
+
+  <h3>एक ही बिल में कई उत्पाद जोड़ना</h3>
+  <p>खरीद की सूची में किसी खरीद पर दो बार टैप करके <strong>Insert Here</strong> चुनें। उसी बिल नंबर और तारीख के साथ नया फ़ॉर्म खुलता है — बस उत्पाद चुनें।</p>
+
+  <h3>Excel से खरीद आयात करना</h3>
+  <p>जब एक डिलीवरी में बहुत सारे उत्पाद हों, या पुराने बिल एक साथ भरने हों, तो Excel से आयात हर उत्पाद अलग से भरने से बहुत तेज़ है।</p>
+
+  <ol class="steps">
+    <li>Purchases स्क्रीन में <strong>⋮</strong> (ऊपर दाएँ) → <strong>Download Template</strong> दबाएँ</li>
+    <li>ऐप Downloads फ़ोल्डर में एक Excel टेम्पलेट सेव करता है। इसमें ढाँचा समझाने के लिए दो नमूना बिल हैं।</li>
+    <li>टेम्पलेट को कंप्यूटर पर या Google Sheets / Microsoft Excel में खोलें और नमूना बिलों की जगह अपने बिल भरें</li>
+    <li>हर बिल के लिए:
+      <ul>
+        <li><strong>INVOICE NUMBER</strong> के सामने बिल नंबर लिखें</li>
+        <li><strong>DATE</strong> के सामने बिल की तारीख और <strong>RECEIVED DATE</strong> के सामने माल मिलने की तारीख लिखें (पहले दिन, जैसे 5 फ़रवरी के लिए 5/2/26)</li>
+        <li>कॉलम शीर्षकों के नीचे हर उत्पाद और साइज़ की एक पंक्ति भरें: <strong>Brand Code</strong>, <strong>Product Type</strong>, <strong>Size Code</strong> (QQ, PP, NN या DD), <strong>Qty Boxes</strong>, <strong>Qty Loose</strong> और <strong>Purchase Price</strong></li>
+      </ul>
+    </li>
+    <li>उसी फ़ाइल में और बिलों के लिए INVOICE NUMBER से शुरू करके पूरा भाग दोहराएँ</li>
+    <li>फ़ाइल सेव करें और फ़ोन पर भेजें (WhatsApp, Google Drive, ईमेल या USB से)</li>
+    <li>Purchases स्क्रीन में <strong>⋮ → Import from Excel</strong> दबाएँ</li>
+    <li>फ़ोन से फ़ाइल चुनें</li>
+    <li>ऐप सभी पंक्तियाँ आयात करके परिणाम का सारांश दिखाता है (<a href="#s12">भाग 12</a> देखें)</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_PurchaseEntryImporExport.png" alt="Purchases import/export menu" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">खरीद आयात/निर्यात मेनू</div>
+    </div>
+  </div>
+
+  <div class="callout warn"><strong>दोहराव की जाँच:</strong> अगर उसी बिल नंबर और तारीख का वही उत्पाद ऐप में पहले से है, तो वह छोड़ दिया जाता है और परिणाम में दिखाया जाता है। इससे एक डिलीवरी दो बार नहीं जुड़ती। बदलने के लिए पुरानी खरीद को Edit करें।</div>
+
+  <h3>खरीद मेनू (⋮ ऊपर दाएँ)</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>मेनू</th><th>क्या करता है</th></tr>
+      <tr><td>Import from Excel</td><td>Excel फ़ाइल से एक साथ खरीद आयात करें (पहले टेम्पलेट डाउनलोड करें)</td></tr>
+      <tr><td>Import purchases from cloud</td><td>क्लाउड शीट के PurchaseImport टैब में भरी नई खरीद लाएँ</td></tr>
+      <tr><td>Restore purchases from cloud</td><td>क्लाउड में सेव वे खरीद वापस लाएँ जो इस फ़ोन पर नहीं हैं</td></tr>
+      <tr><td>Export All to Excel</td><td>सभी खरीद के रिकॉर्ड Excel में</td></tr>
+      <tr><td>Export Filtered...</td><td>तारीखों, एक उत्पाद या उत्पाद प्रकार के अनुसार खरीद Excel में</td></tr>
+      <tr><td>Download Template</td><td>नमूना बिलों वाला Excel टेम्पलेट</td></tr>
+      <tr><td>Select Multiple</td><td>कई खरीद एक साथ चुनकर हटाएँ</td></tr>
+      <tr><td>Delete by Date Range...</td><td>चुनी हुई तारीखों के बीच की सभी खरीद हटाएँ</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══ SECTION 8 — REPORTS ═══ -->
+<div class="section-card" id="s8">
+  <h2><span class="sec-num">8</span> रिपोर्ट</h2>
+
+  <p>होम स्क्रीन पर <strong>रिपोर्ट</strong> दबाएँ।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ReportsScreen.png" alt="Reports screen" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">रिपोर्ट मेनू</div>
+    </div>
+  </div>
+
+  <h3>दैनिक स्टॉक शीट (Daily Stock Sheet)</h3>
+  <p>पूरी तालिका: चुनी हुई तारीख पर सभी उत्पादों और साइज़ का शुरुआती बैलेंस, खरीद, क्लोज़िंग बैलेंस और बिक्री।</p>
+  <ol class="steps">
+    <li><strong>दैनिक स्टॉक शीट</strong> कार्ड पर तारीख चुनें</li>
+    <li><strong>View Report</strong> दबाएँ</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ReportDailySheet.png" alt="Daily Stock Sheet report" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">दैनिक स्टॉक शीट रिपोर्ट</div>
+    </div>
+  </div>
+
+  <ul>
+    <li>व्यवसाय का नाम, मालिक का नाम और तारीख रिपोर्ट के शीर्षक में आते हैं (Business Info से)</li>
+    <li>प्रिंट या PDF के लिए <strong>Print</strong>, भेजने के लिए <strong>Share</strong> दबाएँ। Excel कॉपी के लिए <span class="path">Daily Stock → ⋮ → Export Daily Sheet</span> का उपयोग करें।</li>
+    <li>कार्ड पर <strong>बिक्री दर दिखाएँ (Show sale rates)</strong> टिक करने पर चार Sale Rate कॉलम जुड़ते हैं। ऐप आपकी पसंद याद रखता है। ये आज के दाम हैं (वही जो शीट Sale Amt के लिए उपयोग करती है), इसलिए दाम बदलने के बाद पुरानी तारीख की शीट उस दिन के Daily Stock कार्ड से अलग हो सकती है।</li>
+  </ul>
+
+  <h3>त्वरित बिक्री जाँच (Quick Sale Check)</h3>
+  <p>Daily Stock में भरने से पहले किसी दिन की बिक्री जाँचने का कच्चा पन्ना। यह आपके आज के बिक्री दाम लेता है, पर आपके सेव किए स्टॉक या खरीद को न पढ़ता है न बदलता है।</p>
+  <ol class="steps">
+    <li><strong>Quick Sale Check → Open</strong> दबाएँ</li>
+    <li>हर उत्पाद का Opening (OB), Purchase (PQ) और Closing (CB) लिखें। टाइप करते ही बिक्री मात्रा और राशि दिखती है। Closing, Opening + Purchase से ज़्यादा नहीं हो सकता।</li>
+    <li>अगर केवल बिकी मात्रा पता है, तो कुल के पास <strong>Direct Qty</strong> बटन दबाकर बिक्री मात्रा लिखें। वापस जाने के लिए <strong>OB/PQ/CB</strong> दबाएँ।</li>
+    <li>अंत में UPI, खर्च और बैंक जमा भरें और जमा के लिए नकद देखें</li>
+  </ol>
+  <div class="callout warn">इस स्क्रीन पर कुछ भी सेव नहीं होता। ऐप खुला रहने तक आँकड़े रहते हैं और बंद होने पर मिट जाते हैं। कॉपी रखने के लिए <strong>⋮ → Export</strong> का उपयोग करें।</div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Quick Sale Check मेनू (⋮)</th><th>क्या करता है</th></tr>
+      <tr><td>Hide / Show Purchase Row</td><td>खरीद न हो तो PQ पंक्ति छिपाएँ</td></tr>
+      <tr><td>Refresh Prices</td><td>Items / Products में बदले दाम ले आएँ</td></tr>
+      <tr><td>Export</td><td>यह शीट Excel फ़ाइल में सेव करें</td></tr>
+      <tr><td>Export Closing for Daily Stock Import</td><td>क्लोज़िंग आँकड़े ऐसी फ़ाइल में सेव करें जिसे <span class="path">Daily Stock → ⋮ → Import Closing Balances</span> पढ़ सके, ताकि दोबारा टाइप न करना पड़े</td></tr>
+      <tr><td>Export Closing as Next-Day Opening</td><td>आज का क्लोज़िंग शुरुआती आँकड़ों के रूप में सेव करें। अगले दिन वह फ़ाइल यहाँ आयात करें।</td></tr>
+      <tr><td>Import</td><td>इस स्क्रीन की Excel फ़ाइल, या Daily Stock Sheet या Closing Balances का निर्यात पढ़ें</td></tr>
+      <tr><td>Print</td><td>बिक्री शीट प्रिंट करें</td></tr>
+      <tr><td>Print Closing Stock</td><td>क्लोज़िंग स्टॉक उसके मूल्य के साथ प्रिंट करें</td></tr>
+      <tr><td>Clear All</td><td>यह कच्चा पन्ना शून्य करें। आपका सेव डेटा नहीं बदलता।</td></tr>
+    </table>
+  </div>
+  <p>दोनों क्लोज़िंग निर्यात और <strong>Print Closing Stock</strong> के लिए OB/PQ/CB मोड चाहिए, क्योंकि Direct Qty मोड में क्लोज़िंग आँकड़े नहीं होते।</p>
+
+  <h3>क्लोज़िंग बैलेंस (Closing Balances)</h3>
+  <p>चुनी हुई तारीख पर हर उत्पाद का सभी साइज़ में दिन के अंत का स्टॉक। स्टॉक की जल्दी जाँच के लिए उपयोगी।</p>
+
+  <h3>दैनिक ब्रांड-वार खाता (Daily Brand Wise A/c)</h3>
+  <p>हर ब्रांड की बिक्री और स्टॉक का दैनिक खाता, उत्पाद श्रेणी के अनुसार। जहाँ आपके व्यापार में ज़रूरी हो, नियामक रिपोर्ट के लिए उपयोगी।</p>
+  <ol class="steps">
+    <li><strong>Daily Brand Wise A/c</strong> कार्ड पर तारीख चुनें</li>
+    <li><strong>View Report</strong> दबाएँ</li>
+    <li>ज़रूरत के अनुसार <strong>Print</strong> या <strong>Share</strong> दबाएँ</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ReportR1R2Register.png" alt="Brand Wise Account report" style="width:700px; border-radius:20px;" />
+      <div class="phone-caption">ब्रांड-वार खाता</div>
+    </div>
+  </div>
+
+  <h3>दैनिक बिक्री सारांश (Daily Sale Summary)</h3>
+  <p>हर सुबह भेजने के लिए छोटी रिपोर्ट: IML, बीयर और RTD का शुरुआती स्टॉक, प्राप्ति, क्लोज़िंग स्टॉक और बिक्री, और ज़रूरत हो तो एक और समूह। Reports खोलने पर तारीख कल की होती है।</p>
+  <ol class="steps">
+    <li><strong>Daily Sale Summary</strong> कार्ड पर तारीख जाँचें</li>
+    <li><strong>View Report</strong> दबाएँ</li>
+    <li><strong>Share</strong> दबाकर <strong>As message (WhatsApp / SMS)</strong> या <strong>As file</strong> चुनें। कागज़ की कॉपी के लिए <strong>Print</strong> दबाएँ।</li>
+  </ol>
+  <p>उदाहरण (नमूना आँकड़े):</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th></th><th>OB</th><th>Rcpt</th><th>CB</th><th>Sale</th></tr>
+      <tr><td>IML — QQ</td><td>500</td><td>120</td><td>560</td><td>60</td></tr>
+      <tr><td>IML — PP</td><td>800</td><td>0</td><td>710</td><td>90</td></tr>
+      <tr><td><strong>IML Total</strong></td><td>1300</td><td>120</td><td>1270</td><td>150</td></tr>
+      <tr><td><strong>BEER</strong></td><td>400</td><td>240</td><td>520</td><td>120</td></tr>
+      <tr><td><strong>RTD</strong></td><td>60</td><td>0</td><td>48</td><td>12</td></tr>
+    </table>
+  </div>
+  <p>इसके नीचे साइज़-वार तालिका हर साइज़ का शुरुआती, प्राप्ति, कुल स्टॉक, बिक्री और क्लोज़िंग दिखाती है: DD, NN, PP, QQ, LL और बीयर के बोतल साइज़ 650ML, 500ML और 330ML। LL लीटर उत्पादों की 1000 ml बोतल है; उनकी 500 ml और 250 ml बोतलों के लिए स्टॉक वाले दिनों में अलग <strong>LL 500</strong> और <strong>LL 250</strong> कॉलम आते हैं।</p>
+
+  <h4>समूह चुनना</h4>
+  <p>कौन-सा उत्पाद प्रकार कहाँ गिना जाए, यह तय करने के लिए कार्ड पर <strong>Groups</strong> दबाएँ:</p>
+  <ul>
+    <li>हर प्रकार IML, RTD, आपके अपने चौथे समूह में जा सकता है, या रिपोर्ट से बाहर रखा जा सकता है। बीयर का समूह हमेशा अलग रहता है।</li>
+    <li>चौथे समूह के लिए उसका नाम लिखें और कम से कम एक उत्पाद प्रकार उसमें डालें</li>
+    <li>जिन समूहों में साइज़-वार ब्योरा चाहिए, उन्हें टिक करें। IML में यह शुरू से होता है।</li>
+    <li>शुरू में Mixers RTD में और बीयर के अलावा बाकी सभी प्रकार IML में गिने जाते हैं। पहली रिपोर्ट भेजने से पहले इसे एक बार जाँच लें।</li>
+  </ul>
+  <p>ये सेटिंग्स केवल उसी फ़ोन पर रहती हैं।</p>
+  <div class="callout warn">अगर रिपोर्ट कहे <strong>closing stock not yet entered for this date</strong>, तो भेजने से पहले Daily Stock में उस दिन का क्लोज़िंग बैलेंस भरकर सेव करें।</div>
+
+  <h3>खरीद रिपोर्ट — अवधि (Purchase Report)</h3>
+  <p>चुनी हुई तारीखों के बीच की खरीद, उत्पाद के अनुसार, हर डिलीवरी की तारीख, बिल नंबर, मात्रा और लागत के साथ।</p>
+  <ol class="steps">
+    <li><strong>Purchase Report</strong> कार्ड पर From और To तारीख चुनें</li>
+    <li><strong>View Report</strong> दबाएँ</li>
+  </ol>
+
+  <h3>मासिक बिक्री डेटा (Monthly Sale Data)</h3>
+  <p>चुने हुए महीने के हर दिन का दिन-अंत का हिसाब (बिक्री, UPI प्राप्ति, खर्च, नकद जमा) — मासिक मिलान और हिसाब-किताब के लिए। <strong>Sales</strong> कॉलम कुल प्राप्ति दिखाता है: दिन की बिक्री और Misc Receipts।</p>
+  <ol class="steps">
+    <li><strong>Monthly Sale Data → Browse Months</strong> दबाएँ</li>
+    <li>◀ और ▶ तीर से महीने बदलें, या महीने का नाम दबाकर किसी भी महीने/साल पर जाएँ</li>
+    <li>दोनों Misc Receipts कॉलम दिखाने के लिए <strong>Sales</strong> शीर्षक दबाएँ; छिपाने के लिए फिर दबाएँ। Share और Print में ये कॉलम तभी आते हैं जब ये दिख रहे हों।</li>
+  </ol>
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_MonthlyMiscReceipts.png" alt="Monthly Sale Data" style="width:320px; border-radius:20px;" />
+      <div class="phone-caption">Misc Receipts के साथ मासिक बिक्री डेटा</div>
+    </div>
+  </div>
+
+  <p>जिन दिनों का दिन-अंत मिलान सेव नहीं है, वे पीले रंग और * निशान से दिखते हैं। जिन दिनों का क्लोज़िंग बैलेंस मिलान के बाद बदला गया, उन पर रिफ़्रेश आइकन होता है (पुराना — सही आँकड़ों के लिए उन दिनों को दोबारा सेव करें)। नीचे कॉलम का जोड़ दिखता है; ऋणात्मक नकद लाल रंग में।</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>मासिक सारांश मेनू (⋮)</th><th>क्या करता है</th></tr>
+      <tr><td>Share</td><td>रंगीन HTML फ़ाइल के रूप में भेजें</td></tr>
+      <tr><td>Print / PDF</td><td>फ़ोन की प्रिंट सेवा से प्रिंट करें या सेव करें</td></tr>
+      <tr><td>Import Reconciliation from Cloud</td><td>क्लाउड वर्कस्पेस से सभी तारीखों का दिन-अंत डेटा लाएँ। इस फ़ोन पर बिना सिंक बदलाव वाले दिन वैसे ही रहते हैं।</td></tr>
+      <tr><td>Delete Reconciliation by Date Range</td><td>चुनी हुई तारीखों के दिन-अंत रिकॉर्ड हटाएँ</td></tr>
+    </table>
+  </div>
+
+  <h3>बिक्री और मुनाफ़ा (Sales &amp; Profit Margin)</h3>
+  <p>एक अवधि में हर उत्पाद की बिक्री और कमाई, अंत में सभी उत्पादों के जोड़ के साथ।</p>
+  <ol class="steps">
+    <li><strong>Sales &amp; Profit Margin</strong> कार्ड पर From और To तारीख चुनें</li>
+    <li><strong>View Report</strong> दबाएँ</li>
+    <li>ऊपर <strong>Print</strong> या <strong>Share</strong> का उपयोग करें</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <tr><th>कॉलम</th><th>अर्थ</th></tr>
+      <tr><td>Sale Qty</td><td>अवधि में बिकी यूनिट, साइज़ के अनुसार</td></tr>
+      <tr><td>Buy Price / Sell Price</td><td>Items / Products में आज के दाम</td></tr>
+      <tr><td>Sale Amt</td><td>Daily Stock में सेव बिक्री राशि</td></tr>
+      <tr><td>Cost</td><td>Sale Qty × Buy Price</td></tr>
+      <tr><td>Margin</td><td>Sale Amt − Cost</td></tr>
+      <tr><td>Margin/Unit</td><td>Margin ÷ Sale Qty</td></tr>
+      <tr><td>Margin%</td><td>Margin ÷ Sale Amt × 100</td></tr>
+    </table>
+  </div>
+  <div class="callout warn">लागत पूरी अवधि के लिए आज के खरीद दाम से निकाली जाती है। अगर किसी उत्पाद का खरीद दाम नहीं है या पुराना है, तो उसका मुनाफ़ा गलत आएगा, इसलिए पहले <span class="path">Items / Products</span> में दाम जाँचें। दिन के खर्च नहीं घटाए जाते।</div>
+
+  <h3>बिना लेन-देन वाले उत्पाद शामिल करना</h3>
+  <p><strong>Daily Brand Wise A/c</strong> कार्ड पर <strong>"Include products with zero activity"</strong> टिक करें, ताकि चुनी हुई तारीख पर बिना बिक्री या खरीद वाले उत्पाद भी दिखें। रिपोर्ट छोटी रखने के लिए यह डिफ़ॉल्ट रूप से बंद है।</p>
+
+  <div class="callout tip"><span class="path">Settings → Business Info</span> का व्यवसाय नाम और मालिक का विवरण सभी रिपोर्ट के शीर्षक में आता है। रिपोर्ट बनाने से पहले चरण 1 में इसे भरें।</div>
+</div>
+
+
+<!-- ═══ SECTION 9 — PRODUCTS ═══ -->
+<div class="section-card" id="s9">
+  <h2><span class="sec-num">9</span> सामान / उत्पाद (Items / Products)</h2>
+
+  <p>होम स्क्रीन पर <strong>सामान / उत्पाद</strong> दबाएँ।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ProductsScreen.png" alt="Products menu" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">उत्पाद मेनू</div>
+    </div>
+  </div>
+
+  <h3>उत्पादों का क्रम (Product Display Order)</h3>
+  <p>दैनिक स्टॉक एंट्री और रिपोर्ट में उत्पाद किस क्रम में दिखें, यह यहाँ तय होता है।</p>
+  <ol class="steps">
+    <li><strong>Product Display Order</strong> दबाएँ</li>
+    <li><strong>Edit Order</strong> चालू करें</li>
+    <li>किसी उत्पाद को <strong>दबाकर रखें और खींचें</strong>, ऊपर या नीचे ले जाने के लिए</li>
+    <li>(Edit Order बंद होने पर) उत्पाद की पंक्ति पर दो बार टैप करके <strong>Deactivate</strong> चुनें (दैनिक स्टॉक से छिपता है — नीचे Inactive भाग में चला जाता है)। निष्क्रिय उत्पाद पर दो बार टैप करके उसे फिर से <strong>Re-activate</strong> करें।</li>
+    <li>पूरा होने पर <strong>Renumber &amp; Save</strong>, या रद्द करने के लिए <strong>Discard</strong> दबाएँ</li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ProductsDisplayScreen.png" alt="Product Display Order edit mode" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Product Display Order (एडिट मोड)</div>
+    </div>
+  </div>
+
+  <div class="callout tip">उत्पादों को उसी क्रम में रखें जिसमें आप अलमारियाँ गिनते हैं। इससे रोज़ की क्लोज़िंग एंट्री बहुत तेज़ होती है।</div>
+
+  <h3>शुरुआती स्टॉक सेटअप (Opening Stock Setup)</h3>
+  <p>नई अवधि शुरू करते समय या शुरुआती मात्रा सुधारने के लिए। शुरुआती स्टॉक हाथ से भरा जा सकता है या Excel से आयात किया जा सकता है — दोनों तरीकों के पूरे चरण <a href="#s4">भाग 4 — चरण 4</a> में देखें।</p>
+
+  <div class="option-box">
+    <div class="option-tag tag-a">हाथ से एंट्री</div>
+    <ol class="steps">
+      <li><strong>Opening Stock Setup</strong> दबाएँ</li>
+      <li>पहली बार तारीख चुनकर <strong>Begin Entry</strong> दबाएँ। बाद में सूची से शुरुआती तारीख चुनें, <strong>Use Selected</strong> और फिर <strong>Edit</strong> दबाएँ।</li>
+      <li>कीबोर्ड से हर उत्पाद के हर साइज़ की गिनती भरें</li>
+      <li>नीचे <strong>SAVE</strong> (या <strong>UPDATE</strong>) दबाएँ</li>
+      <li>बाद की किसी तारीख से नया शुरुआती बैलेंस शुरू करने के लिए <strong>⋮ → Start New Opening Balance</strong> का उपयोग करें</li>
+    </ol>
+  </div>
+  <div class="option-box">
+    <div class="option-tag tag-b">Excel से आयात (बड़ी उत्पाद सूची के लिए अच्छा)</div>
+    <ol class="steps">
+      <li><strong>Opening Stock Setup</strong> → ⋮ → <strong>Download Template</strong> दबाएँ</li>
+      <li>कंप्यूटर पर टेम्पलेट में स्टॉक की मात्रा भरें</li>
+      <li>फ़ाइल वापस फ़ोन पर भेजें</li>
+      <li><strong>⋮ → Import from Excel</strong> दबाकर फ़ाइल चुनें</li>
+      <li><strong>Fill Grid</strong> दबाएँ, आँकड़े जाँचें, फिर <strong>SAVE</strong> या <strong>UPDATE</strong> दबाएँ</li>
+    </ol>
+  </div>
+  <p>आयात के पूरे चरण <a href="#s4">भाग 4 — चरण 4</a> में हैं। नीचे की पट्टी सिंक की स्थिति दिखाती है; <strong>Upload to Cloud</strong> और <strong>Restore from Cloud</strong> ⋮ मेनू में हैं।</p>
+
+  <h3>उत्पाद मास्टर डेटा (Product Master Data)</h3>
+  <p>आपकी पूरी उत्पाद सूची — कोड, नाम और साइज़ — देखने के लिए।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_ProductsMaster.png" alt="Product Master Data" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">Product Master Data</div>
+    </div>
+  </div>
+  <h4>किसी ब्रांड के 1000 / 500 / 250 ml साइज़ जोड़ना</h4>
+  <ol class="steps">
+    <li>मुख्य ब्रांड दबाकर खोलें</li>
+    <li><strong>Add 1000 / 500 / 250 ml</strong> दबाएँ</li>
+    <li>ब्रांड के हर बिकने वाले साइज़ का खरीद दाम, बिक्री दाम और पेटी में बोतलें भरें। जो साइज़ नहीं बिकता, उसे खाली छोड़ें।</li>
+    <li><strong>Add</strong> दबाएँ। ऐप लीटर उत्पाद (ब्रांड कोड + L, उसके उपनामों के साथ) बनाकर मुख्य ब्रांड के ठीक बाद रखता है।</li>
+  </ol>
+  <p>यह बटन केवल उसी ब्रांड पर दिखता है जिसका अभी लीटर उत्पाद नहीं है।</p>
+
+  <h3>स्टैंडर्ड उत्पाद सूची डाउनलोड करें</h3>
+  <p>एडमिन के क्लाउड वर्कस्पेस से नई उत्पाद मास्टर सूची डाउनलोड होती है। जब भी एडमिन नए उत्पाद जोड़े या दाम बदले, इसे चलाएँ।</p>
+  <ol class="steps">
+    <li><strong>Download Standard Product List</strong> दबाएँ</li>
+    <li>डाउनलोड की पुष्टि करें</li>
+    <li>पूरा होने की प्रतीक्षा करें — नए और बदले उत्पाद जुड़ जाते हैं; आपका क्रम वैसा ही रहता है</li>
+  </ol>
+  <div class="callout tip">आपकी सूची के जो उत्पाद एडमिन की स्टैंडर्ड सूची में नहीं हैं, वे बिना बदले रहते हैं।</div>
+</div>
+
+
+<!-- ═══ SECTION 10 — SETTINGS ═══ -->
+<div class="section-card" id="s10">
+  <h2><span class="sec-num">10</span> सेटिंग्स</h2>
+
+  <p>होम स्क्रीन पर <strong>सेटिंग्स</strong> दबाएँ।</p>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_SettingsScreen.png" alt="Settings screen" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">सेटिंग्स स्क्रीन</div>
+    </div>
+  </div>
+
+  <h3>भाषा</h3>
+  <p><strong>App Language · యాప్ భాష · ऐप की भाषा</strong> कार्ड दबाकर <strong>English</strong>, <strong>తెలుగు</strong> या <strong>हिन्दी</strong> चुनें। बदलाव तुरंत सभी स्क्रीन पर लागू होता है। Getting Started डायलॉग के ऊपर के बटन से भी भाषा बदल सकते हैं। कुछ स्क्रीन केवल अंग्रेज़ी में हैं।</p>
+
+  <h3>बोतल साइज़ के नाम (Bottle Size Names)</h3>
+  <p>इस फ़ोन पर QQ, PP, NN और DD साइज़ किस नाम से दिखें, यह चुनें:</p>
+  <ul>
+    <li>तैयार सेट चुनें: <strong>QQ / PP / NN / DD</strong>, <strong>Qts / Pints / Nips / Dips</strong> या <strong>750 / 375 / 180 / 90</strong></li>
+    <li>या अपने नाम लिखें, हर एक 8 अक्षर तक। हर साइज़ का नाम अलग होना चाहिए।</li>
+  </ul>
+  <p>ये नाम एंट्री स्क्रीन, रिपोर्ट, प्रिंट और WhatsApp संदेश में दिखते हैं। Excel फ़ाइलें और क्लाउड शीट QQ, PP, NN और DD ही रखती हैं, इसलिए आयात और सिंक पर असर नहीं पड़ता। लीटर उत्पाद और बीयर अपने साइज़ रखते हैं (1000ml / 500ml / 250ml और 650 / 500/330)।</p>
+
+  <h3>लाइट / डार्क थीम (Light / Dark Theme)</h3>
+  <p><strong>Same as phone</strong>, <strong>Light</strong> या <strong>Dark</strong> चुनें। Same as phone आपके फ़ोन की डार्क मोड सेटिंग के अनुसार चलता है। यह पसंद केवल इसी फ़ोन पर लागू होती है।</p>
+
+  <h3>व्यवसाय की जानकारी (Business Info)</h3>
+  <p>व्यवसाय का नाम, मालिक का नाम, पता और फ़ोन बदलें। सभी खाने Getting Started के चरण 1 जैसे ही हैं।</p>
+  <ul>
+    <li>बदलाव एडमिन के सिस्टम में भेजने के लिए <strong>Save &amp; Update Registration</strong> दबाएँ</li>
+  </ul>
+
+  <h4>Business Info मेनू (⋮ ऊपर दाएँ)</h4>
+  <div class="table-wrap">
+    <table>
+      <tr><th>आपकी स्थिति</th><th>मेनू</th><th>क्या करता है</th></tr>
+      <tr><td>रजिस्टर्ड</td><td>Delete Account &amp; Data</td><td>सारा क्लाउड डेटा, रजिस्ट्रेशन और साइन इन खाता स्थायी रूप से हटाता है</td></tr>
+      <tr><td>रजिस्टर्ड नहीं</td><td>Clear Local Data</td><td>इस फ़ोन से सारा इन्वेंटरी डेटा हटाता है (निर्यात की गई Excel फ़ाइलें नहीं हटतीं)</td></tr>
+      <tr><td>हटाना बाकी</td><td>Complete Account Deletion</td><td>दोबारा साइन इन के बाद साइन इन खाता हटाना पूरा करता है</td></tr>
+    </table>
+  </div>
+
+  <h3>ड्राइव बैकअप (Drive Backup)</h3>
+  <p>क्लाउड बैकअप की वर्तमान स्थिति दिखाता है। पूरी प्रक्रिया <a href="#s11">भाग 11</a> में देखें।</p>
+
+  <h3>सिंक सेटिंग्स (Sync Settings)</h3>
+  <p>केवल ड्राइव बैकअप चालू होने पर। तय करें कि ऐप हर 6 घंटे में अपने आप सिंक करे या केवल होम स्क्रीन पर सिंक बटन दबाने पर।</p>
+
+  <h3>मदद और सहायता (Help &amp; Support)</h3>
+  <ul>
+    <li><strong>Contact Support</strong> — आपके फ़ोन और ऐप वर्ज़न के साथ ईमेल खोलता है</li>
+    <li><strong>Import Test Data</strong> — नमूना डेटा लोड करता है। केवल तब जब फ़ोन पर कोई दैनिक स्टॉक डेटा न हो, और रजिस्ट्रेशन ज़रूरी है।</li>
+    <li><strong>User Guide</strong> — यह गाइड ब्राउज़र में खोलता है</li>
+  </ul>
+
+  <h3>डेटा की जाँच (Check Data Integrity)</h3>
+  <p>इस फ़ोन के स्टॉक और खरीद रिकॉर्ड में गड़बड़ी जाँचकर सारांश दिखाता है। कुछ सुधारा जा सके तो <strong>Repair</strong> दबाएँ; पहले डेटा की एक कॉपी फ़ोन पर रखी जाती है।</p>
+
+  <h3>सारा डेटा क्लाउड पर दोबारा भेजें (Re-upload All Data to Cloud)</h3>
+  <p>इस फ़ोन का सब कुछ फिर से क्लाउड शीट पर भेजता है। इसका उपयोग तभी करें जब शीट में वह डेटा न हो जो इस फ़ोन पर है, और पहले <strong>Check Data Integrity</strong> चलाएँ।</p>
+
+  <h3>त्रुटि लॉग (Error Log)</h3>
+  <p>ऐप में तकनीकी त्रुटि होने पर फ़ोन पर एक लॉग सेव होता है। त्रुटियाँ हों तो सेटिंग्स के नीचे <strong>Share Error Log with Admin</strong> बटन आता है। सहायता से संपर्क करते समय लॉग भेजें, या हटाने के लिए <strong>Clear Error Log</strong> दबाएँ।</p>
+
+  <h3>ऐप वर्ज़न</h3>
+  <p>सेटिंग्स के नीचे दिखता है। Play Store पर नया वर्ज़न देखने के लिए <strong>Check for Update</strong> दबाएँ।</p>
+</div>
+
+
+<!-- ═══ SECTION 11 — CLOUD BACKUP ═══ -->
+<div class="section-card" id="s11">
+  <h2><span class="sec-num">11</span> क्लाउड ड्राइव बैकअप</h2>
+
+  <p>क्लाउड बैकअप वैकल्पिक है। इसके बिना भी ऐप पूरी तरह ऑफ़लाइन चलता है। चालू करने पर आपका दैनिक स्टॉक, खरीद और दिन-अंत सारांश एडमिन के ड्राइव वर्कस्पेस में एक निजी Google Sheet में रखे जाते हैं — आपकी निजी ड्राइव से अलग।</p>
+
+  <div class="callout note"><strong>आपका डेटा, आपका नियंत्रण।</strong> Google से साइन इन करने से कोई सिंक शुरू नहीं होता। कोई भी डेटा फ़ोन से बाहर जाने से पहले आपको खुद बैकअप चालू करना और शर्तें स्वीकार करनी होती हैं।</div>
+
+  <h3>कैसे चालू करें</h3>
+  <ol class="steps">
+    <li><strong>रजिस्टर करें</strong> — <span class="path">Settings → Business Info</span> में व्यवसाय का नाम भरकर <strong>Save &amp; Register</strong> दबाएँ</li>
+    <li><strong>वर्कस्पेस माँगें</strong> — <span class="path">Settings</span> → <strong>Drive Backup</strong> कार्ड → <strong>Request Drive Backup</strong> दबाएँ</li>
+    <li><strong>सहमति की शर्तें पढ़ें</strong> — डायलॉग बताता है कि कौन-सा डेटा रखा जाता है और एडमिन आपके रिकॉर्ड पढ़ सकता है</li>
+    <li><strong>I Agree — Enable Backup</strong> दबाएँ</li>
+    <li>ऐप एडमिन के सिस्टम से संपर्क करता है:
+      <ul>
+        <li>अगर आपका खाता आमंत्रित सूची में है → वर्कस्पेस तुरंत बनता है → हरे रंग में "Drive Backup Active" दिखता है</li>
+        <li>अगर अभी सूची में नहीं है → "Drive Backup Pending" दिखता है — एडमिन आपका वर्कस्पेस चालू करेगा</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="screenshots-row">
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_Settings Screen.png" alt="Drive Backup Active" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">ड्राइव बैकअप चालू</div>
+    </div>
+    <div class="phone-wrap">
+      <img src="../en/img/WinEntry_DriveBackupSonsent.png" alt="Drive Backup consent dialog" style="width:250px; border-radius:20px;" />
+      <div class="phone-caption">सहमति डायलॉग</div>
+    </div>
+  </div>
+
+  <div class="callout tip">अगर "Drive Backup Pending" एक दिन से ज़्यादा रहे, तो कार्ड → <strong>Send Reminder</strong> दबाकर एडमिन को फिर से याद दिलाएँ।</div>
+
+  <h3>क्या सिंक होता है</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>डेटा</th><th>सिंक?</th></tr>
+      <tr><td>दैनिक स्टॉक एंट्री</td><td>हाँ</td></tr>
+      <tr><td>खरीद के रिकॉर्ड</td><td>हाँ</td></tr>
+      <tr><td>दिन-अंत मिलान</td><td>हाँ</td></tr>
+      <tr><td>शुरुआती स्टॉक</td><td>हाँ</td></tr>
+      <tr><td>उत्पाद सूची</td><td>एडमिन से केवल डाउनलोड</td></tr>
+      <tr><td>लाइसेंस/रजिस्ट्रेशन नंबर, पूरा पता</td><td>कभी नहीं — केवल फ़ोन पर</td></tr>
+    </table>
+  </div>
+  <div class="callout info">एडमिन आपके वर्कस्पेस के सभी रिकॉर्ड पढ़ सकता है। मुफ़्त क्लाउड बैकअप इसी आधार पर दिया जाता है।</div>
+
+  <h3>होम स्क्रीन पर सिंक आइकन</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>आइकन का रंग</th><th>अर्थ</th></tr>
+      <tr><td>सफ़ेद</td><td>सभी रिकॉर्ड सिंक हो गए</td></tr>
+      <tr><td>लाल</td><td>एक या ज़्यादा रिकॉर्ड विफल — दोबारा कोशिश के लिए दबाएँ</td></tr>
+      <tr><td>पीला</td><td>ड्राइव बैकअप सेट नहीं है</td></tr>
+    </table>
+  </div>
+  <p>तुरंत सिंक के लिए होम स्क्रीन पर सिंक आइकन कभी भी दबाएँ।</p>
+
+  <h3>Viewer और Editor भूमिका</h3>
+  <p>एडमिन हर खाते को एक भूमिका देता है। ज़्यादातर उपयोगकर्ता Editor होते हैं।</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>भूमिका</th><th>आप क्या कर सकते हैं</th></tr>
+      <tr><td>Editor (डिफ़ॉल्ट)</td><td>पूरी पहुँच — डेटा भरना, ऊपर-नीचे सिंक, सभी बटन</td></tr>
+      <tr><td>Viewer</td><td>केवल देखना — क्लाउड से केवल डाउनलोड; एंट्री और सेव बटन छिपे रहते हैं</td></tr>
+    </table>
+  </div>
+  <p>भूमिका बदलवाने के लिए एडमिन से संपर्क करें।</p>
+
+  <h3>बंद करना या हटाना</h3>
+  <ul>
+    <li><strong>बंद करें</strong> — <span class="path">Settings → Drive Backup (active) → Deactivate</span>। आगे का ऑटो-सिंक रुकता है। फ़ोन का डेटा और Excel फ़ाइलें नहीं बदलतीं।</li>
+    <li><strong>खाता और डेटा हटाएँ</strong> — <span class="path">Settings → Business Info → ⋮ → Delete Account &amp; Data</span>। सारा क्लाउड डेटा, रजिस्ट्रेशन और साइन इन खाता स्थायी रूप से हटता है।</li>
+  </ul>
+</div>
+
+
+<!-- ═══ SECTION 12 — DATA MANAGEMENT ═══ -->
+<div class="section-card" id="s12">
+  <h2><span class="sec-num">12</span> डेटा प्रबंधन और Excel आयात/निर्यात</h2>
+
+  <p>WinEntry रिकॉर्ड और रिपोर्ट के लिए डेटा Excel में निकाल सकता है, और टाइपिंग बचाने के लिए Excel से डेटा ला सकता है। सभी आयात और निर्यात सामान्य <strong>.xlsx</strong> फ़ाइलें हैं, जो Microsoft Excel, Google Sheets या किसी भी स्प्रेडशीट ऐप में खुलती हैं।</p>
+
+  <h3>Excel निर्यात — एक नज़र में</h3>
+  <p>निर्यात की गई फ़ाइलें फ़ोन के <strong>Downloads</strong> फ़ोल्डर में सेव होती हैं। उसके बाद Share बटन से फ़ाइल सीधे WhatsApp, ईमेल या किसी और ऐप से भेज सकते हैं।</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>क्या निकालना है</th><th>कहाँ मिलेगा</th><th>टिप्पणी</th></tr>
+      <tr><td>दैनिक स्टॉक की पूरी शीट</td><td><span class="path">Daily Stock → ⋮ → Export Daily Sheet</span></td><td>चुनी हुई तारीख के सभी उत्पाद, सभी साइज़</td></tr>
+      <tr><td>क्लोज़िंग बैलेंस (एक तारीख)</td><td><span class="path">Daily Stock → ⋮ → Export CBs Current Date</span></td><td>दिन के अंत के स्टॉक की झलक</td></tr>
+      <tr><td>क्लोज़िंग बैलेंस (कई तारीखें)</td><td><span class="path">Daily Stock → ⋮ → Export CBs Date Range</span></td><td>From और To तारीख चुनें</td></tr>
+      <tr><td>सारी खरीद</td><td><span class="path">Purchases → ⋮ → Export All to Excel</span></td><td>अब तक के सभी बिल</td></tr>
+      <tr><td>चुनी हुई खरीद</td><td><span class="path">Purchases → ⋮ → Export Filtered...</span></td><td>तारीखों, उत्पाद या उत्पाद प्रकार के अनुसार</td></tr>
+      <tr><td>मासिक सारांश</td><td><span class="path">Reports → Monthly Sale Data → ⋮ → Share</span></td><td>रंगीन HTML, या Print से PDF</td></tr>
+    </table>
+  </div>
+
+  <h3>Excel आयात — कैसे काम करता है</h3>
+  <p>हर प्रकार के डेटा के लिए आयात के वही तीन चरण हैं:</p>
+
+  <div class="option-box">
+    <div class="option-tag tag-a">चरण 1 — टेम्पलेट डाउनलोड करें</div>
+    <p>हमेशा ऐप के अंदर से टेम्पलेट डाउनलोड करके शुरू करें। उसमें आपके उत्पाद कोड और कॉलम शीर्षक ठीक उसी ढाँचे में पहले से भरे होते हैं जो ऐप चाहता है। <strong>आयात फ़ाइल कभी खाली से न बनाएँ — टेम्पलेट का उपयोग करें।</strong></p>
+  </div>
+  <div class="option-box" style="border-color:#e0f2f1;">
+    <div class="option-tag tag-b">चरण 2 — टेम्पलेट भरें</div>
+    <p>टेम्पलेट को कंप्यूटर या फ़ोन पर (Google Sheets, Microsoft Excel) खोलें। मात्रा/मूल्य वाले कॉलम में डेटा भरें। उत्पाद कोड, कॉलम शीर्षक या शीट का ढाँचा न बदलें। <strong>.xlsx</strong> के रूप में सेव करें।</p>
+  </div>
+  <div class="option-box">
+    <div class="option-tag tag-a">चरण 3 — फ़ोन पर भेजें और आयात करें</div>
+    <p>भरी हुई फ़ाइल वापस फ़ोन पर भेजें (WhatsApp, Google Drive, ईमेल या USB केबल)। ऐप में ⋮ → सही Import विकल्प दबाकर फ़ाइल चुनें। ऐप सेव करने से पहले हर पंक्ति जाँचता है।</p>
+  </div>
+
+  <h3>Excel आयात — एक नज़र में</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>क्या लाना है</th><th>टेम्पलेट कहाँ</th><th>आयात कहाँ</th></tr>
+      <tr>
+        <td>शुरुआती स्टॉक</td>
+        <td><span class="path">Products → Opening Stock → ⋮ → Download Template</span></td>
+        <td><span class="path">Products → Opening Stock → ⋮ → Import from Excel</span></td>
+      </tr>
+      <tr>
+        <td>क्लोज़िंग बैलेंस</td>
+        <td><span class="path">Daily Stock → ⋮ → Download Closing Template</span></td>
+        <td><span class="path">Daily Stock → ⋮ → Import Closing Balances</span></td>
+      </tr>
+      <tr>
+        <td>खरीद</td>
+        <td><span class="path">Purchases → ⋮ → Download Template</span></td>
+        <td><span class="path">Purchases → ⋮ → Import from Excel</span></td>
+      </tr>
+    </table>
+  </div>
+  <ul>
+    <li>शुरुआती स्टॉक आयात — <a href="#s4">भाग 4 (चरण 4, तरीका B)</a> और <a href="#s9">भाग 9</a></li>
+    <li>क्लोज़िंग बैलेंस आयात — <a href="#s6">भाग 6 (Excel से क्लोज़िंग बैलेंस आयात करना)</a></li>
+    <li>खरीद आयात — <a href="#s7">भाग 7 (Excel से खरीद आयात करना)</a></li>
+  </ul>
+
+  <h3>आयात के परिणाम का सारांश</h3>
+  <p>हर आयात के बाद ऐप हर परिणाम की गिनती के साथ एक डायलॉग दिखाता है:</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>परिणाम</th><th>अर्थ</th></tr>
+      <tr><td><strong>New</strong></td><td>सफलतापूर्वक आयात हुए रिकॉर्ड</td></tr>
+      <tr><td><strong>Skipped</strong></td><td>वही उत्पाद, बिल नंबर और तारीख वाली खरीद पहले से ऐप में है। कोई बदलाव नहीं।</td></tr>
+      <tr><td><strong>Failed</strong></td><td>उत्पाद कोड आपकी सूची में नहीं मिला, या डेटा का ढाँचा गलत</td></tr>
+    </table>
+  </div>
+  <p>अगर क्लोज़िंग बैलेंस आयात में अनजान उत्पाद या अजीब आँकड़े मिलें, तो उन्हें कॉपी करने के लिए <strong>Copy List</strong> दबाएँ। नोट्स ऐप या ईमेल में चिपकाकर जाँचें और आँकड़े सुधारकर फिर से कोशिश करें।</p>
+  <div class="callout warn">अगर बहुत-सी पंक्तियाँ "product code not found" से विफल हों, तो देखें कि आपकी उत्पाद सूची नई है: <span class="path">Items/Products → Download Standard Product List</span>। फिर आयात दोबारा करें।</div>
+</div>
+
+
+<!-- ═══ SECTION 13 — HELP ═══ -->
+<div class="section-card" id="s13">
+  <h2><span class="sec-num">13</span> मदद और सहायता</h2>
+
+  <p><span class="path">Settings → Help &amp; Support</span> पर जाएँ</p>
+  <p><strong>सहायता ईमेल:</strong> simhadrisystems@gmail.com</p>
+
+  <h3>सहायता से संपर्क (Contact Support)</h3>
+  <p><strong>Contact Support</strong> दबाकर <strong>Email</strong> चुनें। ऐप आपके ऐप वर्ज़न, Android वर्ज़न और फ़ोन मॉडल के साथ संदेश का ढाँचा भर देता है — और क्या लिखना है, आप तय करते हैं। अपने आप कोई डेटा नहीं भेजा जाता।</p>
+
+  <h3>आम समस्याएँ</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>समस्या</th><th>क्या करें</th></tr>
+      <tr><td>शुरुआत में "Download" की जगह "Request Access" दिखता है</td><td>आपका खाता एडमिन को चालू करना है — अनुरोध भेजने के लिए "Request Access" दबाएँ</td></tr>
+      <tr><td>"Drive Backup Pending" एक दिन से ज़्यादा</td><td>कार्ड → Send Reminder दबाएँ</td></tr>
+      <tr><td>होम स्क्रीन पर सिंक आइकन लाल है</td><td>इंटरनेट जाँचें, फिर दोबारा कोशिश के लिए सिंक आइकन दबाएँ</td></tr>
+      <tr><td>शुरुआती बैलेंस गलत लगता है</td><td>देखें कि पिछला दिन सेव हुआ था — Daily Stock में वह तारीख खोलकर जाँचें कि क्लोज़िंग बैलेंस सेव है</td></tr>
+      <tr><td>बैंक जमा 0 दिखता है और राशि Notes में आती है</td><td>ऐसा 1.5.3 से पहले के वर्ज़न से क्लाउड आयात के बाद हो सकता है। ऐप अपडेट करें, सिंक आइकन दबाएँ, फिर <span class="path">Reports → Monthly Sale Data → ⋮ → Import Reconciliation from Cloud</span></td></tr>
+      <tr><td>दैनिक स्टॉक सूची में उत्पाद नहीं है</td><td>एडमिन से नई सूची के लिए <span class="path">Items/Products → Download Standard Product List</span></td></tr>
+      <tr><td>उत्पाद डाउनलोड करते समय "Account Not Activated"</td><td>एडमिन को आपका खाता जोड़ना है — ईमेल या WhatsApp से एडमिन से संपर्क करें</td></tr>
+      <tr><td>खाता हटाने के बाद "Sign in again to complete" दिखता है</td><td>साइन आउट करें, उसी खाते से फिर साइन इन करें, फिर <span class="path">Business Info → ⋮ → Complete Account Deletion</span></td></tr>
+    </table>
+  </div>
+
+  <h3>नमूना डेटा आयात (Import Test Data)</h3>
+  <p><span class="path">Settings → Help &amp; Support → Import Test Data</span> पर जाएँ। अभ्यास के लिए नमूना शुरुआती बैलेंस और स्टॉक डेटा लोड होता है। केवल तब जब फ़ोन पर कोई दैनिक स्टॉक डेटा न हो। ऐप रजिस्ट्रेशन ज़रूरी है (शुरुआत का चरण 1)।</p>
+  <p>नमूना शुरुआती बैलेंस की तारीख चुनें, फिर आयात की पुष्टि करें। असली काम शुरू करते समय नमूना डेटा की जगह अपने असली आँकड़े भरें।</p>
+
+  <hr />
+
+  <div class="callout note">
+    जब तक आप खुद क्लाउड ड्राइव बैकअप चालू नहीं करते, आपका सारा डेटा आपके फ़ोन पर ही रहता है। ऐप पूरी तरह ऑफ़लाइन चलता है — क्लोज़िंग स्टॉक भरें, खरीद दर्ज करें, रिपोर्ट देखें और Excel में निकालें, बिना इंटरनेट के।
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>WinEntry &nbsp;·&nbsp; रिटेल इन्वेंटरी और जवाबदेही का साधन</p>
+  <p>Simhadri Systems &nbsp;·&nbsp; simhadrisystems@gmail.com</p>
+  <p>दिसंबर 2026 अपडेट &nbsp;·&nbsp; वर्ज़न 1.6.0 (बिल्ड 25)</p>
+</footer>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinEntry — User Guide v1.5.3</title>
+  <title>WinEntry — User Guide v1.6.0</title>
   <style>
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -368,7 +368,7 @@
     </div>
     <p class="tagline">Specialized Retail Inventory &amp; Accountability &nbsp;·&nbsp; Daily Stock &nbsp;·&nbsp; Sales &nbsp;·&nbsp; Purchases</p>
     <div class="header-meta">
-      <span>Version 1.5.3 (Build 23)</span>
+      <span>Version 1.6.0 (Build 24)</span>
       <span>Android App</span>
       <span>Updated December 2026</span>
     </div>
@@ -438,12 +438,21 @@
     <table>
       <tr><th>Size Code</th><th>Description</th><th>Typical Volume</th><th>Units per Case</th></tr>
       <tr><td>QQ</td><td>Full / Big</td><td>551–900 ml (usually 750 ml or 650 ml Beer)</td><td>12 per case</td></tr>
-      <tr><td>QQ</td><td>Litre</td><td>1000 ml (by suffixing "L" to the brand code)</td><td>9 per case</td></tr>
+      <tr><td>QQ / PP / NN</td><td>Litre product</td><td>1000 / 500 / 250 ml (a separate product: the brand code plus "L")</td><td>9 / 24 / 24 per case</td></tr>
       <tr><td>PP</td><td>Half / Pint</td><td>201–550 ml (usually 375 ml or Can Beer)</td><td>24 per case</td></tr>
       <tr><td>NN</td><td>Quarter / Nip</td><td>101–200 ml (usually 180 ml)</td><td>48 per case</td></tr>
       <tr><td>DD</td><td>Dip / Miniature</td><td>≤ 100 ml (usually 90 ml or 60 ml)</td><td>96 per case</td></tr>
     </table>
   </div>
+  <h4>Litre products (1000, 500 and 250 ml)</h4>
+  <p>A brand sold in litre sizes gets a second product with the same code plus <strong>L</strong>, for example <strong>C399</strong> and <strong>C399L</strong>. It holds 1000 ml under QQ, 500 ml under PP and 250 ml under NN.</p>
+  <ul>
+    <li>Its Daily Stock card sits right under the main brand, shows the main brand's name and has the headings <strong>1000 / 500 / 250</strong></li>
+    <li>Purchases, closing entry and reports show the same sizes for it. In reports the sizes follow the name, for example "Royal Stag (1000/500/250)"</li>
+    <li>To create one, open the main brand in Product Master Data and tap <strong>Add 1000 / 500 / 250 ml</strong> (see section 9)</li>
+    <li>Beer shows its bottle sizes the same way: 650 under QQ and 500/330 under PP</li>
+  </ul>
+  <p>To show other names instead of QQ, PP, NN and DD, use <span class="path">Settings → Bottle Size Names</span>.</p>
   <p style="font-size:13px; color:#666;">For other business types, size codes and their descriptions are configured when the app is set up for that deployment.</p>
 </div>
 
@@ -530,7 +539,7 @@
   <p>The checklist has 4 steps. Steps 1 and 2 are required. You must also complete either Step 3 or Step 4 before the card disappears and you can begin daily trading.</p>
 
   <div class="callout tip">
-    <strong>Language toggle:</strong> The <strong>English / తెలుగు</strong> buttons at the top of this dialog switch the app language between English and Telugu. The change applies immediately to all screens. You can change language again at any time from Settings.
+    <strong>Language toggle:</strong> The <strong>English / తెలుగు / हिन्दी</strong> buttons at the top of this dialog switch the app language between English, Telugu and Hindi. The change applies immediately to all screens. You can change language again at any time from Settings.
   </div>
 
   <hr />
@@ -759,6 +768,7 @@
     <li>Each row shows the Opening Balance (OB) and Purchases (PQ) already filled in</li>
     <li>Tap a Closing Balance field and type the unit count you physically counted</li>
     <li>Sale quantity (SQ) is shown instantly: SQ = OB + PQ − CB</li>
+    <li>The <strong>Rate</strong> row under the size headings shows the sale price per bottle. For a day already saved it is the price that day was saved at, so SQ × Rate always equals the amount shown.</li>
     <li>Tap <strong>SAVE</strong> in the top bar when all products are entered</li>
   </ol>
 
@@ -1005,6 +1015,7 @@
   <ul>
     <li>Business name, owner name and date appear as the report header (from Business Info)</li>
     <li>Tap <strong>Print</strong> to print or save as PDF, or <strong>Share</strong> to send the report. For an Excel copy, use <span class="path">Daily Stock → ⋮ → Export Daily Sheet</span>.</li>
+    <li>Tick <strong>Show sale rates</strong> on the card to add four Sale Rate columns. The app remembers your choice. The rates are today's prices, the same ones the sheet uses for Sale Amt, so after a price change an older date's sheet can differ from its Daily Stock card.</li>
   </ul>
 
   <h3>Quick Sale Check</h3>
@@ -1070,7 +1081,7 @@
       <tr><td><strong>RTD</strong></td><td>60</td><td>0</td><td>48</td><td>12</td></tr>
     </table>
   </div>
-  <p>Below this, a size-wise table shows opening, receipts, total stock, sales and closing for each size: DD, NN, PP, QQ, LL and the beer bottle sizes 650ML, 500ML and 330ML.</p>
+  <p>Below this, a size-wise table shows opening, receipts, total stock, sales and closing for each size: DD, NN, PP, QQ, LL and the beer bottle sizes 650ML, 500ML and 330ML. LL is the 1000 ml bottle of litre products; their 500 ml and 250 ml bottles get their own <strong>LL 500</strong> and <strong>LL 250</strong> columns on days they have stock.</p>
 
   <h4>Choosing the groups</h4>
   <p>Tap <strong>Groups</strong> on the card to set which product types are counted where:</p>
@@ -1211,6 +1222,14 @@
       <div class="phone-caption">Product Master Data</div>
     </div>
   </div>
+  <h4>Adding the 1000 / 500 / 250 ml sizes of a brand</h4>
+  <ol class="steps">
+    <li>Tap the main brand to open it</li>
+    <li>Tap <strong>Add 1000 / 500 / 250 ml</strong></li>
+    <li>Enter the purchase price, sale price and bottles per box of each size the brand sells. Leave a size blank if it does not sell it.</li>
+    <li>Tap <strong>Add</strong>. The app creates the litre product (brand code plus L, with its aliases) and places it right after the main brand.</li>
+  </ol>
+  <p>The button is shown only for a brand that has no litre product yet.</p>
 
   <h3>Download Standard Product List</h3>
   <p>Downloads the latest product master from the admin's cloud workspace. Run this whenever the admin adds new products or updates prices.</p>
@@ -1237,7 +1256,18 @@
   </div>
 
   <h3>Language</h3>
-  <p>Tap <strong>App Language</strong> to switch between <strong>English</strong> and <strong>తెలుగు</strong>. The change applies immediately to all screens. You can also switch language from the Getting Started dialog's EN / తె toggle.</p>
+  <p>Tap <strong>App Language</strong> to choose <strong>English</strong>, <strong>తెలుగు</strong> or <strong>हिन्दी</strong>. The change applies immediately to all screens. You can also switch language with the buttons at the top of the Getting Started dialog. Some screens are in English only.</p>
+
+  <h3>Bottle Size Names</h3>
+  <p>Choose how the sizes QQ, PP, NN and DD are named on this phone:</p>
+  <ul>
+    <li>Tap a ready-made set: <strong>QQ / PP / NN / DD</strong>, <strong>Qts / Pints / Nips / Dips</strong> or <strong>750 / 375 / 180 / 90</strong></li>
+    <li>Or type your own names, up to 8 letters each. Each size needs a different name.</li>
+  </ul>
+  <p>The names appear on entry screens, reports, printouts and the WhatsApp message. Excel files and the cloud sheet keep QQ, PP, NN and DD, so imports and sync are not affected. Litre products and beer keep their own sizes (1000 / 500 / 250 and 650 / 500/330).</p>
+
+  <h3>Light / Dark Theme</h3>
+  <p>Choose <strong>Same as phone</strong>, <strong>Light</strong> or <strong>Dark</strong>. Same as phone follows your phone's dark mode setting. The choice applies to this phone only.</p>
 
   <h3>Business Info</h3>
   <p>Update your business name, owner name, address and phone. All fields are the same as in Step 1 of the Getting Started setup.</p>
@@ -1481,7 +1511,7 @@
 <footer>
   <p>WinEntry &nbsp;·&nbsp; Specialized Retail Inventory &amp; Accountability Tool</p>
   <p>Simhadri Systems &nbsp;·&nbsp; simhadrisystems@gmail.com</p>
-  <p>Guide updated December 2026 &nbsp;·&nbsp; Version 1.5.3 (Build 23)</p>
+  <p>Guide updated December 2026 &nbsp;·&nbsp; Version 1.6.0 (Build 24)</p>
 </footer>
 
 </body>

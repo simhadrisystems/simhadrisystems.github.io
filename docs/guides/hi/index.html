@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinEntry — यूज़र गाइड v1.6.0</title>
+  <title>WinEntry — यूज़र गाइड v1.6.1</title>
   <style>
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -371,7 +371,7 @@
     </div>
     <p class="tagline">रिटेल इन्वेंटरी और जवाबदेही &nbsp;·&nbsp; दैनिक स्टॉक &nbsp;·&nbsp; बिक्री &nbsp;·&nbsp; खरीद</p>
     <div class="header-meta">
-      <span>वर्ज़न 1.6.0 (बिल्ड 25)</span>
+      <span>वर्ज़न 1.6.1 (बिल्ड 26)</span>
       <span>Android ऐप</span>
       <span>दिसंबर 2026 अपडेट</span>
     </div>
@@ -760,7 +760,7 @@
   <p><strong>ऊपर के बटन:</strong></p>
   <ul>
     <li><strong>तारीख</strong> — डिफ़ॉल्ट आज की। ‹ और › तीर से या तारीख दबाकर दूसरी तारीख चुनें।</li>
-    <li><strong>CB Entry / View Only</strong> — एंट्री मोड और केवल देखने के मोड के बीच बदलता है। डिफ़ॉल्ट View Only है।</li>
+    <li><strong>CB Entry / View Only</strong> — एंट्री मोड और केवल देखने के मोड के बीच बदलता है। डिफ़ॉल्ट View Only है। पहली कुछ बार बटन के नीचे <strong>क्लोज़िंग बैलेंस भरने के लिए यहाँ दबाएँ</strong> संदेश थोड़ी देर दिखता है।</li>
   </ul>
 
   <h3>क्लोज़िंग बैलेंस भरना</h3>
@@ -787,6 +787,21 @@
 
   <div class="callout tip">कीबोर्ड का Next बटन एक साइज़ से अगले साइज़ और फिर अगले उत्पाद पर ले जाता है। सूची अपने आप खिसकती है ताकि चालू खाना दिखता रहे।</div>
   <div class="callout warn"><strong>उल्टी बिक्री की चेतावनी:</strong> अगर क्लोज़िंग बैलेंस OB + PQ से ज़्यादा है (जितना हो सकता है उससे ज़्यादा स्टॉक), तो ऐप चेतावनी देता है। सेव करने से पहले आँकड़े जाँचें।</div>
+
+  <h3>स्क्रीन छोड़े बिना उत्पाद सुधारना</h3>
+  <p>दाम जैसी जानकारी सुधारने के लिए <strong>उत्पाद के नाम पर दो बार टैप</strong> करें। सेव करते ही आप Daily Stock में लौट आते हैं और आपके भरे हुए क्लोज़िंग आँकड़े वैसे ही रहते हैं।</p>
+
+  <h3>उत्पादों का क्रम बदलना</h3>
+  <p><a href="#s9">Product Display Order</a> खोलने के लिए <strong>⋮ → Change Product Order</strong> दबाएँ। Back दबाने पर Daily Stock में उसी जगह लौट आते हैं।</p>
+
+  <h3>बिना स्टॉक वाले उत्पाद छिपाना</h3>
+  <p>सामान्य रूप से सभी सक्रिय उत्पाद दिखते हैं। सूची लंबी हो तो बिना स्टॉक वाले उत्पाद छिपा सकते हैं:</p>
+  <ul>
+    <li><strong>⋮ → Hide Products With No Stock</strong> दबाएँ, या उत्पाद सूची के अंत में वह पंक्ति दबाएँ जो बताती है कि कितने उत्पादों का स्टॉक नहीं है।</li>
+    <li>फिर से दिखाने के लिए वही मेनू या वही पंक्ति दबाएँ।</li>
+    <li>जब 5 या उससे ज़्यादा उत्पादों का स्टॉक न हो, तो लगभग हर दो हफ़्ते में ऐप पूछता है कि क्या उन्हें छिपाना है। <strong>छिपाएँ</strong> या <strong>अभी नहीं</strong> दबाएँ।</li>
+  </ul>
+  <p>छिपे हुए उत्पाद सक्रिय रहते हैं और सभी रिपोर्ट और एक्सपोर्ट में रहते हैं। खरीदने पर वे फिर दिखते हैं, और खोज में हमेशा मिलते हैं। चुनी हुई तारीख पर जिनका पूरा स्टॉक बिक गया, वे उस तारीख की सूची में बने रहते हैं।</p>
 
   <h3>Excel से क्लोज़िंग बैलेंस आयात करना</h3>
   <p>अगर उत्पाद बहुत ज़्यादा हैं या क्लोज़िंग स्टॉक पहले से स्प्रेडशीट में है, तो हर संख्या टाइप करने की जगह सीधे आयात करें।</p>
@@ -855,6 +870,8 @@
       <tr><td>Import Closing Balances</td><td>Excel फ़ाइल से क्लोज़िंग बैलेंस आयात करें</td></tr>
       <tr><td>Clear Product Entry (Current Date)</td><td>चुनी हुई तारीख पर एक उत्पाद की सेव की हुई एंट्री हटाएँ</td></tr>
       <tr><td>Clear All Products (Current Date)</td><td>चुनी हुई तारीख पर सभी उत्पादों की एंट्री हटाएँ</td></tr>
+      <tr><td>Change Product Order</td><td>Product Display Order खोलें; Back दबाने पर यहीं लौटते हैं</td></tr>
+      <tr><td>Hide Products With No Stock</td><td>बिना स्टॉक वाले उत्पाद केवल इस सूची में छिपाएँ या दिखाएँ</td></tr>
       <tr><td>Recalculate Next Day's OB</td><td>चुनी हुई तारीख का क्लोज़िंग बैलेंस अगले दिन के शुरुआती बैलेंस में ले जाएँ</td></tr>
       <tr><td>Clear All History (All Dates)</td><td>सभी तारीखों का पूरा स्टॉक इतिहास हटाएँ (पुष्टि के लिए "DELETE ALL" लिखना होता है)</td></tr>
     </table>
@@ -865,6 +882,7 @@
 
   <h3>बिना सेव किए बदलाव</h3>
   <p>बिना सेव किए दूसरी स्क्रीन या तारीख पर जाने पर ऐप पूछता है: <strong>Save Now / Discard / Keep Editing</strong>। जब तक आप Discard नहीं दबाते, आपका डेटा सुरक्षित रहता है।</p>
+  <p>दिन के अंत के आँकड़े (UPI, खर्च, जमा, प्राप्ति और नोट्स) तारीख बदलने या स्क्रीन छोड़ने पर अपने आप सेव हो जाते हैं। <strong>दिन के अंत का विवरण सेव हो गया</strong> दिखता है।</p>
 </div>
 
 
@@ -1177,6 +1195,7 @@
     <li>(Edit Order बंद होने पर) उत्पाद की पंक्ति पर दो बार टैप करके <strong>Deactivate</strong> चुनें (दैनिक स्टॉक से छिपता है — नीचे Inactive भाग में चला जाता है)। निष्क्रिय उत्पाद पर दो बार टैप करके उसे फिर से <strong>Re-activate</strong> करें।</li>
     <li>पूरा होने पर <strong>Renumber &amp; Save</strong>, या रद्द करने के लिए <strong>Discard</strong> दबाएँ</li>
   </ol>
+  <div class="callout warn"><strong>निष्क्रिय नहीं कर सकते (Cannot Deactivate):</strong> जिस उत्पाद का कभी भी क्लोज़िंग बैलेंस रहा हो, उसे निष्क्रिय नहीं किया जा सकता, क्योंकि वह पुरानी रिपोर्ट से गायब हो जाएगा। रोज़ की सूची छोटी करने के लिए इसकी जगह <span class="path">Daily Stock → ⋮ → Hide Products With No Stock</span> चुनें।</div>
 
   <div class="screenshots-row">
     <div class="phone-wrap">
@@ -1238,6 +1257,7 @@
     <li>पूरा होने की प्रतीक्षा करें — नए और बदले उत्पाद जुड़ जाते हैं; आपका क्रम वैसा ही रहता है</li>
   </ol>
   <div class="callout tip">आपकी सूची के जो उत्पाद एडमिन की स्टैंडर्ड सूची में नहीं हैं, वे बिना बदले रहते हैं।</div>
+  <p>डाउनलोड में दो विकल्प हैं। <strong>Update from Master</strong> आपकी Active स्थिति, क्रम और बिक्री दाम वैसे ही रखता है। <strong>Full Reset from Master</strong> उन्हें एडमिन के मानों से बदल देता है, और इसे वापस नहीं किया जा सकता। जिन उत्पादों की पुरानी स्टॉक एंट्री हैं, वे Full Reset के बाद भी सक्रिय रहते हैं, ताकि पुरानी रिपोर्ट पूरी रहें।</p>
 </div>
 
 
@@ -1488,7 +1508,7 @@
       <tr><td>होम स्क्रीन पर सिंक आइकन लाल है</td><td>इंटरनेट जाँचें, फिर दोबारा कोशिश के लिए सिंक आइकन दबाएँ</td></tr>
       <tr><td>शुरुआती बैलेंस गलत लगता है</td><td>देखें कि पिछला दिन सेव हुआ था — Daily Stock में वह तारीख खोलकर जाँचें कि क्लोज़िंग बैलेंस सेव है</td></tr>
       <tr><td>बैंक जमा 0 दिखता है और राशि Notes में आती है</td><td>ऐसा 1.5.3 से पहले के वर्ज़न से क्लाउड आयात के बाद हो सकता है। ऐप अपडेट करें, सिंक आइकन दबाएँ, फिर <span class="path">Reports → Monthly Sale Data → ⋮ → Import Reconciliation from Cloud</span></td></tr>
-      <tr><td>दैनिक स्टॉक सूची में उत्पाद नहीं है</td><td>एडमिन से नई सूची के लिए <span class="path">Items/Products → Download Standard Product List</span></td></tr>
+      <tr><td>दैनिक स्टॉक सूची में उत्पाद नहीं है</td><td>अगर बिना स्टॉक वाले उत्पाद छिपे हैं, तो दिखाने के लिए <span class="path">Daily Stock → ⋮ → Hide Products With No Stock</span> दबाएँ। <span class="path">Items/Products → Product Display Order</span> के Inactive भाग में भी देखें। सूची में बिल्कुल न हो तो: एडमिन से नई सूची के लिए <span class="path">Items/Products → Download Standard Product List</span></td></tr>
       <tr><td>उत्पाद डाउनलोड करते समय "Account Not Activated"</td><td>एडमिन को आपका खाता जोड़ना है — ईमेल या WhatsApp से एडमिन से संपर्क करें</td></tr>
       <tr><td>खाता हटाने के बाद "Sign in again to complete" दिखता है</td><td>साइन आउट करें, उसी खाते से फिर साइन इन करें, फिर <span class="path">Business Info → ⋮ → Complete Account Deletion</span></td></tr>
     </table>
@@ -1510,7 +1530,7 @@
 <footer>
   <p>WinEntry &nbsp;·&nbsp; रिटेल इन्वेंटरी और जवाबदेही का साधन</p>
   <p>Simhadri Systems &nbsp;·&nbsp; simhadrisystems@gmail.com</p>
-  <p>दिसंबर 2026 अपडेट &nbsp;·&nbsp; वर्ज़न 1.6.0 (बिल्ड 25)</p>
+  <p>दिसंबर 2026 अपडेट &nbsp;·&nbsp; वर्ज़न 1.6.1 (बिल्ड 26)</p>
 </footer>
 
 </body>

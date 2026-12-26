@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinEntry — User Guide v1.6.0</title>
+  <title>WinEntry — User Guide v1.6.1</title>
   <style>
     /* ── Reset ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -371,7 +371,7 @@
     </div>
     <p class="tagline">Specialized Retail Inventory &amp; Accountability &nbsp;·&nbsp; Daily Stock &nbsp;·&nbsp; Sales &nbsp;·&nbsp; Purchases</p>
     <div class="header-meta">
-      <span>Version 1.6.0 (Build 25)</span>
+      <span>Version 1.6.1 (Build 26)</span>
       <span>Android App</span>
       <span>Updated December 2026</span>
     </div>
@@ -761,7 +761,7 @@
   <p><strong>Top controls:</strong></p>
   <ul>
     <li><strong>Date selector</strong> — defaults to today. Use the ‹ and › arrows or tap the date to pick a different date.</li>
-    <li><strong>CB Entry / View Only toggle</strong> — switches between edit mode and read-only view. Default is View Only.</li>
+    <li><strong>CB Entry / View Only toggle</strong> — switches between edit mode and read-only view. Default is View Only. The first few times, a short message under the button, <strong>Tap to edit Closing Balances</strong>, shows you where to tap.</li>
   </ul>
 
   <h3>Entering Closing Balances</h3>
@@ -788,6 +788,21 @@
 
   <div class="callout tip">The keyboard Next key moves focus from one size field to the next product automatically. The list scrolls to keep the active field visible.</div>
   <div class="callout warn"><strong>Negative sale warning:</strong> If your closing balance is higher than OB + PQ (more stock than physically possible), the app shows a warning. Check the figures before saving.</div>
+
+  <h3>Correcting a Product Without Leaving</h3>
+  <p><strong>Double-tap a product's name</strong> to open its details, for example to correct a price. Save, and you are back in Daily Stock with the closings you had typed still there.</p>
+
+  <h3>Changing the Product Order</h3>
+  <p>Tap <strong>⋮ → Change Product Order</strong> to open <a href="#s9">Product Display Order</a>. Press back to return to the same place in Daily Stock.</p>
+
+  <h3>Hiding Products With No Stock</h3>
+  <p>All active products are shown by default. If the list is long, you can hide the products that have no stock:</p>
+  <ul>
+    <li>Tap <strong>⋮ → Hide Products With No Stock</strong>, or tap the line at the end of the product list that says how many products have no stock.</li>
+    <li>To show them again, tap the same menu item or the same line.</li>
+    <li>About every two weeks the app asks if you want to hide them, when 5 or more products have no stock. Tap <strong>Hide them</strong> or <strong>Not now</strong>.</li>
+  </ul>
+  <p>Hidden products stay active and stay in all reports and exports. A hidden product shows again when you purchase it, and Search always finds it. Products that sold out on the selected date stay in the list for that date.</p>
 
   <h3>Importing Closing Balances from Excel</h3>
   <p>If you have a large number of products, or if your closing stock is already recorded in a spreadsheet, you can import it directly rather than typing each figure into the app.</p>
@@ -856,6 +871,8 @@
       <tr><td>Import Closing Balances</td><td>Import closing balances from an Excel file</td></tr>
       <tr><td>Clear Product Entry (Current Date)</td><td>Clear the saved entry of one product on the selected date</td></tr>
       <tr><td>Clear All Products (Current Date)</td><td>Clear the saved entries of all products on the selected date</td></tr>
+      <tr><td>Change Product Order</td><td>Open Product Display Order; press back to return here</td></tr>
+      <tr><td>Hide Products With No Stock</td><td>Hide or show products that have no stock, in this list only</td></tr>
       <tr><td>Recalculate Next Day's OB</td><td>Carry the selected date's closing balances into the next day's opening balances</td></tr>
       <tr><td>Clear All History (All Dates)</td><td>Delete the entire stock history on all dates (requires typing "DELETE ALL" to confirm)</td></tr>
     </table>
@@ -866,6 +883,7 @@
 
   <h3>Unsaved Changes</h3>
   <p>If you navigate away or switch dates with unsaved changes, the app asks: <strong>Save Now / Discard / Keep Editing</strong>. Your data is safe until you explicitly discard it.</p>
+  <p>Day-end values (UPI, expenses, deposits, receipts and notes) are saved automatically when you change the date or leave the screen. You will see <strong>Day-end values saved</strong>.</p>
 </div>
 
 
@@ -1190,6 +1208,7 @@
   </div>
 
   <div class="callout tip">Arrange products in the order you count your shelves. This makes daily closing entry much faster.</div>
+  <div class="callout warn"><strong>Cannot Deactivate:</strong> a product that ever had a closing balance cannot be deactivated, because it would disappear from past reports. To shorten the daily list, use <span class="path">Daily Stock → ⋮ → Hide Products With No Stock</span> instead.</div>
 
   <h3>Opening Stock Setup</h3>
   <p>Used when starting a new period or correcting starting quantities. Opening stock can be entered manually or imported from Excel — see <a href="#s4">Section 4 — Step 4</a> for the full walkthrough of both methods.</p>
@@ -1242,6 +1261,7 @@
     <li>Wait for completion — new and updated products are added; your display order is preserved</li>
   </ol>
   <div class="callout tip">Products in your local list that are not in the admin's standard list are kept unchanged.</div>
+  <p>The download offers two choices. <strong>Update from Master</strong> keeps your Active status, display order and sale prices. <strong>Full Reset from Master</strong> replaces them with the admin's values and cannot be undone. Products with past stock entries stay active even after a full reset, so past reports remain complete.</p>
 </div>
 
 
@@ -1492,7 +1512,7 @@
       <tr><td>Sync icon is red on Home screen</td><td>Check internet connection, then tap the sync icon to retry</td></tr>
       <tr><td>Opening balance looks wrong</td><td>Check if the previous day was committed — open that date in Daily Stock and verify the closing balance was saved</td></tr>
       <tr><td>Bank deposits show as 0 and the amount appears in Notes</td><td>This can follow a cloud import made with a version before 1.5.3. Update the app, tap the sync icon, then <span class="path">Reports → Monthly Sale Data → ⋮ → Import Reconciliation from Cloud</span></td></tr>
-      <tr><td>Product missing from the daily stock list</td><td><span class="path">Items/Products → Download Standard Product List</span> to get the latest list from admin</td></tr>
+      <tr><td>Product missing from the daily stock list</td><td>If products with no stock are hidden, tap <span class="path">Daily Stock → ⋮ → Hide Products With No Stock</span> to show them. Check that the product is not in the Inactive section of <span class="path">Items/Products → Product Display Order</span>. If it is not in your list at all: <span class="path">Items/Products → Download Standard Product List</span> to get the latest list from admin</td></tr>
       <tr><td>"Account Not Activated" when downloading products</td><td>Admin needs to add your account — contact admin by email or WhatsApp</td></tr>
       <tr><td>App shows "Sign in again to complete" after account deletion</td><td>Sign out, sign back in with the same account, then go to <span class="path">Business Info → ⋮ → Complete Account Deletion</span></td></tr>
     </table>
@@ -1514,7 +1534,7 @@
 <footer>
   <p>WinEntry &nbsp;·&nbsp; Specialized Retail Inventory &amp; Accountability Tool</p>
   <p>Simhadri Systems &nbsp;·&nbsp; simhadrisystems@gmail.com</p>
-  <p>Guide updated December 2026 &nbsp;·&nbsp; Version 1.6.0 (Build 25)</p>
+  <p>Guide updated December 2026 &nbsp;·&nbsp; Version 1.6.1 (Build 26)</p>
 </footer>
 
 </body>
